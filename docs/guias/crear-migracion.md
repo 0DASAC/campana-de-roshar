@@ -1,0 +1,22 @@
+# Cambiar el esquema de PostgreSQL
+
+Desde la raíz con el [entorno local](../tutoriales/inicio-local.md) preparado, comprueba a qué base de datos se conectará Prisma en las [variables de entorno](../referencia/entorno.md). `DIRECT_URL` tiene prioridad si está definida.
+
+## Aplicar migraciones ya versionadas
+
+```bash
+pnpm db:up
+pnpm db:deploy
+pnpm db:generate
+```
+
+Esto actualiza la base local y el cliente. Para consultar el estado del historial ejecuta `pnpm --filter @roshar/database exec prisma migrate status`.
+
+## Crear una migración de desarrollo
+
+1. Edita el [esquema](../../packages/database/prisma/schema.prisma) y revisa cómo afectará a los registros existentes.
+2. Ejecuta `pnpm db:migrate --name descripcion` con un nombre que exprese el cambio. Prisma necesita permisos para crear una base temporal de desarrollo.
+3. Revisa el SQL añadido al [historial](../../packages/database/prisma/migrations). Si Prisma propone reiniciar una base con datos que quieres conservar, detente y revisa la divergencia antes de aceptar.
+4. Ejecuta `pnpm typecheck` para regenerar el cliente y comprobar los tipos. Versiona el esquema y la migración juntos. El cliente generado queda fuera de Git.
+
+Para Neon sigue el [procedimiento de producción](despliegue.md#2-preparar-las-migraciones).
