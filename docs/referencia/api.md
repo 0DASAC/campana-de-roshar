@@ -1,8 +1,24 @@
-# API y pantalla de estado
+# Personajes y estado de la API
 
-La [pantalla inicial](../../apps/web/src/App.tsx) muestra un mensaje de carga mientras consulta `/api/health`. Si recibe una respuesta satisfactoria y el JSON cumple [`healthResponseSchema`](../../packages/contracts/src/index.ts), muestra el servicio conectado. Tanto un fallo de red como una respuesta inválida activan el mensaje de error.
+## Personajes
 
-La pantalla solo comprueba la API. La segunda ruta permite diagnosticar PostgreSQL por separado. Ambas responden JSON con `Cache-Control: no-store`.
+La [tabla temporal](../../apps/web/src/personajes/TablaPersonajes.tsx) abre la [ficha](../../apps/web/src/personajes/HojaPersonaje.tsx) con `?personaje=<id>`. Los cambios se guardan al pulsar **Guardar**. El borrado requiere confirmación en la interfaz y elimina los puntos asociados. La API aún no distingue usuarios.
+
+| Petición | Resultado |
+| --- | --- |
+| `GET /api/personajes` | 200 con los personajes ordenados por nombre e identificador. |
+| `POST /api/personajes` | Recibe `{"nombre":"Lira"}` y devuelve 201 con el resumen del personaje creado. |
+| `GET /api/personajes/:id` | 200 con la ficha y el catálogo completo de habilidades. |
+| `PUT /api/personajes/:id` | Sustituye los campos editables y las asignaciones de puntos en una transacción. Devuelve 204. |
+| `DELETE /api/personajes/:id` | Elimina el personaje y devuelve 204. |
+
+Los [contratos](../../packages/contracts/src/personajes.ts) definen los campos. Cada habilidad aparece una sola vez en la edición, con un identificador y entre cero y cinco puntos. Si falta una asignación en la base, la [API](../../apps/api/src/services/personajes.ts) devuelve cero puntos. La ficha suma esos puntos al atributo indicado en el catálogo. Por ejemplo, Velocidad 3 y dos puntos de Agilidad dan +5.
+
+La API devuelve 400 para datos inválidos, 404 si falta el personaje y 503 si falla el acceso a los datos.
+
+## Estado
+
+El indicador de la [cabecera](../../apps/web/src/App.tsx) comprueba la API independientemente de la carga de personajes. Ambas rutas de diagnóstico responden JSON con `Cache-Control: no-store`.
 
 | Petición | Respuesta |
 | --- | --- |

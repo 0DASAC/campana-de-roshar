@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 146">
+  <defs>
+    <linearGradient id="papel"><stop stop-color="#edddbc"/><stop offset=".35" stop-color="#fffdf2"/><stop offset="1" stop-color="#f2e6ce"/></linearGradient>
+    <path id="luz" d="m0-9 2 7 5 2-5 2-2 7-2-7-5-2 5-2Z"/>
+    <path id="hoja" d="M110 116Q90 96 38 104l11-52q46-4 61 15Z"/>
+  </defs>
+  <ellipse cx="110" cy="121" rx="96" ry="5" fill="#203f50" opacity=".08"/>
+  <circle cx="110" cy="72" r="62" fill="#f8f1df" stroke="#dec69c"/>
+  <circle cx="110" cy="72" r="57" fill="none" stroke="#dec69c" stroke-dasharray="2 4"/>
+  <g fill="#b78b42">
+    <use href="#luz" x="47" y="34"/><use href="#luz" x="187" y="65"/><use href="#luz" x="104" y="32"/>
+    <path d="M17 63h16m-8-8v16m51-47h8m-4-4v8m109 52h12m-6-6v12" stroke="#c39954"/>
+  </g>
+  <g stroke="#254558" stroke-linejoin="round" stroke-width="1.7">
+    <path fill="#234457" d="M31 115 43 61 110 76 177 61 189 115Q137 111 120 121h-20q-21-9-69-6Z"/>
+    <path fill="#d4b784" d="M35 111 46 55 110 70 174 55 185 111q-49-5-75 7-24-12-75-7Z"/>
+    <g fill="url(#papel)"><use href="#hoja"/><use href="#hoja" transform="translate(220) scale(-1 1)"/></g>
+    <path d="M110 116q-20-25-65-18l12-53q34 0 53 22Z" fill="#fffaf0"/>
+    <path d="M110 116q22-23 60-19l-9-48q-30 0-51 18Z" fill="url(#papel)"/>
+    <path d="M67 56q21 1 34 12M62 68q21 0 35 10M59 78q22 0 35 8m-38-1q20-1 32 5m48-4 19-4m-30 12 33-6" fill="none" stroke-width="1.2" stroke="#baa072"/>
+    <path d="m83 106-5 23 7-4 5 6 4-22Z" fill="#b88348"/>
+    <path d="M122 84q-4-20 14-40l2 7 2-13Q153 20 191 9l-12 24-13 7 9-1-17 18-11 4 6 1q-14 17-31 22Z" fill="#41697b"/>
+    <path d="M122 84q26-46 69-75l-12 24-13 7 9-1-17 18-11 4 6 1q-14 17-31 22Z" fill="#27485e" stroke="none"/>
+    <path d="M116 98q21-53 68-83" fill="none" stroke="#c49e60" stroke-width="2.5"/>
+  </g>
+</svg>

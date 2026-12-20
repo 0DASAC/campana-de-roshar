@@ -1,6 +1,8 @@
 # Campaña de Roshar
 
-Aplicación no oficial para nuestra campaña de rol en *El Archivo de las Tormentas*. La versión actual muestra el estado de la API y permite comprobar PostgreSQL. El [esquema](packages/database/prisma/schema.prisma) incluye personajes, un catálogo de habilidades y los puntos asignados por personaje. La web y la API aún no permiten gestionar las hojas.
+Aplicación no oficial para nuestra campaña de rol en *El Archivo de las Tormentas*. La tabla de personajes permite crear, abrir y eliminar fichas. Cada ficha permite editar los datos generales, los atributos, los recursos actuales y los puntos de habilidad.
+
+La API de personajes aún no tiene autenticación. Usa un entorno privado con datos de prueba hasta que se definan los permisos.
 
 ## Requisitos
 
@@ -20,7 +22,7 @@ El español es el idioma del proyecto para la documentación, la interfaz, el c�
 | Necesito… | Consultar |
 | --- | --- |
 | Entender el diseño y las decisiones técnicas | [Arquitectura](docs/explicacion/arquitectura.md) |
-| Consultar el comportamiento de la aplicación | [API y pantalla de estado](docs/referencia/api.md) |
+| Consultar el comportamiento de la aplicación | [Personajes y estado de la API](docs/referencia/api.md) |
 | Revisar la configuración o la cobertura actual | [Variables](docs/referencia/entorno.md) · [Comprobaciones e integración continua](docs/referencia/comprobaciones.md) |
 | Actualizar la base o publicar una versión | [Migraciones](docs/guias/crear-migracion.md) · [Vercel y Neon](docs/guias/despliegue.md) |
 | Definir una funcionalidad | [Plantilla de especificación](docs/especificaciones/plantilla.md) |
