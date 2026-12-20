@@ -143,7 +143,8 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
         <div>
           <div className="antetitulo">Hoja de personaje</div>
           {edicion
-            ? <label>Nombre del personaje<input required name="nombre" maxLength={120} defaultValue={ficha.nombre} /></label>
+            ? <input className="nombre-personaje" required name="nombre" aria-label="Nombre del personaje"
+                maxLength={120} defaultValue={ficha.nombre} />
             : <h1>{ficha.nombre}</h1>}
         </div>
         <div className="acciones">

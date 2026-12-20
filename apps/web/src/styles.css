@@ -105,7 +105,22 @@ label { display: grid; gap: .4rem; color: #5e696e; min-width: 0; }
 label strong { text-transform: none; letter-spacing: normal; font: 600 1rem system-ui, sans-serif; color: var(--tinta); }
 .volver { margin-top: .85rem; }
 .cabecera { min-height: 150px; padding-top: .75rem; }
-.cabecera h1 { font-size: clamp(2.4rem, 4.5vw, 3.4rem); }
+.cabecera > div:first-child { flex: 1; min-width: 0; }
+.cabecera h1, .cabecera .nombre-personaje {
+  font: 500 clamp(2.4rem, 4.5vw, 3.4rem)/1.1 var(--serif);
+  letter-spacing: -.04em;
+}
+.cabecera .nombre-personaje {
+  display: block;
+  width: min(100%, 56rem);
+  padding: .06em .16em;
+  border: 1px solid var(--borde);
+  border-radius: 5px;
+  background: var(--papel);
+  box-shadow: none;
+}
+.cabecera .nombre-personaje:hover { border-color: #c5b58f; }
+.cabecera .nombre-personaje:focus-visible { outline-offset: 3px; }
 .identidad { display: grid; grid-template-columns: 1fr 2fr 2fr 3fr; padding: 1.35rem 1.6rem; gap: 1rem; }
 .grupos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
 .fisico { --acento: #984733; --tono: #f9ede6; }
