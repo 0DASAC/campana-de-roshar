@@ -2,7 +2,7 @@
 
 ## Personajes
 
-La [tabla temporal](../../apps/web/src/personajes/TablaPersonajes.tsx) abre la [ficha](../../apps/web/src/personajes/HojaPersonaje.tsx) con `?personaje=<id>`. Los cambios se guardan al pulsar **Guardar**. El borrado requiere confirmación en la interfaz y elimina los puntos asociados. La API aún no distingue usuarios.
+La [tabla temporal](../../apps/web/src/personajes/TablaPersonajes.tsx) abre la [ficha](../../apps/web/src/personajes/HojaPersonaje.tsx) con `?personaje=<id>`. Los datos del personaje se guardan al pulsar **Guardar**. El borrado requiere confirmación en la interfaz y elimina los puntos asociados. La API aún no distingue usuarios.
 
 | Petición | Resultado |
 | --- | --- |
@@ -15,6 +15,16 @@ La [tabla temporal](../../apps/web/src/personajes/TablaPersonajes.tsx) abre la [
 Los [contratos](../../packages/contracts/src/personajes.ts) definen los campos. Cada habilidad aparece una sola vez en la edición, con un identificador y entre cero y cinco puntos. Si falta una asignación en la base, la [API](../../apps/api/src/services/personajes.ts) devuelve cero puntos. La ficha suma esos puntos al atributo indicado en el catálogo. Por ejemplo, Velocidad 3 y dos puntos de Agilidad dan +5.
 
 La API devuelve 400 para datos inválidos, 404 si falta el personaje y 503 si falla el acceso a los datos.
+
+### Estadísticas secundarias
+
+Las defensas (`defensaFisica`, `defensaCognitiva` y `defensaEspiritual`) y el `desvio` se introducen manualmente como enteros. Cambiar los atributos no las modifica. Un campo vacío se guarda como `null` y se muestra como «—». El cero es un valor válido.
+
+La API usa kilogramos (`capacidadLevantamientoKg`) y metros (`movimientoMetros`, `alcanceSentidosMetros`). Las medidas admiten cero y valores positivos. Un valor `null` indica que la medida está sin definir.
+
+La [ficha](../../apps/web/src/personajes/EstadisticasSecundarias.tsx) convierte cada medida a la unidad elegida. Las [preferencias](../../apps/web/src/personajes/preferenciasUnidades.ts) se guardan en `localStorage` bajo `roshar.unidades` y se comparten entre los personajes del mismo navegador y origen. En lectura se aplican al instante. En edición admiten **Guardar** y **Cancelar**.
+
+Para guardar `2d8`, envía `cantidadDadosRecuperacion` igual a 2 y `carasDadoRecuperacion` igual a 8. La cantidad debe ser un entero positivo y las caras pueden ser 4, 6, 8, 10, 12 o 20. Para quitar los dados, envía ambos campos con `null`.
 
 ## Estado
 

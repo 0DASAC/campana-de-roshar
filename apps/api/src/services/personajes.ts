@@ -1,5 +1,5 @@
 import { getDatabase } from '@roshar/database';
-import type { EdicionPersonaje, FichaPersonaje, ResumenPersonaje } from '@roshar/contracts';
+import { fichaPersonaje, type EdicionPersonaje, type FichaPersonaje, type ResumenPersonaje } from '@roshar/contracts';
 
 const resumen = { id: true, nombre: true, nombreJugador: true, ascendencia: true, nivel: true } as const;
 
@@ -25,13 +25,13 @@ export async function obtenerFicha(id: string): Promise<FichaPersonaje | null> {
 
   const catalogo = await db.habilidad.findMany({ orderBy: { id: 'asc' } });
   const puntos = new Map(personaje.habilidades.map(fila => [fila.habilidadId, fila.puntos]));
-  return {
+  return fichaPersonaje.parse({
     ...personaje,
     habilidades: catalogo.map(habilidad => ({
       ...habilidad,
       puntos: puntos.get(habilidad.id) ?? 0,
     })),
-  };
+  });
 }
 
 export async function guardarFicha(id: string, { habilidades, ...datos }: EdicionPersonaje) {

@@ -9,6 +9,9 @@ const trazos = {
   cognitivo: 'M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM12 2v2m0 16v2',
   espiritual: 'm12 1 2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5zM5 5l1 1m12 0 1-1M5 19l1-1m12 0 1 1',
   persona: 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0Z',
+  peso: 'M15 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM6 9h12l3 12H3Z',
+  movimiento: 'M3 8h12M3 16h12m-6-4h12m-5-5 5 5-5 5',
+  dado: 'm12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10m-5-9v1m10-1v1',
 };
 
 export function Icono({ nombre, tamano = 18 }: { nombre: keyof typeof trazos; tamano?: number }) {

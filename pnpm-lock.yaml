@@ -219,6 +219,9 @@ catalogs:
     typescript:
       specifier: 5.9.3
       version: 5.9.3
+    zod:
+      specifier: 4.6.7
+      version: 4.6.7
 
 importers:
 
@@ -269,6 +272,9 @@ importers:
       '@roshar/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@roshar/dominio':
+        specifier: workspace:*
+        version: link:../../packages/dominio
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -306,8 +312,11 @@ importers:
 
   packages/contracts:
     dependencies:
+      '@roshar/dominio':
+        specifier: workspace:*
+        version: link:../dominio
       zod:
-        specifier: 4.6.7
+        specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
       '@roshar/eslint-config':
@@ -359,6 +368,25 @@ importers:
       prisma:
         specifier: 'catalog:'
         version: 7.10.1(@types/node@24.10.1)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/dominio:
+    dependencies:
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@roshar/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@roshar/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      eslint:
+        specifier: 'catalog:'
+        version: 9.39.1(jiti@2.7.0)(supports-color@7.2.0)
       typescript:
         specifier: 'catalog:'
         version: 5.9.3

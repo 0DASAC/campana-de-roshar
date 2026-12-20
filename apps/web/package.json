@@ -12,7 +12,8 @@
   "dependencies": {
     "react": "catalog:",
     "react-dom": "catalog:",
-    "@roshar/contracts": "workspace:*"
+    "@roshar/contracts": "workspace:*",
+    "@roshar/dominio": "workspace:*"
   },
   "devDependencies": {
     "@roshar/typescript-config": "workspace:*",

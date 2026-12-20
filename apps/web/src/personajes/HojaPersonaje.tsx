@@ -1,25 +1,62 @@
 import { useEffect, useState, type SubmitEvent } from 'react';
-import { edicionPersonaje, type Atributo, type FichaPersonaje } from '@roshar/contracts';
+import { edicionPersonaje, type FichaPersonaje } from '@roshar/contracts';
+import { calcularHabilidad, maximoPuntosHabilidad, type Atributo } from '@roshar/dominio';
+import { guardarUnidades, leerUnidades, type PreferenciasUnidades } from './preferenciasUnidades';
 import { Icono } from '../Icono';
 import { cargar, guardar, mensajeError } from './api';
+import { EstadisticasSecundarias } from './EstadisticasSecundarias';
 
 const grupos = [
-  { nombre: 'Físico', icono: 'fisico', atributos: ['fuerza', 'velocidad'], recurso: 'saludActual', etiqueta: 'Salud' },
-  { nombre: 'Cognitivo', icono: 'cognitivo', atributos: ['intelecto', 'voluntad'], recurso: 'concentracionActual', etiqueta: 'Concentración' },
-  { nombre: 'Espiritual', icono: 'espiritual', atributos: ['discernimiento', 'presencia'], recurso: 'investiduraActual', etiqueta: 'Investidura' },
+  { nombre: 'Físico', icono: 'fisico', atributos: ['fuerza', 'velocidad'], defensa: 'defensaFisica', recurso: 'saludActual', etiqueta: 'Salud' },
+  { nombre: 'Cognitivo', icono: 'cognitivo', atributos: ['intelecto', 'voluntad'], defensa: 'defensaCognitiva', recurso: 'concentracionActual', etiqueta: 'Concentración' },
+  { nombre: 'Espiritual', icono: 'espiritual', atributos: ['discernimiento', 'presencia'], defensa: 'defensaEspiritual', recurso: 'investiduraActual', etiqueta: 'Investidura' },
 ] as const;
+
+const protecciones = {
+  defensaFisica: 'Defensa física',
+  defensaCognitiva: 'Defensa cognitiva',
+  defensaEspiritual: 'Defensa espiritual',
+  desvio: 'Desvío',
+};
+
+function CasillaProteccion({ campo, valor, edicion }: {
+  campo: keyof typeof protecciones;
+  valor: number | null;
+  edicion: boolean;
+}) {
+  const desvio = campo === 'desvio';
+  return <label className={desvio ? 'proteccion desvio' : 'proteccion defensa'}>
+    <span>{desvio ? 'Desvío' : 'Defensa'}</span>
+    <span className="insignia">
+      <svg aria-hidden="true" viewBox="0 0 68 68" fill="var(--tono)" stroke="currentColor" strokeLinejoin="round">
+        {desvio ? <>
+          <path d="M3 20 34 5 65 20V57L59 63H9L3 57Z" strokeWidth="2" />
+          <path d="M7 23 34 10 61 23V55L57 59H11L7 55Z" fill="var(--papel)" />
+        </> : <>
+          <path d="M3 11Q11 11 13 4H55Q57 11 65 11V32Q65 55 34 65Q3 55 3 32Z" strokeWidth="2" />
+          <path d="M8 15Q14 14 16 9H52Q54 14 60 15V32Q60 51 34 60Q8 51 8 32Z" fill="var(--papel)" />
+        </>}
+      </svg>
+      {edicion
+        ? <input type="number" name={campo} aria-label={protecciones[campo]} defaultValue={valor ?? ''} placeholder="—" />
+        : <strong>{valor ?? '—'}</strong>}
+    </span>
+  </label>;
+}
 
 const abreviaturas: Record<Atributo, string> = {
   fuerza: 'FUE', velocidad: 'VEL', intelecto: 'INT', voluntad: 'VOL', discernimiento: 'DIS', presencia: 'PRE',
 };
+
+const rangos = Array.from({ length: maximoPuntosHabilidad }, (_, i) => i + 1);
 
 type Habilidad = FichaPersonaje['habilidades'][number];
 
 function Puntos({ habilidad, editar, cambiar }: {
   habilidad: Habilidad; editar: boolean; cambiar: (valor: number) => void;
 }) {
-  return <span className="puntos" role="group" aria-label={habilidad.puntos + ' de 5 puntos'}>
-    {[1, 2, 3, 4, 5].map(numero => {
+  return <span className="puntos" role="group" aria-label={habilidad.puntos + ' de ' + maximoPuntosHabilidad + ' puntos'}>
+    {rangos.map(numero => {
       const marcado = numero <= habilidad.puntos;
       const valor = numero === habilidad.puntos ? numero - 1 : numero;
       return editar
@@ -38,11 +75,27 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
   const [guardando, bloquear] = useState(false);
   const [error, cambiarError] = useState('');
 
+  const [unidades, actualizarUnidades] = useState(leerUnidades);
+  const [borrador, cambiarBorrador] = useState<PreferenciasUnidades | null>(null);
+  const [avisoUnidades, avisar] = useState(false);
+
+  function confirmarUnidades(preferencias: PreferenciasUnidades) {
+    actualizarUnidades(preferencias);
+    avisar(!guardarUnidades(preferencias));
+    cambiarBorrador(null);
+  }
+
+  function cambiarUnidad(cambio: Partial<PreferenciasUnidades>) {
+    if (edicion) cambiarBorrador({ ...(borrador ?? unidades), ...cambio });
+    else confirmarUnidades({ ...unidades, ...cambio });
+  }
+
   async function enviar(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
     if (!edicion || guardando) return;
     const campos = new FormData(evento.currentTarget);
     const texto = (clave: string) => String(campos.get(clave) ?? '').trim();
+    const opcionales = [...grupos.map(grupo => grupo.recurso), ...Object.keys(protecciones)];
     const datos = edicionPersonaje.safeParse({
       ...ficha,
       nombre: texto('nombre'),
@@ -50,7 +103,7 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
       nivel: Number(texto('nivel')),
       ascendencia: texto('ascendencia') || null,
       caminos: texto('caminos').split(',').map(c => c.trim()).filter(Boolean),
-      ...Object.fromEntries(grupos.map(({ recurso }) => [recurso, texto(recurso) ? Number(texto(recurso)) : null])),
+      ...Object.fromEntries(opcionales.map(clave => [clave, texto(clave) ? Number(texto(clave)) : null])),
     });
     if (!datos.success) {
       cambiarError('Revisa el nombre, el nivel y los valores numéricos. Cada camino admite hasta 120 caracteres.');
@@ -60,6 +113,7 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
     try {
       await guardar(ficha.id, datos.data);
       const actualizada = { ...ficha, ...datos.data, habilidades: ficha.habilidades };
+      if (borrador) confirmarUnidades(borrador);
       confirmar(actualizada);
       modificar(actualizada);
       editar(false);
@@ -75,6 +129,14 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
     modificar({ ...ficha, habilidades: ficha.habilidades.map(h => h.id === id ? { ...h, puntos } : h) });
   }
 
+  function campoAtributo(atributo: Atributo) {
+    return <label className="atributo">{atributo}
+      {edicion ? <input required type="number" defaultValue={ficha[atributo]}
+        onChange={e => modificar({ ...ficha, [atributo]: Number(e.target.value) })} />
+        : <strong>{ficha[atributo]}</strong>}
+    </label>;
+  }
+
   return <form onSubmit={enviar}>
     <fieldset disabled={guardando}>
       <div className="portada cabecera">
@@ -88,6 +150,7 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
           {edicion ? <>
             <button type="button" className="secundario" onClick={() => {
               modificar(original);
+              cambiarBorrador(null);
               cambiarError('');
               editar(false);
             }}>Cancelar</button>
@@ -103,23 +166,24 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
         <label>Caminos{edicion ? <input name="caminos" placeholder="Separados por comas" defaultValue={ficha.caminos.join(', ')} /> : <strong>{ficha.caminos.join(', ') || '—'}</strong>}</label>
       </div>
       <div className="grupos">
-        {grupos.map(({ nombre, icono, atributos, recurso, etiqueta }) => (
+        {grupos.map(({ nombre, icono, atributos, defensa, recurso, etiqueta }) => (
           <section key={nombre} className={'panel grupo ' + icono}>
             <h2><Icono nombre={icono} tamano={23} />{nombre}</h2>
             <div className="atributos">
-              {atributos.map(atributo => <label key={atributo}>{atributo}
-                {edicion ? <input required type="number" defaultValue={ficha[atributo]}
-                  onChange={e => modificar({ ...ficha, [atributo]: Number(e.target.value) })} />
-                  : <strong>{ficha[atributo]}</strong>}
-              </label>)}
+              {campoAtributo(atributos[0])}
+              <CasillaProteccion campo={defensa} valor={ficha[defensa]} edicion={edicion} />
+              {campoAtributo(atributos[1])}
             </div>
-            <label className="recurso">{etiqueta} actual
-              {edicion ? <input name={recurso} type="number" defaultValue={ficha[recurso] ?? ''} /> : <strong>{ficha[recurso] ?? '—'}</strong>}
-            </label>
+            <div className="recursos">
+              <label className="recurso">{etiqueta} actual
+                {edicion ? <input name={recurso} type="number" defaultValue={ficha[recurso] ?? ''} /> : <strong>{ficha[recurso] ?? '—'}</strong>}
+              </label>
+              {recurso === 'saludActual' && <CasillaProteccion campo="desvio" valor={ficha.desvio} edicion={edicion} />}
+            </div>
             <ul>
               {ficha.habilidades.filter(h => atributos.some(a => a === h.atributo)).map(h => {
                 const base = ficha[h.atributo];
-                const total = base + h.puntos;
+                const total = calcularHabilidad(base, h.puntos);
                 return <li key={h.id}>
                   <strong title={base + ' de ' + h.atributo + ' + ' + h.puntos + ' puntos'}>{total >= 0 && '+'}{total}</strong>
                   <span>{h.nombre} <small>{abreviaturas[h.atributo]}</small></span>
@@ -131,6 +195,9 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
         ))}
       </div>
       {edicion && <p className="ayuda">El total suma el atributo y los puntos asignados. Pulsa el último punto marcado para quitarlo.</p>}
+      <EstadisticasSecundarias ficha={ficha} edicion={edicion} modificar={modificar}
+        preferencias={borrador ?? unidades} cambiarUnidad={cambiarUnidad} />
+      {avisoUnidades && <p role="status">El navegador no pudo guardar las unidades. Se usarán mientras tengas esta ficha abierta.</p>}
     </fieldset>
   </form>;
 }

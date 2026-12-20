@@ -91,7 +91,7 @@ dialog .acciones { display: flex; }
 .peligro:hover { background: #76291f; }
 [role=alert] { background: #fff3ef; color: #942e25; padding: 1rem; margin-bottom: 1rem; border-radius: .4rem; }
 fieldset { padding: 0; border: 0; min-width: 0; }
-input {
+input, select {
   min-width: 0;
   width: 100%;
   padding: .55rem;
@@ -111,15 +111,49 @@ label strong { text-transform: none; letter-spacing: normal; font: 600 1rem syst
 .fisico { --acento: #984733; --tono: #f9ede6; }
 .cognitivo { --acento: #246069; --tono: #e9f2ef; }
 .espiritual { --acento: #655487; --tono: #f1edf6; }
-.grupo { overflow: hidden; }
+.grupo { overflow: hidden; container-type: inline-size; }
 .grupo h2 { width: 100%; justify-content: center; font-size: 1.55rem; padding: 1rem; background: var(--tono); color: var(--acento); border-top: 3px solid; }
-.atributos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.25rem 0; }
-.atributos label { text-align: center; padding: 0 .4rem; font-size: .7rem; letter-spacing: .05em; }
-.atributos label + label { border-left: 1px solid var(--borde); }
-.atributos strong { font: 2rem var(--serif); }
-.atributos input { max-width: 90px; justify-self: center; text-align: center; }
-.recurso { margin: 0 1rem; padding: .55rem .85rem; border-radius: 5px; background: var(--tono); color: var(--acento); letter-spacing: .04em; min-height: 45px; }
-.recurso input { width: 85px; }
+.atributos { display: grid; grid-template-columns: 1fr 4.5rem 1fr; align-items: start; margin: 1rem 0; }
+.atributo, .proteccion { justify-items: center; font-size: .7rem; letter-spacing: .05em; text-align: center; }
+.atributo { padding: 0 .25rem; gap: .9rem; }
+.atributo strong { font: 2rem var(--serif); }
+.atributo input { max-width: 90px; text-align: center; }
+.proteccion { color: var(--acento); gap: .2rem; }
+.insignia { position: relative; display: grid; place-items: center; width: 3.9rem; aspect-ratio: 1; }
+.insignia svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.insignia strong, .insignia input {
+  position: relative;
+  color: var(--acento);
+  font: bold 1.5rem var(--serif);
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-5%);
+}
+.insignia input {
+  appearance: textfield;
+  width: 70%;
+  padding: .1rem 0;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+  font-size: 1.15rem;
+}
+.insignia input::-webkit-inner-spin-button, .insignia input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.insignia:focus-within svg { filter: drop-shadow(0 0 3px #bf812980); }
+.recursos { display: flex; margin: 0 1rem; gap: .85rem; min-height: 4.3rem; }
+.recurso { flex: 1; padding: .55rem .85rem; border-radius: 5px; background: var(--tono); color: var(--acento); letter-spacing: .04em; }
+.recurso input { width: 5rem; }
+.desvio { display: flex; flex-direction: column-reverse; justify-content: center; gap: 0; font-size: .64rem; }
+.desvio .insignia { width: 3.35rem; }
+.desvio .insignia :is(strong, input) { transform: translateY(12%); font-size: 1.15rem; }
+@container (max-width: 340px) {
+  .atributos { grid-template-columns: 1fr 3.9rem 1fr; }
+  .atributo, .proteccion { font-size: .62rem; letter-spacing: .02em; }
+  .recursos { gap: .5rem; margin-inline: .75rem; }
+  .recurso { padding-inline: .55rem; }
+  .recurso input { width: 4rem; }
+}
 .grupo ul { list-style: none; margin: .65rem 1rem; padding: 0; }
 .grupo li { display: grid; grid-template-columns: 2rem 1fr auto; gap: .45rem; align-items: center; min-height: 49px; font-size: .88rem; }
 .grupo li + li { border-top: 1px solid #ebe7dc; }
@@ -153,4 +187,55 @@ label strong { text-transform: none; letter-spacing: normal; font: 600 1rem syst
   .vacio img { width: 145px; }
   dialog { padding: 1.3rem; }
   dialog button { padding: .65rem; font-size: .85rem; }
+}
+.estadisticas {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--borde);
+  overflow: hidden;
+}
+.estadistica { display: grid; align-content: space-between; gap: .7rem; background: var(--papel); padding: 1.1rem; }
+.estadistica h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #53636b;
+}
+.estadistica svg { color: var(--oro); }
+.estadistica strong { font: 1.65rem var(--serif); font-variant-numeric: tabular-nums; }
+.controles { display: grid; grid-template-columns: 1fr 1.3fr; gap: .5rem; }
+.valor-medida { display: flex; align-items: center; gap: .65rem; }
+.selector-unidad { position: relative; flex: none; }
+.selector-unidad select {
+  appearance: none;
+  width: 4.15rem;
+  padding: .4rem 1.65rem .4rem .75rem;
+  border: 1px solid #dfd2b8;
+  border-radius: 2rem;
+  background: #f8f3e7;
+  color: var(--azul);
+  font-size: .9rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+.selector-unidad select:is(:hover, :focus-visible) { border-color: var(--oro); background: #f5e9cd; }
+.selector-unidad svg {
+  position: absolute;
+  right: .55rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  pointer-events: none;
+}
+@media (max-width: 1100px) {
+  .estadisticas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .estadisticas { grid-template-columns: minmax(0, 1fr); }
 }
