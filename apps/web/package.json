@@ -1,0 +1,28 @@
+{
+  "name": "@roshar/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "@roshar/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@roshar/typescript-config": "workspace:*",
+    "@roshar/eslint-config": "workspace:*",
+    "typescript": "catalog:",
+    "eslint": "catalog:",
+    "vite": "8.4.4",
+    "@vitejs/plugin-react": "6.3.1",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@roshar/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@roshar/typescript-config": "workspace:*",
+    "@roshar/eslint-config": "workspace:*",
+    "typescript": "catalog:",
+    "eslint": "catalog:"
+  }
+}

@@ -1,0 +1,22 @@
+// Vercel evalúa este archivo; Vite sigue usando vite.config.ts en desarrollo.
+const apiOrigin = process.env.API_ORIGIN;
+if (!apiOrigin) {
+  throw new Error('Configura API_ORIGIN en el proyecto web de Vercel con el origen HTTPS de la API.');
+}
+
+const apiUrl = new URL(apiOrigin);
+if (
+  apiUrl.protocol !== 'https:' ||
+  apiUrl.username || apiUrl.password ||
+  apiUrl.pathname !== '/' || apiUrl.search || apiUrl.hash
+) {
+  throw new Error('API_ORIGIN debe ser un origen HTTPS sin credenciales, ruta, query ni fragmento.');
+}
+
+export const config = {
+  framework: 'vite',
+  installCommand: 'pnpm install --frozen-lockfile',
+  buildCommand: 'pnpm run build',
+  outputDirectory: 'dist',
+  rewrites: [{ source: '/api/:path*', destination: `${apiUrl.origin}/api/:path*` }],
+};
