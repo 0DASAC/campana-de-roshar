@@ -16,6 +16,8 @@ Los [contratos](../../packages/contracts/src/personajes.ts) definen los campos. 
 
 La API devuelve 400 para datos inválidos, 404 si falta el personaje y 503 si falla el acceso a los datos.
 
+Los recursos actuales y sus máximos (`saludMaxima`, `concentracionMaxima` e `investiduraMaxima`) se editan manualmente y se guardan como enteros. Los máximos no se calculan a partir de los atributos. Un campo vacío se guarda como `null` y el cero es válido. Las ediciones que omiten los máximos conservan sus valores guardados.
+
 ### Estadísticas secundarias
 
 Las defensas (`defensaFisica`, `defensaCognitiva` y `defensaEspiritual`) y el `desvio` se introducen manualmente como enteros. Cambiar los atributos no las modifica. Un campo vacío se guarda como `null` y se muestra como «—». El cero es un valor válido.

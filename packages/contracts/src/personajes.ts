@@ -17,6 +17,9 @@ const asignacion = z.object({
 });
 
 const estadisticas = z.object({
+  saludMaxima: z.int32().nullable(),
+  concentracionMaxima: z.int32().nullable(),
+  investiduraMaxima: z.int32().nullable(),
   defensaFisica: z.int32().nullable(),
   defensaCognitiva: z.int32().nullable(),
   defensaEspiritual: z.int32().nullable(),

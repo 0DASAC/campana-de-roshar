@@ -7,9 +7,9 @@ import { cargar, guardar, mensajeError } from './api';
 import { EstadisticasSecundarias } from './EstadisticasSecundarias';
 
 const grupos = [
-  { nombre: 'Físico', icono: 'fisico', atributos: ['fuerza', 'velocidad'], defensa: 'defensaFisica', recurso: 'saludActual', etiqueta: 'Salud' },
-  { nombre: 'Cognitivo', icono: 'cognitivo', atributos: ['intelecto', 'voluntad'], defensa: 'defensaCognitiva', recurso: 'concentracionActual', etiqueta: 'Concentración' },
-  { nombre: 'Espiritual', icono: 'espiritual', atributos: ['discernimiento', 'presencia'], defensa: 'defensaEspiritual', recurso: 'investiduraActual', etiqueta: 'Investidura' },
+  { nombre: 'Físico', icono: 'fisico', atributos: ['fuerza', 'velocidad'], defensa: 'defensaFisica', recurso: 'saludActual', maximo: 'saludMaxima', etiqueta: 'Salud' },
+  { nombre: 'Cognitivo', icono: 'cognitivo', atributos: ['intelecto', 'voluntad'], defensa: 'defensaCognitiva', recurso: 'concentracionActual', maximo: 'concentracionMaxima', etiqueta: 'Concentración' },
+  { nombre: 'Espiritual', icono: 'espiritual', atributos: ['discernimiento', 'presencia'], defensa: 'defensaEspiritual', recurso: 'investiduraActual', maximo: 'investiduraMaxima', etiqueta: 'Investidura' },
 ] as const;
 
 const protecciones = {
@@ -95,7 +95,7 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
     if (!edicion || guardando) return;
     const campos = new FormData(evento.currentTarget);
     const texto = (clave: string) => String(campos.get(clave) ?? '').trim();
-    const opcionales = [...grupos.map(grupo => grupo.recurso), ...Object.keys(protecciones)];
+    const opcionales = [...grupos.flatMap(grupo => [grupo.recurso, grupo.maximo]), ...Object.keys(protecciones)];
     const datos = edicionPersonaje.safeParse({
       ...ficha,
       nombre: texto('nombre'),
@@ -167,7 +167,7 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
         <label>Caminos{edicion ? <input name="caminos" placeholder="Separados por comas" defaultValue={ficha.caminos.join(', ')} /> : <strong>{ficha.caminos.join(', ') || '—'}</strong>}</label>
       </div>
       <div className="grupos" key={edicion ? 'edicion' : 'lectura'}>
-        {grupos.map(({ nombre, icono, atributos, defensa, recurso, etiqueta }) => (
+        {grupos.map(({ nombre, icono, atributos, defensa, recurso, maximo, etiqueta }) => (
           <section key={nombre} className={'panel grupo ' + icono}>
             <h2><Icono nombre={icono} tamano={23} />{nombre}</h2>
             <div className="atributos">
@@ -176,9 +176,18 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
               {campoAtributo(atributos[1])}
             </div>
             <div className="recursos">
-              <label className="recurso">{etiqueta} actual
-                {edicion ? <input name={recurso} type="number" defaultValue={ficha[recurso] ?? ''} /> : <strong>{ficha[recurso] ?? '—'}</strong>}
-              </label>
+              <div className="recurso" role="group" aria-label={etiqueta}>
+                <span>{etiqueta}</span>
+                <span className="valores-recurso">
+                  {edicion ? <>
+                    <input name={recurso} type="number" aria-label={etiqueta + ' actual'} defaultValue={ficha[recurso] ?? ''} placeholder="—" />
+                    <span aria-hidden="true">/</span>
+                    <input name={maximo} type="number" aria-label={etiqueta + ' máxima'} defaultValue={ficha[maximo] ?? ''} placeholder="—" />
+                  </> : <strong aria-label={`${ficha[recurso] ?? 'Sin definir'} de ${ficha[maximo] ?? 'sin definir'}`}>
+                    {ficha[recurso] ?? '—'}/{ficha[maximo] ?? '—'}
+                  </strong>}
+                </span>
+              </div>
               {recurso === 'saludActual' && <CasillaProteccion campo="desvio" valor={ficha.desvio} edicion={edicion} />}
             </div>
             <ul>

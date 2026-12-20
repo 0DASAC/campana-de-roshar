@@ -157,8 +157,9 @@ label strong { text-transform: none; letter-spacing: normal; font: 600 1rem syst
 .insignia input::-webkit-inner-spin-button, .insignia input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .insignia:focus-within svg { filter: drop-shadow(0 0 3px #bf812980); }
 .recursos { display: flex; margin: 0 1rem; gap: .85rem; min-height: 4.3rem; }
-.recurso { flex: 1; padding: .55rem .85rem; border-radius: 5px; background: var(--tono); color: var(--acento); letter-spacing: .04em; }
-.recurso input { width: 5rem; }
+.valores-recurso { display: inline-flex; align-items: center; gap: .2rem; white-space: nowrap; }
+.recurso { flex: 1; flex-wrap: wrap; gap: .4rem; min-width: 0; padding: .55rem .85rem; border-radius: 5px; background: var(--tono); color: var(--acento); letter-spacing: .04em; }
+.recurso input { width: 3rem; padding-inline: .2rem; text-align: center; }
 .desvio { display: flex; flex-direction: column-reverse; justify-content: center; gap: 0; font-size: .64rem; }
 .desvio .insignia { width: 3.35rem; }
 .desvio .insignia :is(strong, input) { transform: translateY(12%); font-size: 1.15rem; }
@@ -167,7 +168,7 @@ label strong { text-transform: none; letter-spacing: normal; font: 600 1rem syst
   .atributo, .proteccion { font-size: .62rem; letter-spacing: .02em; }
   .recursos { gap: .5rem; margin-inline: .75rem; }
   .recurso { padding-inline: .55rem; }
-  .recurso input { width: 4rem; }
+  .recurso input { width: 2.7rem; }
 }
 .grupo ul { list-style: none; margin: .65rem 1rem; padding: 0; }
 .grupo li { display: grid; grid-template-columns: 2rem 1fr auto; gap: .45rem; align-items: center; min-height: 49px; font-size: .88rem; }
