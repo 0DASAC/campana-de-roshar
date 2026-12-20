@@ -1,27 +1,5 @@
 BEGIN;
 
--- Conserva los personajes existentes, sus identificadores y sus fechas.
-ALTER TABLE "Character" RENAME TO "Personaje";
-ALTER TABLE "Personaje" RENAME CONSTRAINT "Character_pkey" TO "Personaje_pkey";
-ALTER TABLE "Personaje" RENAME COLUMN "name" TO "nombre";
-ALTER TABLE "Personaje" RENAME COLUMN "createdAt" TO "creadoEn";
-ALTER TABLE "Personaje" RENAME COLUMN "updatedAt" TO "actualizadoEn";
-
-ALTER TABLE "Personaje"
-    ADD COLUMN "nombreJugador" TEXT,
-    ADD COLUMN "nivel" INTEGER NOT NULL DEFAULT 1,
-    ADD COLUMN "ascendencia" TEXT,
-    ADD COLUMN "caminos" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
-    ADD COLUMN "fuerza" INTEGER NOT NULL DEFAULT 0,
-    ADD COLUMN "velocidad" INTEGER NOT NULL DEFAULT 0,
-    ADD COLUMN "intelecto" INTEGER NOT NULL DEFAULT 0,
-    ADD COLUMN "voluntad" INTEGER NOT NULL DEFAULT 0,
-    ADD COLUMN "discernimiento" INTEGER NOT NULL DEFAULT 0,
-    ADD COLUMN "presencia" INTEGER NOT NULL DEFAULT 0,
-    ADD COLUMN "saludActual" INTEGER,
-    ADD COLUMN "concentracionActual" INTEGER,
-    ADD COLUMN "investiduraActual" INTEGER;
-
 CREATE TYPE "Atributo" AS ENUM (
     'fuerza', 'velocidad', 'intelecto', 'voluntad', 'discernimiento', 'presencia'
 );
@@ -39,7 +17,7 @@ INSERT INTO "Habilidad" ("id", "nombre", "atributo") VALUES
     ('agilidad', 'Agilidad', 'velocidad'),
     ('armamentoLigero', 'Armamento ligero', 'velocidad'),
     ('armamentoPesado', 'Armamento pesado', 'fuerza'),
-    ('atletismo', 'Atletismo', 'velocidad'),
+    ('atletismo', 'Atletismo', 'fuerza'),
     ('hurto', 'Hurto', 'velocidad'),
     ('sigilo', 'Sigilo', 'velocidad'),
     ('deduccion', 'Deducción', 'intelecto'),

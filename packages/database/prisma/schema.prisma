@@ -22,9 +22,23 @@ model Personaje {
   discernimiento Int @default(0)
   presencia      Int @default(0)
 
+  defensaFisica     Int?
+  defensaCognitiva  Int?
+  defensaEspiritual Int?
+  desvio            Int?
+
   saludActual         Int?
+  saludMaxima         Int?
   concentracionActual Int?
+  concentracionMaxima Int?
   investiduraActual   Int?
+  investiduraMaxima   Int?
+
+  capacidadLevantamientoKg  Float?
+  movimientoMetros          Float?
+  alcanceSentidosMetros     Float?
+  cantidadDadosRecuperacion Int?
+  carasDadoRecuperacion     Int?
 
   habilidades   HabilidadPersonaje[]
   creadoEn      DateTime             @default(now())
