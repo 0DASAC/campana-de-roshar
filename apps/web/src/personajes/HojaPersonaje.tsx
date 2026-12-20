@@ -165,7 +165,7 @@ function Ficha({ inicial }: { inicial: FichaPersonaje }) {
         <label>Ascendencia{edicion ? <input name="ascendencia" maxLength={120} defaultValue={ficha.ascendencia ?? ''} /> : <strong>{ficha.ascendencia || '—'}</strong>}</label>
         <label>Caminos{edicion ? <input name="caminos" placeholder="Separados por comas" defaultValue={ficha.caminos.join(', ')} /> : <strong>{ficha.caminos.join(', ') || '—'}</strong>}</label>
       </div>
-      <div className="grupos">
+      <div className="grupos" key={edicion ? 'edicion' : 'lectura'}>
         {grupos.map(({ nombre, icono, atributos, defensa, recurso, etiqueta }) => (
           <section key={nombre} className={'panel grupo ' + icono}>
             <h2><Icono nombre={icono} tamano={23} />{nombre}</h2>
