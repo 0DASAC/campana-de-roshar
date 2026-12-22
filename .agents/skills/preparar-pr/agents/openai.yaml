@@ -1,0 +1,4 @@
+interface:
+  display_name: "Preparar un PR de Roshar"
+  short_description: "Redacta y revisa los PR de Campaña de Roshar"
+  default_prompt: "Usa $preparar-pr para preparar y comprobar un PR de esta rama según el estándar del repositorio."
