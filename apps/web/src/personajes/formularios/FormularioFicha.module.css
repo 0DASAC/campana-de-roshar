@@ -1,0 +1,29 @@
+.formulario { padding: 0; border: 0; min-width: 0; }
+.formulario .nombre {
+  font: 500 clamp(2.4rem, 4.5vw, 3.4rem)/1.1 var(--serif);
+  letter-spacing: -.04em;
+  display: block;
+  width: min(100%, 56rem);
+  padding: .06em .16em;
+  border: 1px solid var(--borde);
+  border-radius: 5px;
+  background: var(--papel);
+  box-shadow: none;
+}
+.formulario .nombre:hover { border-color: #c5b58f; }
+.formulario .nombre:focus-visible { outline-offset: 3px; }
+.ayuda { color: #56646d; margin-top: .7rem; font-size: .94rem; }
+
+.caminos { display: grid; gap: .4rem; min-width: 0; }
+.camino { display: flex; gap: var(--espacio-1); }
+.camino button {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  background: transparent;
+  color: var(--azul);
+  cursor: pointer;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-campo);
+}
+.camino button:hover { background: var(--fondo); }

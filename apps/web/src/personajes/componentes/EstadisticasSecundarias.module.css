@@ -20,6 +20,7 @@
 }
 .estadistica svg { color: var(--oro); }
 .estadistica strong { font: 1.65rem var(--serif); font-variant-numeric: tabular-nums; }
+.controles { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--espacio-2); }
 .valorMedida { display: flex; align-items: center; gap: .65rem; }
 .selectorUnidad { position: relative; flex: none; }
 .selectorUnidad select {

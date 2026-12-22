@@ -1,4 +1,6 @@
-import { Etiqueta } from '../../componentes/Controles';
+import { Campo, Etiqueta } from '../../componentes/Controles';
+import type { Edicion } from '../formularios/edicion';
+import { numeroOpcional } from '../modelos/modeloFicha';
 import estilos from './GruposAtributos.module.css';
 
 const protecciones = {
@@ -8,9 +10,10 @@ const protecciones = {
   desvio: 'Desvío',
 };
 
-export function CasillaProteccion({ campo, valor }: {
+export function CasillaProteccion({ campo, valor, edicion }: {
   campo: keyof typeof protecciones;
   valor: number | null;
+  edicion?: Edicion;
 }) {
   const desvio = campo === 'desvio';
   return <Etiqueta className={desvio ? estilos.desvio : estilos.proteccion}>
@@ -25,7 +28,9 @@ export function CasillaProteccion({ campo, valor }: {
           <path d="M8 15Q14 14 16 9H52Q54 14 60 15V32Q60 51 34 60Q8 51 8 32Z" fill="var(--papel)" />
         </>}
       </svg>
-      <strong title={protecciones[campo]}>{valor ?? '—'}</strong>
+      {edicion
+        ? <Campo type="number" {...edicion.registrar(campo, { setValueAs: numeroOpcional })} aria-label={protecciones[campo]} placeholder="—" />
+        : <strong>{valor ?? '—'}</strong>}
     </span>
   </Etiqueta>;
 }
