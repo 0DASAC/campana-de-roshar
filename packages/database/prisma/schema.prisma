@@ -7,9 +7,68 @@ datasource db {
   provider = "postgresql"
 }
 
-model Character {
-  id        String   @id @default(uuid())
-  name      String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model Personaje {
+  id            String   @id @default(uuid())
+  nombre        String
+  nombreJugador String?
+  nivel         Int      @default(1)
+  ascendencia   String?
+  caminos       String[] @default([])
+
+  fuerza         Int @default(0)
+  velocidad      Int @default(0)
+  intelecto      Int @default(0)
+  voluntad       Int @default(0)
+  discernimiento Int @default(0)
+  presencia      Int @default(0)
+
+  defensaFisica     Int?
+  defensaCognitiva  Int?
+  defensaEspiritual Int?
+  desvio            Int?
+
+  saludActual         Int?
+  saludMaxima         Int?
+  concentracionActual Int?
+  concentracionMaxima Int?
+  investiduraActual   Int?
+  investiduraMaxima   Int?
+
+  capacidadLevantamientoKg  Float?
+  movimientoMetros          Float?
+  alcanceSentidosMetros     Float?
+  cantidadDadosRecuperacion Int?
+  carasDadoRecuperacion     Int?
+
+  habilidades   HabilidadPersonaje[]
+  creadoEn      DateTime             @default(now())
+  actualizadoEn DateTime             @updatedAt
+}
+
+/// Cada valor identifica el campo de Personaje que aporta la base de la habilidad.
+enum Atributo {
+  fuerza
+  velocidad
+  intelecto
+  voluntad
+  discernimiento
+  presencia
+}
+
+model Habilidad {
+  id         String               @id
+  nombre     String               @unique
+  atributo   Atributo
+  personajes HabilidadPersonaje[]
+}
+
+model HabilidadPersonaje {
+  personajeId String
+  habilidadId String
+  /// Puntos asignados sin sumar el atributo base. La ausencia de fila equivale a cero.
+  puntos      Int       @default(0)
+  personaje   Personaje @relation(fields: [personajeId], references: [id], onDelete: Cascade)
+  habilidad   Habilidad @relation(fields: [habilidadId], references: [id], onDelete: Restrict)
+
+  @@id([personajeId, habilidadId])
 }

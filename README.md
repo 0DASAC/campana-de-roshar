@@ -1,6 +1,6 @@
 # Campaña de Roshar
 
-Aplicación no oficial para nuestra campaña de rol en *El Archivo de las Tormentas*. El objetivo es gestionar hojas de personaje y habilidades. La versión actual muestra el estado de la API y permite comprobar PostgreSQL. El esquema incluye la tabla `Character`, sin operaciones de personajes en la web o la API.
+Aplicación no oficial para nuestra campaña de rol en *El Archivo de las Tormentas*. La versión actual muestra el estado de la API y permite comprobar PostgreSQL. El [esquema](packages/database/prisma/schema.prisma) incluye personajes, un catálogo de habilidades y los puntos asignados por personaje. La web y la API aún no permiten gestionar las hojas.
 
 ## Requisitos
 
