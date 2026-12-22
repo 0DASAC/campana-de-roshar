@@ -1,0 +1,11 @@
+.volver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 44px;
+  font-size: .91rem;
+  font-weight: 600;
+  margin-top: .85rem;
+}
+.volver:hover { text-decoration: none; color: #cb9e54; }

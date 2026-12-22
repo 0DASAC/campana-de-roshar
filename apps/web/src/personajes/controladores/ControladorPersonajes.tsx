@@ -1,11 +1,14 @@
 // Coordina la consulta del listado, el alta, el borrado y la navegación a las fichas.
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import type { ResumenPersonaje } from '@roshar/contracts';
+import { rutaFicha } from '../../rutas/rutas';
 import { crear, eliminar, listar, mensajeError } from '../servicios/personajes';
 import { VistaPersonajes } from '../vistas/VistaPersonajes';
 import { FormularioPersonaje } from '../formularios/FormularioPersonaje';
 
 export function ControladorPersonajes() {
+  const navegar = useNavigate();
   const [personajes, cambiarPersonajes] = useState<ResumenPersonaje[] | null>(null);
   const [errorCarga, cambiarErrorCarga] = useState('');
   const [intento, reintentar] = useState(0);
@@ -33,10 +36,8 @@ export function ControladorPersonajes() {
     ocupar(true);
     try {
       if (dialogo === 'nuevo') {
-        await crear(nombre);
-        cambiarErrorCarga('');
-        reintentar(valor => valor + 1);
-        cerrar();
+        const nuevo = await crear(nombre);
+        await navegar(rutaFicha(nuevo.id));
       } else {
         await eliminar(dialogo.id);
         cambiarPersonajes(lista => lista && lista.filter(p => p.id !== dialogo.id));
@@ -50,7 +51,7 @@ export function ControladorPersonajes() {
   }
 
   return <>
-    <VistaPersonajes personajes={personajes} error={errorCarga}
+    <VistaPersonajes personajes={personajes} error={errorCarga} enlace={rutaFicha}
       alReintentar={() => { cambiarErrorCarga(''); reintentar(intento + 1); }}
       alCrear={() => mostrarDialogo('nuevo')} alEliminar={mostrarDialogo} />
     {dialogo && <FormularioPersonaje personaje={dialogo === 'nuevo' ? null : dialogo}
