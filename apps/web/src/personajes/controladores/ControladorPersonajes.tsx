@@ -1,0 +1,59 @@
+// Coordina la consulta del listado, el alta, el borrado y la navegación a las fichas.
+import { useEffect, useState } from 'react';
+import type { ResumenPersonaje } from '@roshar/contracts';
+import { crear, eliminar, listar, mensajeError } from '../servicios/personajes';
+import { VistaPersonajes } from '../vistas/VistaPersonajes';
+import { FormularioPersonaje } from '../formularios/FormularioPersonaje';
+
+export function ControladorPersonajes() {
+  const [personajes, cambiarPersonajes] = useState<ResumenPersonaje[] | null>(null);
+  const [errorCarga, cambiarErrorCarga] = useState('');
+  const [intento, reintentar] = useState(0);
+  const [dialogo, mostrarDialogo] = useState<ResumenPersonaje | 'nuevo' | null>(null);
+  const [ocupado, ocupar] = useState(false);
+  const [error, cambiarError] = useState('');
+
+  useEffect(() => {
+    const peticion = new AbortController();
+    listar(peticion.signal).then(datos => {
+      if (!peticion.signal.aborted) cambiarPersonajes(datos);
+    }).catch(fallo => {
+      if (!peticion.signal.aborted) cambiarErrorCarga(mensajeError(fallo));
+    });
+    return () => peticion.abort();
+  }, [intento]);
+
+  function cerrar() {
+    mostrarDialogo(null);
+    cambiarError('');
+  }
+
+  async function confirmar(nombre: string) {
+    if (!dialogo || ocupado) return;
+    ocupar(true);
+    try {
+      if (dialogo === 'nuevo') {
+        await crear(nombre);
+        cambiarErrorCarga('');
+        reintentar(valor => valor + 1);
+        cerrar();
+      } else {
+        await eliminar(dialogo.id);
+        cambiarPersonajes(lista => lista && lista.filter(p => p.id !== dialogo.id));
+        cerrar();
+      }
+    } catch (fallo) {
+      cambiarError(mensajeError(fallo));
+    } finally {
+      ocupar(false);
+    }
+  }
+
+  return <>
+    <VistaPersonajes personajes={personajes} error={errorCarga}
+      alReintentar={() => { cambiarErrorCarga(''); reintentar(intento + 1); }}
+      alCrear={() => mostrarDialogo('nuevo')} alEliminar={mostrarDialogo} />
+    {dialogo && <FormularioPersonaje personaje={dialogo === 'nuevo' ? null : dialogo}
+      alCerrar={cerrar} alConfirmar={confirmar} ocupado={ocupado} error={error} />}
+  </>;
+}

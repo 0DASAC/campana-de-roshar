@@ -12,3 +12,6 @@ coverage/
 !.env.example
 packages/database/src/generated/
 .DS_Store
+
+test-results/
+playwright-report/

@@ -1,23 +1,20 @@
-import { CabeceraPagina } from './componentes/Controles';
+import { BrowserRouter, Link } from 'react-router';
+import { Rutas } from './rutas/Rutas';
+import { rutaPersonajes } from './rutas/rutas';
 import { useEstadoApi } from './useEstadoApi';
 import estilos from './App.module.css';
 
 export function App() {
   const { activa, mensaje } = useEstadoApi();
-  return <>
+  return <BrowserRouter>
     <header className={estilos.barra}>
       <div className={estilos.ancho}>
-        <a className={estilos.marca} href="/">
+        <Link className={estilos.marca} to={rutaPersonajes}>
           <img src="/brujula.svg" alt="" />Campaña de Roshar
-        </a>
+        </Link>
         <span className={estilos.estado} data-activa={activa} role="status">{mensaje}</span>
       </div>
     </header>
-    <main className={estilos.ancho}>
-      <CabeceraPagina antetitulo="El Archivo de las Tormentas" acciones={null}>
-        <h1>Campaña de Roshar</h1>
-      </CabeceraPagina>
-      <p>Un lugar para tus personajes, sus habilidades y las aventuras que están por venir.</p>
-    </main>
-  </>;
+    <main className={estilos.ancho}><Rutas /></main>
+  </BrowserRouter>;
 }

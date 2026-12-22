@@ -18,5 +18,8 @@ export const config = {
   installCommand: 'pnpm install --frozen-lockfile',
   buildCommand: 'pnpm run build',
   outputDirectory: 'dist',
-  rewrites: [{ source: '/api/:path*', destination: `${apiUrl.origin}/api/:path*` }],
+  rewrites: [
+    { source: '/api/:path*', destination: `${apiUrl.origin}/api/:path*` },
+    { source: '/personajes/:path*', destination: '/index.html' },
+  ],
 };

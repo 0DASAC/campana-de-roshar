@@ -24,6 +24,9 @@ try {
   }
   execFileSync('pnpm', ['db:deploy'], { env, stdio: 'inherit' });
   execFileSync('pnpm', ['test', '--project', 'integracion'], { env, stdio: 'inherit' });
+  if (process.argv.includes('--navegador')) {
+    execFileSync('pnpm', ['--filter', '@roshar/web', 'test:navegador'], { env, stdio: 'inherit' });
+  }
 } finally {
   execFileSync('docker', ['stop', contenedor], { stdio: 'ignore' });
 }

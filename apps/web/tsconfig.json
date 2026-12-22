@@ -10,6 +10,7 @@
     "src",
     "vite.config.ts",
     "vercel.ts",
-    "pruebas"
+    "pruebas",
+    "playwright.config.ts"
   ]
 }

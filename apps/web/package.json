@@ -7,14 +7,19 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:navegador": "playwright test"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.9.2",
+    "@roshar/contracts": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "@roshar/contracts": "workspace:*"
+    "react-hook-form": "^7.94.0",
+    "react-router": "^7.18.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@roshar/eslint-config": "workspace:*",
     "@roshar/typescript-config": "workspace:*",
     "@testing-library/dom": "^10.4.2",
