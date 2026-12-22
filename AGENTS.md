@@ -15,3 +15,7 @@ Usa [el índice del README](README.md#documentación) para consultar solo la gu�
 - Para cambios de comportamiento, revisa las [especificaciones](docs/especificaciones). Consulta las decisiones de producto pendientes con el usuario antes de asumir reglas.
 - Antes de crear o modificar documentación, consulta las [convenciones de documentación](docs/README.md).
 - Elige las [comprobaciones](docs/referencia/comprobaciones.md) según el cambio.
+
+## Ramas, commits y PR
+
+Usa `tipo/nombre` para las ramas y `tipo: nombre` para los commits. Los tipos son `feat`, `fix`, `docs` y `refactor`. Para preparar o revisar un PR, sigue la [guía](docs/guias/preparar-pr.md) y la [skill del repositorio](.agents/skills/preparar-pr/SKILL.md). Verifica los pasos de prueba, la persona asignada y las etiquetas. Si no se proporciona una issue, deja su sección vacía. Reserva las capturas de pantalla al revisor humano.
