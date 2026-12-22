@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 355" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="cielo" x2="0" y2="1">
+      <stop stop-color="#d8e3df"/><stop offset=".56" stop-color="#f7ebd1"/><stop offset="1" stop-color="#f6f4ec"/>
+    </linearGradient>
+    <linearGradient id="niebla" x2="0" y2="1">
+      <stop offset=".37" stop-color="#f6f4ec" stop-opacity="0"/><stop offset="1" stop-color="#f6f4ec"/>
+    </linearGradient>
+    <linearGradient id="roca" x2=".2" y2="1">
+      <stop stop-color="#4a6874"/><stop offset="1" stop-color="#b3c3bd"/>
+    </linearGradient>
+    <linearGradient id="luz">
+      <stop stop-color="#f6f4ec" stop-opacity=".65"/><stop offset=".42" stop-color="#f6f4ec" stop-opacity=".95"/><stop offset=".67" stop-color="#f6f4ec" stop-opacity="0"/>
+    </linearGradient>
+    <path id="ave" d="M-12-3Q-4-4 0 0 7-7 15-6 5-4 0 4-6-2-12-3Z"/>
+    <pattern id="vetas" width="35" height="55" patternUnits="userSpaceOnUse" patternTransform="skewX(-9)">
+      <path stroke="#e3dec6" stroke-width="1.5" opacity=".35" d="M0 0v55M7 13v24m9-37v25m0 12v18M20 20v12m12-30v49"/>
+    </pattern>
+    <path id="risco" d="m0 0 11-39 3-37 7-5 3-43 21-4 8 7 3 36 4 1 6 47 10 7L83 0Z"/>
+  </defs>
+  <path fill="url(#cielo)" d="M0 0h1440v355H0z"/>
+  <g stroke="#c19350" fill="none" opacity=".73">
+    <circle cx="877" cy="132" r="83"/><circle cx="877" cy="132" r="91" stroke-dasharray="1 5" stroke-width="3"/>
+    <circle cx="877" cy="132" r="67" fill="#efc786" stroke="none"/>
+    <path d="M877 11v57M763 132h228M874 36l3-6 3 6-3 6z"/>
+  </g>
+  <path fill="#fff9e6" opacity=".85" d="m655 92 129-8 43 2 12 4 83 3-177 3zm259-32 142-14 85 7 129-1-110 8zm-181 64 89-6 58 6 114 1-49 6H764Z"/>
+  <path fill="#acbcc0" d="m0 86 58 22 29-5 67 49 120-18 259 46 111-38 41-31 22 16 27-11 30 23 30-2 29 6 34-17 34 7 43-32 18 7 15-16 20 13 84-54 33 33 18-4 48 37 27-10 87 15 47-30 79-25 50-12v223H0Z"/>
+  <path fill="#829da6" d="m0 114 33 17 29-6 81 45 104-11 24 28 305 28 154-39 46-28 23 14 35-9 62 21 46-22 33 4 32-19 38-8 21-35 30-4 8 16 40 6 10 22 35-4 10-17 26-6 24-24 35 11 45-35 34 21 81 26 30-11 36-55v243H0Z"/>
+  <path fill="#f9efdb" opacity=".72" d="m577 172 257 14 162-27 92 1-119 14-126 32-188-5Z"/>
+  <g fill="url(#roca)">
+    <use href="#risco" transform="translate(1012 238) scale(.6 .8)"/>
+    <use href="#risco" transform="translate(1070 223) scale(1.4 1.25)"/>
+    <use href="#risco" transform="translate(1172 217) scale(.58 1.05)"/>
+    <use href="#risco" transform="translate(1210 228) scale(1.25 1.55)"/>
+    <use href="#risco" transform="translate(1273 206) scale(.85 1.33)"/>
+  </g>
+  <path fill="#38596a" d="M1440 49l-64 10-4 24-23 6-6 30-41 10-12 37-44 9-51-5-36 16-30-4-52 10-5 11-65 3-49 22 482 49ZM0 60l42 7 5 18 33 3 5 43 61 12 27 32 66 12 76 48H0Z"/>
+  <path fill="#284757" d="m1440 110-64 3-41 58-46 9-9 32-50 3-18 53 228 53Z"/>
+  <path fill="url(#vetas)" d="m1440 49-64 10-4 24-23 6-6 30-41 10-12 37-44 9-51-5-36 16-30-4-52 10-5 11 368 67Z"/>
+  <path fill="#edd2a1" opacity=".68" d="m1240 34 24-5-18 10-4 54-8 15zm-136 34 25-5-21 11-4 49-10 17zm245 21 21-6-17 10-10 26zm-47 40 29-6-25 11-16 32z"/>
+  <g fill="#375564"><use href="#ave" x="960" y="67"/><use href="#ave" transform="translate(984 50) scale(.72)"/><use href="#ave" transform="translate(994 77) scale(.5)"/><use href="#ave" transform="translate(795 56) scale(.6)"/></g>
+  <path d="M0 0h1440v355H0z" fill="url(#luz)"/>
+  <path d="M0 0h1440v355H0z" fill="url(#niebla)"/>
+</svg>

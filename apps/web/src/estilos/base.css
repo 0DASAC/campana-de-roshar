@@ -1,0 +1,22 @@
+@import './variables.css';
+
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--tinta);
+  background: var(--fondo);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: url('/mesetas.svg') center 72px / max(100%, 1080px) 355px no-repeat; }
+a { text-decoration: none; color: var(--azul); }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+svg { flex: none; }
+h1, h2, p, fieldset { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.1; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.6rem, 5vw, 4rem); letter-spacing: -.04em; }
+h2 { font-size: 1.75rem; }
+main { padding-bottom: 4rem; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+@media (max-width: 760px) {
+  body { background-position: 55% 72px; background-size: 920px 320px; }
+}

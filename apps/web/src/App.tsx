@@ -1,31 +1,23 @@
-import { useEffect, useState } from 'react';
-import { healthResponseSchema } from '@roshar/contracts';
+import { CabeceraPagina } from './componentes/Controles';
+import { useEstadoApi } from './useEstadoApi';
+import estilos from './App.module.css';
 
 export function App() {
-  const [status, setStatus] = useState('Conectando con la API…');
-
-  useEffect(() => {
-    const controller = new AbortController();
-    async function checkHealth() {
-      try {
-        const response = await fetch('/api/health', { signal: controller.signal });
-        if (!response.ok) throw new Error('La API no responde.');
-        const health = healthResponseSchema.parse(await response.json());
-        setStatus(`API conectada: ${health.service}`);
-      } catch {
-        if (!controller.signal.aborted) setStatus('No se pudo conectar con la API. Comprueba que el backend esté iniciado.');
-      }
-    }
-    void checkHealth();
-    return () => controller.abort();
-  }, []);
-
-  return (
-    <main>
-      <p className="eyebrow">El Archivo de las Tormentas · Campaña de rol</p>
-      <h1>Campaña de Roshar</h1>
+  const { activa, mensaje } = useEstadoApi();
+  return <>
+    <header className={estilos.barra}>
+      <div className={estilos.ancho}>
+        <a className={estilos.marca} href="/">
+          <img src="/brujula.svg" alt="" />Campaña de Roshar
+        </a>
+        <span className={estilos.estado} data-activa={activa} role="status">{mensaje}</span>
+      </div>
+    </header>
+    <main className={estilos.ancho}>
+      <CabeceraPagina antetitulo="El Archivo de las Tormentas" acciones={null}>
+        <h1>Campaña de Roshar</h1>
+      </CabeceraPagina>
       <p>Un lugar para tus personajes, sus habilidades y las aventuras que están por venir.</p>
-      <p className="status" role="status">{status}</p>
     </main>
-  );
+  </>;
 }

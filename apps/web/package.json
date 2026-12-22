@@ -15,14 +15,17 @@
     "@roshar/contracts": "workspace:*"
   },
   "devDependencies": {
-    "@roshar/typescript-config": "workspace:*",
     "@roshar/eslint-config": "workspace:*",
-    "typescript": "catalog:",
-    "eslint": "catalog:",
-    "vite": "8.4.4",
-    "@vitejs/plugin-react": "6.3.1",
+    "@roshar/typescript-config": "workspace:*",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
-    "@types/react-dom": "catalog:"
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "catalog:",
+    "jsdom": "^31.3.0",
+    "typescript": "catalog:",
+    "vite": "8.4.4"
   }
 }
