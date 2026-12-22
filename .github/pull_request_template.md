@@ -1,7 +1,6 @@
-<!-- Si se proporciona una issue, indica su número con # delante. En caso contrario deja la sección vacía.
-Las capturas de pantalla quedan reservadas al revisor humano. -->
-
 ## Issue relacionada
+
+<!-- Si tienes una issue, reemplaza esta línea por su número con # delante. Si no, deja la sección vacía. -->
 
 ## Problema o necesidad
 
@@ -12,6 +11,8 @@ Las capturas de pantalla quedan reservadas al revisor humano. -->
 <!-- Resume el resultado observable y el alcance de esta entrega. -->
 
 ## Capturas de pantalla
+
+<!-- Solo para el revisor humano. Reemplaza esta línea por capturas que muestren el resultado de la prueba. -->
 
 ## Cómo probar
 
