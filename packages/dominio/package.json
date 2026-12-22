@@ -1,0 +1,22 @@
+{
+  "name": "@roshar/dominio",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@roshar/typescript-config": "workspace:*",
+    "@roshar/eslint-config": "workspace:*",
+    "typescript": "catalog:",
+    "eslint": "catalog:"
+  }
+}

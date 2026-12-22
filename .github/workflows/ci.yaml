@@ -33,6 +33,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm db:deploy
+      - run: pnpm test
       - run: pnpm build
       - name: Comprobar API y PostgreSQL
         shell: bash
