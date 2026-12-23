@@ -9,6 +9,7 @@
   "include": [
     "src",
     "vite.config.ts",
-    "vercel.ts"
+    "vercel.ts",
+    "pruebas"
   ]
 }

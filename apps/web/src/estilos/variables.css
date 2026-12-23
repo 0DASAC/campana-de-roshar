@@ -1,0 +1,23 @@
+:root {
+  --tinta: #172f40;
+  --azul: #1f485f;
+  --oro: #926627;
+  --borde: #dad5c7;
+  --papel: #fffef9;
+  --serif: Georgia, 'Times New Roman', serif;
+  --fondo: #f6f4ec;
+  --barra: #142f40;
+  --peligro: #9a382d;
+  --foco: #bf8129;
+  --espacio-1: .25rem;
+  --espacio-2: .5rem;
+  --espacio-3: .75rem;
+  --espacio-4: 1rem;
+  --espacio-6: 1.5rem;
+  --espacio-8: 2rem;
+  --radio-campo: 4px;
+  --radio-boton: 6px;
+  --radio-panel: 10px;
+  --sombra-boton: 0 2px 5px #142f4014;
+  --sombra-panel: 0 6px 18px #1a36400a, 0 2px 3px #1a364008;
+}
