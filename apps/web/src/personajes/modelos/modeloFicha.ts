@@ -1,11 +1,11 @@
 // Adapta los valores del formulario al contrato de edición y reconstruye la ficha del borrador.
-import { edicionPersonaje, type EdicionPersonaje, type FichaPersonaje } from '@roshar/contracts';
+import { entradaEditarPersonaje, type EdicionPersonaje, type FichaPersonaje } from '@roshar/contracts';
 import { z } from 'zod';
 
 // Las filas vacías del formulario no son caminos. Las comas forman parte del nombre.
-export const esquemaFormulario = edicionPersonaje.safeExtend({
+export const esquemaFormulario = entradaEditarPersonaje.safeExtend({
   caminos: z.array(z.string()).transform(filas => filas.filter(nombre => nombre.trim()))
-    .pipe(edicionPersonaje.shape.caminos),
+    .pipe(entradaEditarPersonaje.shape.caminos),
 });
 
 export const numeroOpcional = (valor: string | number | null) =>

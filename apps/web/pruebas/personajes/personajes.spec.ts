@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { fichaPersonaje } from '@roshar/contracts';
+import { respuestaFichaPersonaje } from '@roshar/contracts';
 
 test('crea un personaje y permite cancelar o confirmar el borrado', async ({ page }) => {
   const nombre = 'Lira ' + crypto.randomUUID().slice(0, 8);
@@ -68,7 +68,7 @@ test('crea, edita, recarga y elimina una ficha en la campaña', async ({ page, r
   await expect(page.getByText('+5', { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
-  const ficha = fichaPersonaje.parse(await (await request.get(api)).json());
+  const ficha = respuestaFichaPersonaje.parse(await (await request.get(api)).json());
   expect(ficha.caminos).toEqual(['Erudito, médico', 'Explorador']);
   expect(ficha.saludActual).toBe(0);
   expect(ficha.saludMaxima).toBe(12);
@@ -82,7 +82,7 @@ test('crea, edita, recarga y elimina una ficha en la campaña', async ({ page, r
   await page.getByLabel('Agilidad, asignar 1 punto', { exact: true }).first().click();
   await page.getByText('Guardar', { exact: true }).click();
   await expect(page.getByText('Editar ficha')).toBeVisible();
-  const actualizada = fichaPersonaje.parse(await (await request.get(api)).json());
+  const actualizada = respuestaFichaPersonaje.parse(await (await request.get(api)).json());
   expect(actualizada.caminos).toEqual(['Explorador']);
   expect(actualizada.habilidades.find(h => h.id === 'agilidad')?.puntos).toBe(1);
   await page.getByRole('link', { name: 'Personajes', exact: true }).click();
