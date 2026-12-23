@@ -1,3 +1,4 @@
+// Proporciona el cliente Prisma compartido del servidor y clasifica los errores de conexión.
 import 'server-only';
 import './env';
 import { PrismaPg } from '@prisma/adapter-pg';

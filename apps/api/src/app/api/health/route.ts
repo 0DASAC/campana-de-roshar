@@ -1,3 +1,4 @@
+// Responde a las comprobaciones de disponibilidad de la API.
 import type { HealthResponse } from '@roshar/contracts';
 
 export function GET() {

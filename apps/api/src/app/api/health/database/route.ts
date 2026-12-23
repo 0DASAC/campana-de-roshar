@@ -1,3 +1,4 @@
+// Expone el estado de conexión de la API con PostgreSQL.
 import { checkDatabase } from '../../../../services/database-health';
 
 export const runtime = 'nodejs';

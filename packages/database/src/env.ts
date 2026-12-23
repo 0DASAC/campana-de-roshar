@@ -1,3 +1,4 @@
+// Localiza la raíz del monorepo y carga sus variables de entorno para el servidor.
 import { config } from 'dotenv';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';

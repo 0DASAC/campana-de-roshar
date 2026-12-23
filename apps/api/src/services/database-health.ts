@@ -1,3 +1,4 @@
+// Comprueba la disponibilidad de PostgreSQL mediante una consulta mínima.
 import { getDatabase } from '@roshar/database';
 
 export async function checkDatabase(): Promise<void> {
