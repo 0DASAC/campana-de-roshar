@@ -1,3 +1,4 @@
+// Expone los contratos compartidos y define la respuesta de disponibilidad de la API.
 import { z } from 'zod';
 
 export const healthResponseSchema = z.object({
