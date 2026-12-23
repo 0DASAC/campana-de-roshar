@@ -1,0 +1,17 @@
+.carta { margin-top: var(--espacio-3); }
+.carta > * + * { margin-top: var(--espacio-4); }
+.tipo { color: var(--oro); font-size: .78rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+.carta img { clear: right; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radio-boton); }
+.carta dl { margin: var(--espacio-4) 0 0; font-size: .94rem; }
+.carta dl div {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) 0;
+  border-bottom: 1px solid var(--borde);
+}
+.carta dt { font-weight: 600; color: var(--azul); }
+.carta dd { margin: 0; }
+.reglas, .descripcion { white-space: pre-line; }
+.descripcion { font: italic 1.08rem/1.5 var(--serif); color: var(--azul); }
+.carta small { display: block; font-size: .74rem; color: var(--azul); }

@@ -44,18 +44,23 @@ export const esquemaCatalogo = z.array(esquemaObjeto).refine(
   'Hay identificadores de objeto repetidos.',
 );
 
-export function propiedades(objeto: Objeto) {
+function caracteristicas(objeto: Objeto) {
   const datos: Record<string, string> = {};
-  if ('dadoDeDanio' in objeto) {
-    datos['Daño'] = formatearDados(objeto.dadoDeDanio) + ' ' + objeto.tipoDeDanio;
-    datos['Habilidad'] = objeto.habilidad;
-    datos['Alcance'] = objeto.alcance;
-    if (objeto.pericia) datos['Pericia'] = objeto.pericia;
-  }
+  if ('dadoDeDanio' in objeto) datos['Daño'] = formatearDados(objeto.dadoDeDanio) + ' ' + objeto.tipoDeDanio;
   if (objeto.tipo === 'Armadura') datos['Desvío'] = String(objeto.desvio);
   if ('cargas' in objeto && objeto.cargas !== undefined) datos['Cargas'] = String(objeto.cargas);
   if (objeto.tipo === 'Moneda') datos['Valor'] = objeto.marcos + ' marcos';
   if (objeto.tipo === 'Recompensa') datos['Rango'] = String(objeto.rango);
+  return datos;
+}
+
+export function propiedades(objeto: Objeto) {
+  const datos = caracteristicas(objeto);
+  if ('dadoDeDanio' in objeto) {
+    datos['Habilidad'] = objeto.habilidad;
+    datos['Alcance'] = objeto.alcance;
+    if (objeto.pericia) datos['Pericia'] = objeto.pericia;
+  }
   if ('rasgos' in objeto) {
     datos['Rasgos'] = objeto.rasgos.join(', ') || '—';
     datos['Rasgos de experto'] = objeto.rasgosDeExperto.join(', ') || '—';
@@ -65,7 +70,5 @@ export function propiedades(objeto: Objeto) {
 
 export function resumen(objeto: Objeto) {
   if (objeto.tipo === 'Equipo') return objeto.reglas ? 'Con reglas de uso' : 'Uso general';
-  return Object.entries(propiedades(objeto))
-    .filter(([clave]) => ['Daño', 'Desvío', 'Cargas', 'Valor', 'Rango'].includes(clave))
-    .map(([clave, valor]) => clave + ' ' + valor).join(' · ');
+  return Object.entries(caracteristicas(objeto)).map(([clave, valor]) => clave + ' ' + valor).join(' · ');
 }
