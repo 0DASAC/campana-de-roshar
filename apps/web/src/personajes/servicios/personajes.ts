@@ -1,5 +1,5 @@
 // Encapsula las llamadas HTTP de personajes y valida los datos recibidos de la API.
-import { listaPersonajes, resumenPersonaje } from '@roshar/contracts';
+import { respuestaListaPersonajes, respuestaResumenPersonaje } from '@roshar/contracts';
 
 async function solicitar(ruta = '', opciones?: RequestInit): Promise<unknown> {
   const respuesta = await fetch('/api/personajes' + ruta, opciones);
@@ -18,11 +18,11 @@ function escritura(method: 'POST', datos: unknown) {
 const rutaFicha = (id: string) => '/' + encodeURIComponent(id);
 
 export async function listar(signal: AbortSignal) {
-  return listaPersonajes.parse(await solicitar('', { signal }));
+  return respuestaListaPersonajes.parse(await solicitar('', { signal }));
 }
 
 export async function crear(nombre: string) {
-  return resumenPersonaje.parse(await solicitar('', escritura('POST', { nombre })));
+  return respuestaResumenPersonaje.parse(await solicitar('', escritura('POST', { nombre })));
 }
 
 export function eliminar(id: string) {

@@ -1,7 +1,7 @@
 // Recoge y valida el nombre para solicitar la creación de un personaje.
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { nuevoPersonaje, type ResumenPersonaje } from '@roshar/contracts';
+import { entradaCrearPersonaje, type ResumenPersonaje } from '@roshar/contracts';
 import { Acciones, Aviso, Boton, Campo, Dialogo, Etiqueta } from '../../componentes/Controles';
 
 type Propiedades = {
@@ -13,7 +13,7 @@ type Propiedades = {
 };
 
 export function FormularioPersonaje({ personaje, alCerrar, alConfirmar, ocupado, error }: Propiedades) {
-  const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(nuevoPersonaje) });
+  const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(entradaCrearPersonaje) });
   return <Dialogo titulo={personaje ? 'Eliminar personaje' : 'Nuevo personaje'} ocupado={ocupado} alCerrar={alCerrar}>
     <form onSubmit={personaje
       ? evento => { evento.preventDefault(); void alConfirmar(personaje.nombre); }
