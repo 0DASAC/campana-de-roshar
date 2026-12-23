@@ -38,7 +38,7 @@ La web aplica modelo, vista y controlador con funciones y componentes React. Cad
 
 La ficha confirmada permanece visible al cancelar. Al editar se monta un formulario con los valores iniciales. Si falla el envío, se conserva el borrador. Solo después del guardado se aplican las preferencias pendientes y se confirma la ficha. Las medidas se mantienen en unidades base y se redondean únicamente al mostrarlas.
 
-En la API, los [controladores HTTP](../../apps/api/src/app/api/personajes) validan las peticiones y eligen el estado de la respuesta. El [servicio](../../apps/api/src/personajes/servicioPersonajes.ts) completa el catálogo y decide qué asignaciones persistir. El [repositorio](../../apps/api/src/personajes/repositorioPersonajes.ts) agrupa la actualización y la sustitución de puntos en una transacción Prisma. Los cambios de comportamiento se cubren con las [pruebas correspondientes](../referencia/comprobaciones.md#pruebas).
+En la API, los [controladores HTTP](../../apps/api/src/app/api/personajes) validan las peticiones y eligen el estado de la respuesta. El [servicio de personajes](../../apps/api/src/personajes/servicioPersonajes.ts) reúne las operaciones y el acceso a Prisma: completa el catálogo, comprueba las asignaciones y agrupa la actualización de la ficha y la sustitución de puntos en una transacción. Las consultas y escrituras permanecen en el servicio, sin una capa de repositorios separada. La [prueba de integración](../../apps/api/pruebas/personajes/servicioPersonajes.integracion.ts) comprueba la reversión ante un fallo de persistencia. Los cambios de comportamiento se cubren con las [pruebas correspondientes](../referencia/comprobaciones.md#pruebas).
 
 ## Estilos y componentes
 
