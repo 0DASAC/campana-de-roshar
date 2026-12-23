@@ -1,8 +1,50 @@
-// Completa las fichas con el catálogo de habilidades y valida las asignaciones antes de guardarlas.
-import { respuestaFichaPersonaje, type EdicionPersonaje, type FichaPersonaje } from '@roshar/contracts';
-import { buscarPersonaje, leerCatalogo, sustituirFicha } from './repositorioPersonajes';
+// Gestiona los personajes, valida sus habilidades y guarda las fichas con Prisma en una transacción.
+import { getDatabase } from '@roshar/database';
+import { respuestaFichaPersonaje, type EdicionPersonaje, type FichaPersonaje, type ResumenPersonaje } from '@roshar/contracts';
 
-export { crearPersonaje, listarPersonajes, eliminarPersonaje } from './repositorioPersonajes';
+const resumen = { id: true, nombre: true, nombreJugador: true, ascendencia: true, nivel: true } as const;
+
+export function listarPersonajes(): Promise<ResumenPersonaje[]> {
+  return getDatabase().personaje.findMany({
+    select: resumen,
+    orderBy: [{ nombre: 'asc' }, { id: 'asc' }],
+  });
+}
+
+export function crearPersonaje(nombre: string): Promise<ResumenPersonaje> {
+  return getDatabase().personaje.create({ data: { nombre }, select: resumen });
+}
+
+function buscarPersonaje(id: string) {
+  return getDatabase().personaje.findUnique({
+    where: { id },
+    omit: { creadoEn: true, actualizadoEn: true },
+    include: { habilidades: true },
+  });
+}
+
+function leerCatalogo() {
+  return getDatabase().habilidad.findMany({ orderBy: { id: 'asc' } });
+}
+
+export function sustituirFicha(id: string, { habilidades, ...datos }: EdicionPersonaje) {
+  return getDatabase().$transaction(async transaccion => {
+    const cambio = await transaccion.personaje.updateMany({ where: { id }, data: datos });
+    if (!cambio.count) return false;
+    await transaccion.habilidadPersonaje.deleteMany({ where: { personajeId: id } });
+    if (habilidades.length) {
+      await transaccion.habilidadPersonaje.createMany({
+        data: habilidades.map(fila => ({ personajeId: id, habilidadId: fila.id, puntos: fila.puntos })),
+      });
+    }
+    return true;
+  });
+}
+
+export async function eliminarPersonaje(id: string) {
+  const resultado = await getDatabase().personaje.deleteMany({ where: { id } });
+  return resultado.count > 0;
+}
 
 export async function obtenerFicha(id: string): Promise<FichaPersonaje | null> {
   const personaje = await buscarPersonaje(id);

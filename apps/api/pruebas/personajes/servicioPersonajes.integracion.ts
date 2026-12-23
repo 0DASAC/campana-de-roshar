@@ -1,7 +1,6 @@
 import { expect, it } from 'vitest';
 import { entradaEditarPersonaje } from '@roshar/contracts';
-import { crearPersonaje, eliminarPersonaje, sustituirFicha } from '../../src/personajes/repositorioPersonajes';
-import { obtenerFicha } from '../../src/personajes/servicioPersonajes';
+import { crearPersonaje, eliminarPersonaje, obtenerFicha, sustituirFicha } from '../../src/personajes/servicioPersonajes';
 
 it('revierte los cambios y recupera las asignaciones anteriores si falla la inserción de puntos', async () => {
   if (!process.env.BASE_PRUEBAS || process.env.DATABASE_URL !== process.env.BASE_PRUEBAS) {
