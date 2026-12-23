@@ -72,3 +72,90 @@ model HabilidadPersonaje {
 
   @@id([personajeId, habilidadId])
 }
+
+enum TipoObjeto {
+  Arma
+  Armadura
+  Fabrial
+  Equipo
+  Moneda
+  Recompensa
+}
+
+/// Definición común del catálogo, independiente de los ejemplares de cada personaje.
+model Objeto {
+  id                 String        @id
+  nombre             String
+  tipo               TipoObjeto
+  imagen             String
+  descripcion        String?
+  reglas             String?
+  objetoInvestido    Boolean       @default(false)
+  ilustradorOriginal String?
+  derechosOriginales String?
+  arma               Arma?
+  armadura           Armadura?
+  fabrial            Fabrial?
+  moneda             Moneda?
+  recompensa         Recompensa?
+  rasgos             ObjetoRasgo[]
+}
+
+model Arma {
+  objetoId        String  @id
+  objeto          Objeto  @relation(fields: [objetoId], references: [id], onDelete: Cascade)
+  habilidad       String
+  cantidadDados   Int
+  carasDado       Int
+  tipoDeDanio     String
+  alcance         String
+  pericia         String?
+  manosNecesarias Int
+  manosConPericia Int
+}
+
+model Armadura {
+  objetoId String @id
+  objeto   Objeto @relation(fields: [objetoId], references: [id], onDelete: Cascade)
+  desvio   Int
+  cargas   Int?
+}
+
+model Fabrial {
+  objetoId String @id
+  objeto   Objeto @relation(fields: [objetoId], references: [id], onDelete: Cascade)
+  cargas   Int
+}
+
+model Moneda {
+  objetoId    String  @id
+  objeto      Objeto  @relation(fields: [objetoId], references: [id], onDelete: Cascade)
+  marcos      Int
+  soloReverso Boolean @default(false)
+}
+
+model Recompensa {
+  objetoId String @id
+  objeto   Objeto @relation(fields: [objetoId], references: [id], onDelete: Cascade)
+  rango    Int
+}
+
+model Rasgo {
+  id      String        @id
+  nombre  String        @unique
+  objetos ObjetoRasgo[]
+}
+
+model ObjetoRasgo {
+  objetoId  String
+  rasgoId   String
+  deExperto Boolean
+  orden     Int
+  /// Conserva los valores y las excepciones tal como aparecen en la carta.
+  texto     String
+  objeto    Objeto  @relation(fields: [objetoId], references: [id], onDelete: Cascade)
+  rasgo     Rasgo   @relation(fields: [rasgoId], references: [id], onDelete: Restrict)
+
+  @@id([objetoId, deExperto, orden])
+  @@index([rasgoId, deExperto])
+}
