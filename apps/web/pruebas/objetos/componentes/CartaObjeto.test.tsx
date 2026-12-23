@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, expect, test } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import datos from '../../../src/objetos/catalogo/objetos.json';
+import datos from '../ejemplos.json';
 import { CartaObjeto } from '../../../src/objetos/componentes/CartaObjeto';
-import { esquemaObjeto } from '../../../src/objetos/modelos/objeto';
+import { esquemaObjeto } from '@roshar/contracts';
 
 afterEach(cleanup);
 

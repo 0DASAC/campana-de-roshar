@@ -1,6 +1,6 @@
 // Coordina la carga del catálogo, los reintentos y la carta seleccionada.
 import { useEffect, useState } from 'react';
-import type { Objeto } from '../modelos/objeto';
+import type { Objeto } from '@roshar/contracts';
 import { cargarCatalogo } from '../servicios/catalogo';
 import { VistaObjetos } from '../vistas/VistaObjetos';
 

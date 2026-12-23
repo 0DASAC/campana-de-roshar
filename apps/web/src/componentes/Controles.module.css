@@ -59,7 +59,8 @@
   overflow-wrap: anywhere;
 }
 .dialogo { composes: panel; width: min(435px, 93%); padding: var(--espacio-8); }
-.dialogo::backdrop { background: #0b213699; }
+.sinMarco { border: 0; padding: 0; background: transparent; color: inherit; max-height: 92dvh; overscroll-behavior: contain; border-radius: var(--radio-panel); }
+.sinMarco::backdrop, .dialogo::backdrop { background: #0b213699; }
 .dialogo p, .dialogo .etiqueta { margin: var(--espacio-6) 0; }
 .dialogo .acciones { display: flex; }
 .aviso { padding: 3.5rem 1rem 4.5rem; text-align: center; }

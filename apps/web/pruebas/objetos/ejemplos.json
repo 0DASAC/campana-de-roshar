@@ -1,0 +1,123 @@
+[
+  {
+    "id": "esferas-80-marcos",
+    "nombre": "Esferas (80 marcos)",
+    "tipo": "Moneda",
+    "marcos": 80,
+    "soloReverso": true,
+    "imagen": "ilustraciones/esferas-80-marcos.svg"
+  },
+  {
+    "id": "libro",
+    "nombre": "Libro",
+    "tipo": "Equipo",
+    "reglas": "Cuando dispones de tiempo para consultar este libro mientras haces una prueba relacionada con tu atributo Intelecto, se considera que tienes pericia en el tema.",
+    "descripcion": "Descripción de prueba.",
+    "imagen": "ilustraciones/libro.svg"
+  },
+  {
+    "id": "dolorial-aumentador",
+    "nombre": "Dolorial (aumentador)",
+    "tipo": "Fabrial",
+    "habilidad": "Armamento ligero",
+    "dadoDeDanio": {
+      "cantidad": 1,
+      "caras": 6
+    },
+    "tipoDeDanio": "vital",
+    "alcance": "cuerpo a cuerpo",
+    "rasgos": [],
+    "rasgosDeExperto": [],
+    "cargas": 3,
+    "reglas": "Reglas de prueba.",
+    "descripcion": "Descripción de prueba.",
+    "subtipo": "Arma",
+    "imagen": "ilustraciones/dolorial-aumentador.svg",
+    "manosNecesarias": 1,
+    "manosConPericia": 1
+  },
+  {
+    "id": "uniforme",
+    "nombre": "Uniforme",
+    "tipo": "Armadura",
+    "desvio": 0,
+    "rasgos": [
+      "Presentable"
+    ],
+    "rasgosDeExperto": [],
+    "descripcion": "Descripción de prueba.",
+    "imagen": "ilustraciones/uniforme.svg"
+  },
+  {
+    "id": "armadura-esquirlada",
+    "nombre": "Armadura esquirlada",
+    "tipo": "Armadura",
+    "desvio": 5,
+    "rasgos": [
+      "Peligrosa"
+    ],
+    "rasgosDeExperto": [
+      "pierde el rasgo Peligrosa"
+    ],
+    "cargas": 4,
+    "objetoInvestido": true,
+    "reglas": "Reglas de prueba.",
+    "imagen": "ilustraciones/armadura-esquirlada.svg"
+  },
+  {
+    "id": "hoja-esquirlada",
+    "nombre": "Hoja esquirlada",
+    "tipo": "Arma",
+    "habilidad": "Armamento pesado",
+    "dadoDeDanio": {
+      "cantidad": 2,
+      "caras": 8
+    },
+    "tipoDeDanio": "espiritual",
+    "alcance": "cuerpo a cuerpo",
+    "rasgos": [
+      "Mortífera",
+      "Peligrosa"
+    ],
+    "rasgosDeExperto": [
+      "pierde el rasgo Peligrosa"
+    ],
+    "objetoInvestido": true,
+    "reglas": "Reglas de prueba.",
+    "descripcion": "Descripción de prueba.",
+    "imagen": "ilustraciones/hoja-esquirlada.svg",
+    "manosNecesarias": 1,
+    "manosConPericia": 1
+  },
+  {
+    "id": "esmeralda-gema-de-fabrial",
+    "nombre": "Esmeralda (gema de fabrial)",
+    "tipo": "Recompensa",
+    "rango": 1,
+    "reglas": "Reglas de prueba.",
+    "descripcion": "Descripción de prueba.",
+    "imagen": "ilustraciones/esmeralda-gema-de-fabrial.svg"
+  },
+  {
+    "id": "escudo",
+    "nombre": "Escudo",
+    "tipo": "Arma",
+    "habilidad": "Armamento pesado",
+    "dadoDeDanio": {
+      "cantidad": 1,
+      "caras": 4
+    },
+    "tipoDeDanio": "golpe",
+    "alcance": "cuerpo a cuerpo",
+    "rasgos": [
+      "Defensiva"
+    ],
+    "rasgosDeExperto": [
+      "Mano secundaria"
+    ],
+    "descripcion": "Descripción de prueba.",
+    "imagen": "ilustraciones/escudo.svg",
+    "manosNecesarias": 1,
+    "manosConPericia": 1
+  }
+]

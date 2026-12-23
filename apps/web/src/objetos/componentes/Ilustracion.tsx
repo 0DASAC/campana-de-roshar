@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Objeto } from '../modelos/objeto';
+import type { Objeto } from '@roshar/contracts';
 
 export function Ilustracion({ objeto, miniatura = false }: { objeto: Objeto; miniatura?: boolean }) {
   const [fallo, indicarFallo] = useState(false);

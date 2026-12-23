@@ -1,4 +1,5 @@
 const trazos = {
+  cerrar: 'M5 5 19 19M5 19 19 5',
   sumar: 'M12 5v14M5 12h14',
   volver: 'M20 12H4m7-7-7 7 7 7',
   abrir: 'm9 5 7 7-7 7',

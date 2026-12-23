@@ -1,13 +1,20 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { expect, test } from 'vitest';
-import datos from '../../../src/objetos/catalogo/objetos.json';
+import { afterEach, expect, test, vi } from 'vitest';
+import { cargarCatalogo } from '../../../src/objetos/servicios/catalogo';
+import ejemplos from '../ejemplos.json';
 
-test('cada entrada tiene una ilustración propia con el título de su carta', () => {
-  const carpeta = new URL('../../../src/objetos/catalogo/', import.meta.url);
-  const archivos = readdirSync(new URL('ilustraciones/', carpeta));
-  expect(datos).toHaveLength(52);
-  expect(datos.map(dato => dato.imagen).sort()).toEqual(archivos.map(nombre => 'ilustraciones/' + nombre).sort());
-  for (const dato of datos) {
-    expect(readFileSync(new URL(dato.imagen, carpeta), 'utf8')).toContain('<title>' + dato.nombre + '</title>');
-  }
+afterEach(() => vi.unstubAllGlobals());
+
+test('solicita las cartas a la API, resuelve los SVG y conserva el orden en español', async () => {
+  const solicitar = vi.fn().mockResolvedValue(Response.json(ejemplos));
+  vi.stubGlobal('fetch', solicitar);
+  const { signal } = new AbortController();
+  const objetos = await cargarCatalogo(signal);
+  expect(solicitar).toHaveBeenCalledWith('/api/objetos', { signal });
+  expect(objetos[0]?.id).toBe('armadura-esquirlada');
+  for (const objeto of objetos) expect(objeto.imagen).toContain(objeto.id);
+});
+
+test('rechaza las respuestas que no cumplen el contrato', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json([{ tipo: 'Arma' }])));
+  await expect(cargarCatalogo(new AbortController().signal)).rejects.toThrow();
 });

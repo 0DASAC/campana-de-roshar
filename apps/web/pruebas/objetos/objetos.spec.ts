@@ -34,7 +34,7 @@ test('navega entre índices y abre una carta larga desde el teclado', async ({ p
 });
 
 test('reintenta el catálogo y mantiene los datos si falta una ilustración', async ({ page }) => {
-  await page.route('**/assets/objetos-*.json', ruta => ruta.fulfill({ status: 503 }), { times: 1 });
+  await page.route('**/api/objetos', ruta => ruta.fulfill({ status: 503 }), { times: 1 });
   await page.route('**/assets/dolorial-aumentador-*.svg', ruta => ruta.abort());
   await page.goto('/objetos');
   await page.getByRole('button', { name: 'Reintentar' }).click();
@@ -43,4 +43,29 @@ test('reintenta el catálogo y mantiene los datos si falta una ilustración', as
   await expect(carta).toContainText('Ilustración no disponible');
   await expect(carta).toContainText('1d6 vital');
   await expect(carta).toContainText('Cargas3');
+});
+
+test('resuelve las 52 ilustraciones y adapta el detalle de las armas al ancho disponible', async ({ page }) => {
+  await page.goto('/objetos');
+  const tabla = page.getByRole('table');
+  const imagenes = tabla.locator('img');
+  await expect(imagenes).toHaveCount(52);
+  const titulos = await imagenes.evaluateAll(async elementos => Promise.all(elementos.map(async elemento => {
+    const svg = await (await fetch((elemento as HTMLImageElement).src)).text();
+    return new DOMParser().parseFromString(svg, 'image/svg+xml').querySelector('title')?.textContent;
+  })));
+  expect(titulos).toEqual(await tabla.getByRole('button').allTextContents());
+
+  await tabla.getByRole('button', { name: 'Espada larga' }).click();
+  const carta = page.getByRole('dialog');
+  await expect(carta).toContainText('2 · Con pericia 1');
+  await expect(carta.getByRole('heading', { name: 'Espada larga' })).toBeVisible();
+  const imagen = await carta.getByRole('img').boundingBox();
+  const valores = await carta.getByText('1d8 laceración').boundingBox();
+  if (!imagen || !valores) throw new Error('Falta la ilustración o el daño.');
+  if (await page.evaluate(() => matchMedia('(max-width: 640px)').matches)) {
+    expect(valores.y).toBeGreaterThanOrEqual(imagen.y + imagen.height);
+  } else {
+    expect(valores.x).toBeGreaterThanOrEqual(imagen.x + imagen.width);
+  }
 });

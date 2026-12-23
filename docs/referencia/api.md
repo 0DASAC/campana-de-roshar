@@ -1,4 +1,4 @@
-# Personajes y estado de la API
+# Personajes, objetos y estado de la API
 
 ## Personajes
 
@@ -27,6 +27,12 @@ La API usa kilogramos (`capacidadLevantamientoKg`) y metros (`movimientoMetros`,
 La [ficha](../../apps/web/src/personajes/componentes/EstadisticasSecundarias.tsx) convierte cada medida a la unidad elegida. Las [preferencias](../../apps/web/src/personajes/servicios/preferenciasUnidades.ts) se guardan en `localStorage` bajo `roshar.unidades` y se comparten entre los personajes del mismo navegador y origen. En lectura se aplican al instante. En edición admiten **Guardar** y **Cancelar**.
 
 Para guardar `2d8`, envía `cantidadDadosRecuperacion` igual a 2 y `carasDadoRecuperacion` igual a 8. La cantidad debe ser un entero positivo y las caras pueden ser 4, 6, 8, 10, 12 o 20. Para quitar los dados, envía ambos campos con `null`.
+
+## Objetos
+
+`GET /api/objetos` devuelve 200 con la lista de cartas del [catálogo](../especificaciones/catalogo-objetos.md), incluidas las propiedades de cada tipo y las rutas relativas de los SVG. La [API](../../apps/api/src/objetos/servicioObjetos.ts) consulta PostgreSQL en cada petición y valida la respuesta con el [contrato compartido](../../packages/contracts/src/objetos.ts). Devuelve 503 si la base no está disponible o 500 ante un fallo inesperado. La consulta no exige autenticación.
+
+Aplicar la migración del catálogo antes de desplegar la API y después publicar la web.
 
 ## Estado
 

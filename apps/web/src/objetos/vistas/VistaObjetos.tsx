@@ -2,7 +2,8 @@ import { Aviso, Boton, CabeceraPagina, Dialogo, Panel } from '../../componentes/
 import { Icono } from '../../componentes/Icono';
 import { CartaObjeto } from '../componentes/CartaObjeto';
 import { Ilustracion } from '../componentes/Ilustracion';
-import { resumen, type Objeto } from '../modelos/objeto';
+import type { Objeto } from '@roshar/contracts';
+import { resumen } from '../modelos/objeto';
 import estilos from './VistaObjetos.module.css';
 
 type Propiedades = {
@@ -39,9 +40,8 @@ export function VistaObjetos({ objetos, error, seleccionado, alSeleccionar, alRe
         </tbody>
       </table>}
     </Panel>
-    {seleccionado && <Dialogo titulo={seleccionado.nombre} alCerrar={cerrar} ocupado={false}>
-      <div className={estilos.cierre}><Boton variante="secundario" onClick={cerrar}>Cerrar</Boton></div>
-      <CartaObjeto objeto={seleccionado} />
+    {seleccionado && <Dialogo titulo={seleccionado.nombre} alCerrar={cerrar} ocupado={false} sinMarco>
+      <CartaObjeto objeto={seleccionado} alCerrar={cerrar} />
     </Dialogo>}
   </>;
 }

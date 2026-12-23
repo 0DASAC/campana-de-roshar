@@ -4,6 +4,10 @@ titulo: Catálogo de objetos
 tipo: especificacion
 estado: implementada
 alcance:
+  - packages/database/prisma
+  - packages/contracts/src/objetos.ts
+  - apps/api/src/objetos
+  - apps/api/src/app/api/objetos
   - apps/web/src/objetos
   - apps/web/src/rutas
   - apps/web/src/componentes/Controles.tsx
@@ -24,21 +28,19 @@ La primera entrega es de consulta. Quedan fuera la edición del catálogo, los u
 
 ### Almacenamiento
 
-Git conserva una copia normalizada de los datos en `apps/web/src/objetos/catalogo/objetos.json` y los 52 SVG en la subcarpeta `ilustraciones/`. Este catálogo es la fuente de los datos de la aplicación. La aplicación no depende de las fotografías ni de la carpeta del escritorio. Los textos de las cartas se mantienen separados de las etiquetas de interfaz de React.
+PostgreSQL conserva los textos, los créditos de origen, las propiedades y la ruta de la ilustración. La [migración](../../packages/database/prisma/migrations/20261223110000_catalogo_objetos/migration.sql) crea las tablas y carga las 52 cartas una sola vez. Cada objeto conserva su identificador aunque cambien el nombre o la ilustración.
 
-El [servicio local](../../apps/web/src/objetos/servicios/catalogo.ts) solicita el JSON al entrar en Objetos y resuelve las rutas relativas de `imagen` mediante `import.meta.glob`. La vista usa las URL generadas en elementos `img`. Así Vite incluye los archivos en el despliegue y actualiza sus URL al cambiar el contenido. La tabla puede cargar las miniaturas de forma diferida.
+El [esquema Prisma](../../packages/database/prisma/schema.prisma) relaciona Objeto con Arma, Armadura, Fabrial, Moneda y Recompensa. Un fabrial puede tener además una fila en Arma. ObjetoRasgo enlaza los rasgos con la carta y conserva su orden, el texto impreso y si son de experto. Las armas registran cuántas manos requieren normalmente y con pericia. La espada larga y la lanza corta pasan de dos a una. El mandoble sigue requiriendo dos. Estos valores describen las armas y todavía no restringen el inventario.
 
-Los datos son pequeños, comunes a toda la campaña y de solo lectura. Versionarlos junto con sus imágenes permite revisar cada cambio y desplegar ambos a la vez sin sincronizar bases de datos. Corregir un texto exigirá volver a desplegar la web. Esta fase no requiere API nueva, Prisma, migraciones ni almacenamiento externo.
-
-Cada definición tiene un `id` de texto estable y único, asignado durante la importación, por ejemplo `espada-larga`. Mantenerlo aunque cambien el nombre o la ilustración. Cuando el servidor necesite validar asignaciones, se podrá compartir el catálogo o importarlo a PostgreSQL conservando los identificadores. La edición en línea, el contenido por campaña o el acceso restringido justificarían servir los datos desde la API. Si las imágenes también fueran privadas, requerirían acceso controlado. Las cantidades y cargas restantes pertenecerían a cada ejemplar.
+El [servicio web](../../apps/web/src/objetos/servicios/catalogo.ts) consulta `GET /api/objetos` y resuelve las rutas de los SVG incluidos en la web mediante `import.meta.glob`. Los cambios de texto se leen en la siguiente consulta. Añadir una ilustración requiere desplegar el archivo con la web.
 
 ### Modelo de datos
 
-El [modelo](../../apps/web/src/objetos/modelos/objeto.ts) valida con Zod mediante variantes por `tipo` y bloques reutilizables. Inferir los tipos de TypeScript del esquema. Mantener los campos comunes `id`, `nombre`, `tipo` e `imagen`. Conservar cuando existan `descripcion`, `reglas`, `objetoInvestido`, `soloReverso`, `ilustradorOriginal` y `derechosOriginales`. Los dos últimos identifican la carta de origen y deben distinguirse de la autoría del SVG.
+El [contrato compartido](../../packages/contracts/src/objetos.ts) valida con Zod mediante variantes por `tipo` y bloques reutilizables. Inferir los tipos de TypeScript del esquema. Mantener los campos comunes `id`, `nombre`, `tipo` e `imagen`. Conservar cuando existan `descripcion`, `reglas`, `objetoInvestido`, `soloReverso`, `ilustradorOriginal` y `derechosOriginales`. Los dos últimos identifican la carta de origen y deben distinguirse de la autoría del SVG.
 
 | Tipo | Cantidad inicial | Campos específicos |
 | --- | ---: | --- |
-| Arma | 21 | `habilidad`, `dadoDeDanio`, `tipoDeDanio`, `alcance`, `rasgos`, `rasgosDeExperto` y `pericia` opcional |
+| Arma | 21 | `manosNecesarias`, `manosConPericia`, `habilidad`, `dadoDeDanio`, `tipoDeDanio`, `alcance`, `rasgos`, `rasgosDeExperto` y `pericia` opcional |
 | Armadura | 7 | `desvio`, `rasgos`, `rasgosDeExperto` y `cargas` cuando proceda |
 | Fabrial | 9 | `cargas` y `reglas`. Si `subtipo` es `Arma`, exigir también el bloque de arma |
 | Equipo | 8 | Descripción y reglas cuando existan |
@@ -61,7 +63,7 @@ El [modelo](../../apps/web/src/objetos/modelos/objeto.ts) valida con Zod mediant
 
 Las [rutas de los índices](../../apps/web/src/rutas/Rutas.tsx) comparten la navegación. La ficha de personaje queda fuera de esa disposición. [Vercel](../../apps/web/vercel.ts) permite recargar directamente `/objetos`.
 
-El [controlador](../../apps/web/src/objetos/controladores/ControladorObjetos.tsx) gestiona la carga y el identificador seleccionado. La [vista](../../apps/web/src/objetos/vistas/VistaObjetos.tsx) monta la [carta](../../apps/web/src/objetos/componentes/CartaObjeto.tsx) en el diálogo compartido. La carta recibe un objeto y se puede reutilizar sin la tabla.
+El [controlador](../../apps/web/src/objetos/controladores/ControladorObjetos.tsx) gestiona la carga y el identificador seleccionado. La [vista](../../apps/web/src/objetos/vistas/VistaObjetos.tsx) monta la [carta](../../apps/web/src/objetos/componentes/CartaObjeto.tsx) en el diálogo compartido. La carta coloca la ilustración junto a las propiedades principales en escritorio y encima de ellas en móvil. La cabecera identifica el tipo y el nombre. Las reglas se separan de la descripción en cursiva.
 
 ## Criterios de aceptación
 
@@ -76,6 +78,6 @@ El [controlador](../../apps/web/src/objetos/controladores/ControladorObjetos.tsx
 
 ## Verificación
 
-Las pruebas de [modelo](../../apps/web/pruebas/objetos/modelos/objeto.test.ts), [recursos](../../apps/web/pruebas/objetos/servicios/catalogo.test.ts) y [carta](../../apps/web/pruebas/objetos/componentes/CartaObjeto.test.tsx) verifican los campos, la correspondencia de las imágenes y los casos especiales. Las [pruebas de navegador](../../apps/web/pruebas/objetos/objetos.spec.ts) cubren navegación, teclado, recarga y recuperación ante errores en escritorio y móvil.
+Las [pruebas de integración](../../apps/api/pruebas/objetos/servicioObjetos.integracion.ts) comprueban la carga inicial y los requisitos de manos. Las pruebas de [modelo](../../apps/web/pruebas/objetos/modelos/objeto.test.ts), [recursos](../../apps/web/pruebas/objetos/servicios/catalogo.test.ts) y [carta](../../apps/web/pruebas/objetos/componentes/CartaObjeto.test.tsx) verifican los campos, la correspondencia de las imágenes y los casos especiales. Las [pruebas de navegador](../../apps/web/pruebas/objetos/objetos.spec.ts) cubren navegación, teclado, recarga y recuperación ante errores en escritorio y móvil.
 
 Desde la raíz ejecutar `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` y `pnpm test:navegador` según las [comprobaciones del proyecto](../referencia/comprobaciones.md). Tras desplegar, abrir directamente `/objetos` y comprobar la recarga de la tabla en Vercel.

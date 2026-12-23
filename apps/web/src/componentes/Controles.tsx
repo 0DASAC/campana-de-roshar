@@ -45,8 +45,9 @@ export function CabeceraPagina({ antetitulo, children, acciones, compacta }: {
   </div>;
 }
 
-export function Dialogo({ titulo, alCerrar, ocupado, children }: {
+export function Dialogo({ titulo, alCerrar, ocupado, children, sinMarco }: {
   titulo: string; alCerrar: () => void; ocupado: boolean; children: ReactNode;
+  sinMarco?: boolean;
 }) {
   const dialogo = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
@@ -54,9 +55,9 @@ export function Dialogo({ titulo, alCerrar, ocupado, children }: {
     elemento.showModal();
     return () => elemento.close();
   }, []);
-  return <dialog ref={dialogo} className={estilos.dialogo} aria-label={titulo}
+  return <dialog ref={dialogo} className={sinMarco ? estilos.sinMarco : estilos.dialogo} aria-label={titulo}
     onCancel={evento => { evento.preventDefault(); if (!ocupado) alCerrar(); }}>
-    <h2>{titulo}</h2>
+    {!sinMarco && <h2>{titulo}</h2>}
     {children}
   </dialog>;
 }
