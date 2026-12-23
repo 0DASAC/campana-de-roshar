@@ -1,0 +1,27 @@
+.registro { overflow: hidden; }
+.registro table { width: 100%; border-collapse: collapse; text-align: left; }
+.registro th, .registro td { padding: 1rem 1.55rem; }
+.registro th { background: #f2efe5; color: #5c665f; }
+.registro th:last-child, .registro td:last-child:not([colspan]) { text-align: right; }
+.registro td { border-top: 1px solid var(--borde); font-size: .92rem; }
+.registro td:first-child { width: 32%; }
+.registro tbody tr:hover { background: #faf8f0; }
+.nombre { font: bold 1.15rem var(--serif); vertical-align: middle; color: var(--tinta); }
+.sello { display: grid; place-items: center; flex: none; width: 39px; height: 39px; border: 1px solid #d8c293; border-radius: 50%; background: #f7f0dc; color: var(--oro); }
+.nombre { display: inline-flex; align-items: center; gap: .6rem; }
+.registro th { font-size: .72rem; font-weight: 650; text-transform: uppercase; letter-spacing: .11em; }
+.vacio { padding: 3.5rem 1rem 4.5rem; text-align: center; }
+.vacio img { width: 186px; margin-bottom: .9rem; }
+.vacio p { color: #56646d; margin-top: .7rem; font-size: .94rem; }
+@media (max-width: 1050px) {
+  .registro th, .registro td { padding: .85rem; }
+}
+@media (max-width: 760px) {
+  .registro tr > :is(th,td):nth-child(2), .registro tr > :is(th,td):nth-child(3), .sello { display: none; }
+  .registro th, .registro td { padding: .75rem .5rem; }
+  .registro td:first-child { width: 55%; }
+  .registro td:last-child > div { gap: 0; }
+  .nombre { font-size: 1rem; }
+  .vacio { padding: 2rem .5rem 3rem; }
+  .vacio img { width: 145px; }
+}

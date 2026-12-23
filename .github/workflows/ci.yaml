@@ -48,3 +48,9 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:3000/api/health/database
+
+      - run: pnpm --filter @roshar/web exec playwright install --with-deps chromium
+      - name: Probar personajes en escritorio y móvil
+        run: pnpm --filter @roshar/web test:navegador
+        env:
+          BASE_PRUEBAS: ${{ env.DATABASE_URL }}
