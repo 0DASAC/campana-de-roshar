@@ -1,6 +1,6 @@
 # Primera ejecución local
 
-Al terminar verás el estado de la API en la web y podrás comprobar la conexión a PostgreSQL por separado. Trabaja desde la raíz del repositorio con los [requisitos del proyecto](../../README.md#requisitos).
+Al terminar verás la tabla de personajes y podrás comprobar la conexión a PostgreSQL por separado. Trabaja desde la raíz del repositorio con los [requisitos del proyecto](../../README.md#requisitos).
 
 ## 1. Preparar el espacio de trabajo
 
@@ -29,7 +29,7 @@ El primer comando espera a que PostgreSQL acepte conexiones. El segundo aplica l
 
 ## 3. Comprobar el resultado
 
-Abre [la web local](http://127.0.0.1:5173). Cuando aparece `API conectada: roshar-api`, la web ya pidió y validó la respuesta. En otra terminal ejecuta la consulta que comprueba PostgreSQL.
+Abre [la web local](http://127.0.0.1:5173). Comprueba que se carga la tabla de personajes, aunque esté vacía. El indicador de la cabecera solo confirma que responde la API. En otra terminal ejecuta la consulta que comprueba PostgreSQL.
 
 ```bash
 curl -i http://127.0.0.1:5173/api/health/database

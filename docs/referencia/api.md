@@ -1,8 +1,36 @@
-# API y pantalla de estado
+# Personajes y estado de la API
 
-La [pantalla inicial](../../apps/web/src/App.tsx) muestra un mensaje de carga mientras consulta `/api/health`. Si recibe una respuesta satisfactoria y el JSON cumple [`healthResponseSchema`](../../packages/contracts/src/index.ts), muestra el servicio conectado. Tanto un fallo de red como una respuesta inválida activan el mensaje de error.
+## Personajes
 
-La pantalla solo comprueba la API. La segunda ruta permite diagnosticar PostgreSQL por separado. Ambas responden JSON con `Cache-Control: no-store`.
+La [tabla](../../apps/web/src/personajes/vistas/VistaPersonajes.tsx) de `/personajes` abre la [ficha](../../apps/web/src/personajes/vistas/VistaFicha.tsx) en `/personajes/<id>`. Los enlaces anteriores `/?personaje=<id>` redirigen a la ficha. Cada camino se edita en un campo independiente y admite comas. Las filas vacías se descartan al guardar. Los datos del personaje se guardan al pulsar **Guardar**. El borrado requiere confirmación en la interfaz y elimina los puntos asociados. La API aún no distingue usuarios.
+
+| Petición | Resultado |
+| --- | --- |
+| `GET /api/personajes` | 200 con los personajes ordenados por nombre e identificador. |
+| `POST /api/personajes` | Recibe `{"nombre":"Lira"}` y devuelve 201 con el resumen del personaje creado. |
+| `GET /api/personajes/:id` | 200 con la ficha y el catálogo completo de habilidades. |
+| `PUT /api/personajes/:id` | Sustituye los campos editables y las asignaciones de puntos en una transacción. Devuelve 204. |
+| `DELETE /api/personajes/:id` | Elimina el personaje y devuelve 204. |
+
+Los [contratos](../../packages/contracts/src/personajes.ts) definen los campos. Cada habilidad aparece una sola vez en la edición, con un identificador y entre cero y cinco puntos. Si falta una asignación en la base, la [API](../../apps/api/src/personajes/servicioPersonajes.ts) devuelve cero puntos. La ficha suma esos puntos al atributo indicado en el catálogo. Por ejemplo, Velocidad 3 y dos puntos de Agilidad dan +5.
+
+La API devuelve 400 para datos inválidos, 404 si falta el personaje, 503 si la base no está disponible y 500 ante un error interno inesperado.
+
+Los recursos actuales y sus máximos (`saludMaxima`, `concentracionMaxima` e `investiduraMaxima`) se editan manualmente y se guardan como enteros. Los máximos no se calculan a partir de los atributos. Un campo vacío se guarda como `null` y el cero es válido. Las ediciones que omiten los máximos conservan sus valores guardados.
+
+### Estadísticas secundarias
+
+Las defensas (`defensaFisica`, `defensaCognitiva` y `defensaEspiritual`) y el `desvio` se introducen manualmente como enteros. Cambiar los atributos no las modifica. Un campo vacío se guarda como `null` y se muestra como «—». El cero es un valor válido.
+
+La API usa kilogramos (`capacidadLevantamientoKg`) y metros (`movimientoMetros`, `alcanceSentidosMetros`). Las medidas admiten cero y valores positivos. Un valor `null` indica que la medida está sin definir.
+
+La [ficha](../../apps/web/src/personajes/componentes/EstadisticasSecundarias.tsx) convierte cada medida a la unidad elegida. Las [preferencias](../../apps/web/src/personajes/servicios/preferenciasUnidades.ts) se guardan en `localStorage` bajo `roshar.unidades` y se comparten entre los personajes del mismo navegador y origen. En lectura se aplican al instante. En edición admiten **Guardar** y **Cancelar**.
+
+Para guardar `2d8`, envía `cantidadDadosRecuperacion` igual a 2 y `carasDadoRecuperacion` igual a 8. La cantidad debe ser un entero positivo y las caras pueden ser 4, 6, 8, 10, 12 o 20. Para quitar los dados, envía ambos campos con `null`.
+
+## Estado
+
+El indicador de la [cabecera](../../apps/web/src/App.tsx) comprueba la API independientemente de la carga de personajes. Ambas rutas de diagnóstico responden JSON con `Cache-Control: no-store`.
 
 | Petición | Respuesta |
 | --- | --- |
@@ -11,7 +39,9 @@ La pantalla solo comprueba la API. La segunda ruta permite diagnosticar PostgreS
 
 ## Patrón de implementación
 
-Las rutas `route.ts` traducen el resultado a HTTP. El [servicio de base de datos](../../apps/api/src/services/database-health.ts) ejecuta `SELECT 1` mediante `getDatabase()`. La respuesta de error omite los detalles de conexión.
+Las utilidades compartidas de [peticiones](../../apps/api/src/http/peticiones.ts) y [respuestas](../../apps/api/src/http/respuestas.ts) leen JSON y unifican las respuestas sin caché y la captura de excepciones. Los endpoints de personajes conservan sus validaciones y errores específicos. Los fallos inesperados devuelven mensajes generales: «Servicio temporalmente no disponible. Vuelve a intentarlo.» para 503 y «Error interno al procesar la solicitud.» para 500, sin exponer los detalles de la excepción.
+
+Las rutas `route.ts` traducen el resultado a HTTP. El [servicio de base de datos](../../apps/api/src/servicios/estadoBaseDatos.ts) ejecuta `SELECT 1` mediante `getDatabase()`. La respuesta de error omite los detalles de conexión.
 
 Para los datos que consume React, define el esquema Zod en `@roshar/contracts` y deriva el tipo con `z.infer`. El servidor usa el tipo y la web valida el JSON recibido. La ruta que comprueba PostgreSQL define su propio contrato de respuesta.
 
