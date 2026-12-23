@@ -1,5 +1,5 @@
 // Gestiona las respuestas HTTP de consulta, edición y eliminación de una ficha.
-import { edicionPersonaje } from '@roshar/contracts';
+import { entradaEditarPersonaje } from '@roshar/contracts';
 import { eliminarPersonaje, guardarFicha, obtenerFicha } from '../../../../personajes/servicioPersonajes';
 import { error, leerJson, responder } from '../respuestas';
 
@@ -17,7 +17,7 @@ export async function GET(_: Request, contexto: Contexto) {
 
 export async function PUT(peticion: Request, contexto: Contexto) {
   const { id } = await contexto.params;
-  const datos = edicionPersonaje.safeParse(await leerJson(peticion));
+  const datos = entradaEditarPersonaje.safeParse(await leerJson(peticion));
   if (!datos.success) return error('Revisa los datos y los puntos de la ficha.', 400);
   return responder(async () => {
     const resultado = await guardarFicha(id, datos.data);

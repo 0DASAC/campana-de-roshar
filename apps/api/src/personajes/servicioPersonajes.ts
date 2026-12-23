@@ -1,5 +1,5 @@
 // Completa las fichas con el catálogo de habilidades y valida las asignaciones antes de guardarlas.
-import { fichaPersonaje, type EdicionPersonaje, type FichaPersonaje } from '@roshar/contracts';
+import { respuestaFichaPersonaje, type EdicionPersonaje, type FichaPersonaje } from '@roshar/contracts';
 import { buscarPersonaje, leerCatalogo, sustituirFicha } from './repositorioPersonajes';
 
 export { crearPersonaje, listarPersonajes, eliminarPersonaje } from './repositorioPersonajes';
@@ -9,7 +9,7 @@ export async function obtenerFicha(id: string): Promise<FichaPersonaje | null> {
   if (!personaje) return null;
   const catalogo = await leerCatalogo();
   const puntos = new Map(personaje.habilidades.map(fila => [fila.habilidadId, fila.puntos]));
-  return fichaPersonaje.parse({
+  return respuestaFichaPersonaje.parse({
     ...personaje,
     habilidades: catalogo.map(habilidad => ({
       ...habilidad,

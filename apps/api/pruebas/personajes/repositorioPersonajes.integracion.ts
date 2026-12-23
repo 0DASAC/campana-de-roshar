@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { edicionPersonaje } from '@roshar/contracts';
+import { entradaEditarPersonaje } from '@roshar/contracts';
 import { crearPersonaje, eliminarPersonaje, sustituirFicha } from '../../src/personajes/repositorioPersonajes';
 import { obtenerFicha } from '../../src/personajes/servicioPersonajes';
 
@@ -9,7 +9,7 @@ it('revierte los cambios y recupera las asignaciones anteriores si falla la inse
   }
   const { id } = await crearPersonaje('Prueba de transacción');
   try {
-    const inicial = edicionPersonaje.parse(await obtenerFicha(id));
+    const inicial = entradaEditarPersonaje.parse(await obtenerFicha(id));
     await sustituirFicha(id, { ...inicial, habilidades: [{ id: 'agilidad', puntos: 2 }] });
     const anterior = await obtenerFicha(id);
     expect(anterior?.habilidades.find(fila => fila.id === 'agilidad')?.puntos).toBe(2);
