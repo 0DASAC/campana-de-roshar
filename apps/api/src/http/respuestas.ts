@@ -1,3 +1,4 @@
+// Unifica las respuestas sin caché y traduce los fallos inesperados a errores HTTP.
 import { baseNoDisponible } from '@roshar/database';
 
 export function error(mensaje: string, status: number) {
@@ -12,14 +13,9 @@ export async function responder(operacion: () => Promise<Response>) {
   } catch (fallo) {
     const indisponible = baseNoDisponible(fallo);
     // Las excepciones pueden contener datos de jugadores o credenciales.
-    console.error('Error en personajes', { tipo: fallo instanceof Error ? fallo.name : 'Desconocido', indisponible });
+    console.error('Error al procesar la solicitud', { tipo: fallo instanceof Error ? fallo.name : 'Desconocido', indisponible });
     return indisponible
-      ? error('No se pudo acceder a los personajes. Vuelve a intentarlo.', 503)
-      : error('Error interno al procesar la ficha.', 500);
+      ? error('Servicio temporalmente no disponible. Vuelve a intentarlo.', 503)
+      : error('Error interno al procesar la solicitud.', 500);
   }
-}
-
-export async function leerJson(peticion: Request): Promise<unknown> {
-  if (peticion.headers.get('content-type')?.split(';')[0] !== 'application/json') return null;
-  return peticion.json().catch(() => null);
 }

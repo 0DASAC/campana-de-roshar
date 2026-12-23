@@ -1,7 +1,8 @@
 // Valida las peticiones de creación y responde a la creación y al listado de personajes.
 import { entradaCrearPersonaje } from '@roshar/contracts';
 import * as servicioPersonajes from '../../../personajes/servicioPersonajes';
-import { error, leerJson, responder } from './respuestas';
+import { leerJson } from '../../../http/peticiones';
+import { error, responder } from '../../../http/respuestas';
 
 function listarPersonajes() {
   return responder(async () => {

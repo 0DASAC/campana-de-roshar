@@ -1,7 +1,8 @@
 // Gestiona las respuestas HTTP de consulta, edición y eliminación de una ficha.
 import { entradaEditarPersonaje } from '@roshar/contracts';
 import * as servicioPersonajes from '../../../../personajes/servicioPersonajes';
-import { error, leerJson, responder } from '../respuestas';
+import { leerJson } from '../../../../http/peticiones';
+import { error, responder } from '../../../../http/respuestas';
 
 type Contexto = RouteContext<'/api/personajes/[id]'>;
 
