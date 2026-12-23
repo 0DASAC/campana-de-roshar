@@ -279,6 +279,9 @@ importers:
       '@roshar/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@roshar/dominio':
+        specifier: workspace:*
+        version: link:../../packages/dominio
       react:
         specifier: 'catalog:'
         version: 19.3.1

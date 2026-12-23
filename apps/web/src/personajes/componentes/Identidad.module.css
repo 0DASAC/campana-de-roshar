@@ -1,0 +1,4 @@
+.campos { display: grid; align-items: start; grid-template-columns: 1fr 2fr 2fr 3fr; padding: 1.35rem 1.6rem; gap: var(--espacio-4); }
+@media (max-width: 760px) {
+  .campos { grid-template-columns: 1fr 1fr; padding: var(--espacio-4); }
+}

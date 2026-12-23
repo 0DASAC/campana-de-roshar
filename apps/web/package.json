@@ -13,6 +13,7 @@
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
     "@roshar/contracts": "workspace:*",
+    "@roshar/dominio": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-hook-form": "^7.94.0",

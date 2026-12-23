@@ -8,8 +8,10 @@
 .registro tbody tr:hover { background: #faf8f0; }
 .nombre { font: bold 1.15rem var(--serif); vertical-align: middle; color: var(--tinta); }
 .sello { display: grid; place-items: center; flex: none; width: 39px; height: 39px; border: 1px solid #d8c293; border-radius: 50%; background: #f7f0dc; color: var(--oro); }
-.nombre { display: inline-flex; align-items: center; gap: .6rem; }
+.nombre, .abrir { display: inline-flex; align-items: center; gap: .6rem; }
+.abrir { min-height: 44px; font-size: .91rem; font-weight: 600; justify-content: center; }
 .registro th { font-size: .72rem; font-weight: 650; text-transform: uppercase; letter-spacing: .11em; }
+.abrir { gap: var(--espacio-1); white-space: nowrap; }
 .vacio { padding: 3.5rem 1rem 4.5rem; text-align: center; }
 .vacio img { width: 186px; margin-bottom: .9rem; }
 .vacio p { color: #56646d; margin-top: .7rem; font-size: .94rem; }
@@ -17,10 +19,11 @@
   .registro th, .registro td { padding: .85rem; }
 }
 @media (max-width: 760px) {
-  .registro tr > :is(th,td):nth-child(2), .registro tr > :is(th,td):nth-child(3), .sello { display: none; }
+  .registro tr > :is(th,td):nth-child(2), .registro tr > :is(th,td):nth-child(3), .sello, .abrir span { display: none; }
   .registro th, .registro td { padding: .75rem .5rem; }
   .registro td:first-child { width: 55%; }
   .registro td:last-child > div { gap: 0; }
+  .abrir { width: 36px; }
   .nombre { font-size: 1rem; }
   .vacio { padding: 2rem .5rem 3rem; }
   .vacio img { width: 145px; }
