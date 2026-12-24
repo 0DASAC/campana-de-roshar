@@ -28,7 +28,7 @@ La primera entrega es de consulta. Quedan fuera la edición del catálogo, los u
 
 ### Almacenamiento
 
-PostgreSQL conserva los textos, los créditos de origen, las propiedades y la ruta de la ilustración. La [migración de capacidades](../../packages/database/prisma/migrations/20261224120000_capacidades_objetos/migration.sql) adapta las cartas existentes al esquema de cinco modelos. El [seed del catálogo](../../packages/database/prisma/semillas/objetos.ts), ejecutado con `pnpm db:seed` después de las migraciones, carga o actualiza las 52 cartas de forma idempotente. Cada objeto conserva su identificador aunque cambien el nombre o la ilustración.
+PostgreSQL conserva los textos, los créditos de origen, las propiedades y la ruta de la ilustración. La [migración del catálogo](../../packages/database/prisma/migrations/20261224130000_catalogo_objetos/migration.sql) crea las cinco tablas con sus restricciones y relaciones en una transacción. El [seed del catálogo](../../packages/database/prisma/semillas/objetos.ts), ejecutado con `pnpm db:seed` después de las migraciones, carga o actualiza las 52 cartas de forma idempotente. Cada objeto conserva su identificador aunque cambien el nombre o la ilustración.
 
 El [servicio web](../../apps/web/src/objetos/servicios/catalogo.ts) consulta `GET /api/objetos` y resuelve las rutas de los SVG incluidos en la web mediante `import.meta.glob`. Los cambios de texto se leen en la siguiente consulta. Añadir una ilustración requiere desplegar el archivo con la web.
 
