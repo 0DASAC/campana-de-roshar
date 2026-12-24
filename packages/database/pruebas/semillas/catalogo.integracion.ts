@@ -18,6 +18,12 @@ it('carga el JSON sin duplicados y restaura propiedades y rasgos sin borrar obje
     await cargarCatalogo(cliente);
     const inicial = await consultar();
     expect(inicial).toHaveLength(52);
+    const monedas = inicial.filter(objeto => objeto.tipo === 'Moneda');
+    expect(monedas).toHaveLength(5);
+    for (const objeto of monedas) {
+      expect(objeto.descripcion).toBeTruthy();
+      expect(objeto.moneda).toEqual({ objetoId: objeto.id, marcos: expect.any(Number) });
+    }
     await cliente.objeto.update({ where: { id: 'espada-larga' }, data: {
       nombre: 'Nombre temporal', arma: { update: { manosConPericia: 2 } }, rasgos: { deleteMany: {} },
     } });

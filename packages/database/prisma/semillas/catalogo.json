@@ -123,14 +123,13 @@
       "nombre": "Esferas (80 marcos)",
       "tipo": "Moneda",
       "imagen": "ilustraciones/esferas-80-marcos.svg",
-      "descripcion": null,
+      "descripcion": "Un conjunto de esferas con gemas de distintos colores.",
       "reglas": null,
       "objetoInvestido": false,
       "ilustradorOriginal": null,
       "derechosOriginales": null,
       "moneda": {
-        "marcos": 80,
-        "soloReverso": true
+        "marcos": 80
       },
       "rasgos": []
     },
@@ -139,14 +138,13 @@
       "nombre": "Esferas (30 marcos)",
       "tipo": "Moneda",
       "imagen": "ilustraciones/esferas-30-marcos.svg",
-      "descripcion": null,
+      "descripcion": "Un puñado de esferas con gemas de tonos rojos y dorados.",
       "reglas": null,
       "objetoInvestido": false,
       "ilustradorOriginal": null,
       "derechosOriginales": null,
       "moneda": {
-        "marcos": 30,
-        "soloReverso": true
+        "marcos": 30
       },
       "rasgos": []
     },
@@ -161,8 +159,7 @@
       "ilustradorOriginal": "Sonderflex Studio",
       "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
       "moneda": {
-        "marcos": 1000,
-        "soloReverso": false
+        "marcos": 1000
       },
       "rasgos": []
     },
@@ -325,8 +322,7 @@
       "ilustradorOriginal": "Sonderflex Studio",
       "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
       "moneda": {
-        "marcos": 10,
-        "soloReverso": false
+        "marcos": 10
       },
       "rasgos": []
     },
@@ -353,8 +349,7 @@
       "ilustradorOriginal": "Sonderflex Studio",
       "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
       "moneda": {
-        "marcos": 500,
-        "soloReverso": false
+        "marcos": 500
       },
       "rasgos": []
     },
