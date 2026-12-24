@@ -7,8 +7,11 @@ Desde la raíz con el [entorno local](../tutoriales/inicio-local.md) preparado, 
 ```bash
 pnpm db:up
 pnpm db:deploy
+pnpm db:seed
 pnpm db:generate
 ```
+
+Las migraciones cambian la estructura. `pnpm db:seed` carga o actualiza los 52 objetos y sus rasgos mediante identificadores estables, sin duplicarlos ni borrar otros objetos. Puede repetirse y restaura los valores del catálogo versionado; no conserva ediciones manuales de esos mismos campos. La carga completa se ejecuta en una transacción.
 
 Esto actualiza la base local y el cliente. Para consultar el estado del historial ejecuta `pnpm --filter @roshar/database exec prisma migrate status`.
 

@@ -21,7 +21,8 @@
     "db:studio": "pnpm --filter @roshar/database db:studio",
     "test": "vitest run",
     "test:integracion": "node scripts/probar-integracion.mjs",
-    "test:navegador": "node scripts/probar-integracion.mjs --navegador"
+    "test:navegador": "node scripts/probar-integracion.mjs --navegador",
+    "db:seed": "pnpm --filter @roshar/database db:seed"
   },
   "devDependencies": {
     "vitest": "^4.1.12"
