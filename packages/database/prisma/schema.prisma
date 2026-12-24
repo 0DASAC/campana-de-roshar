@@ -128,10 +128,9 @@ model Fabrial {
 }
 
 model Moneda {
-  objetoId    String  @id
-  objeto      Objeto  @relation(fields: [objetoId], references: [id], onDelete: Cascade)
-  marcos      Int
-  soloReverso Boolean @default(false)
+  objetoId String @id
+  objeto   Objeto @relation(fields: [objetoId], references: [id], onDelete: Cascade)
+  marcos   Int
 }
 
 model Recompensa {
