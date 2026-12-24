@@ -11,7 +11,7 @@ function Habilidades({ habilidades }: { habilidades: Objeto['habilidades'] }) {
   if (!habilidades.length) return null;
   return <div className={estilos.reglas}>
     {habilidades.map(habilidad => <section key={habilidad.orden}>
-      {habilidad.nombre && <h3>{habilidad.nombre}</h3>}
+      {habilidad.nombre && <strong>{habilidad.nombre}:</strong>}
       <p>{habilidad.descripcion}</p>
     </section>)}
   </div>;

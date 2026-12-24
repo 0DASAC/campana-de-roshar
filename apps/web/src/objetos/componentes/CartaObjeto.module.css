@@ -17,14 +17,14 @@
   border-bottom: 3px double var(--dorado);
 }
 .cabecera h2 { font-size: clamp(1.55rem, 4vw, 2.15rem); text-wrap: balance; }
-.tipo, .valores dt, .reglas h3 {
+.tipo, .valores dt {
   font: 650 .72rem/1.45 system-ui, sans-serif;
   text-transform: uppercase;
   letter-spacing: .14em;
 }
-.tipo, .reglas h3 { display: flex; align-items: center; gap: .8rem; justify-content: center; }
+.tipo { display: flex; align-items: center; gap: .8rem; justify-content: center; }
 .tipo { color: var(--dorado); margin-bottom: .4rem; }
-.tipo::before, .tipo::after, .reglas h3::before, .reglas h3::after {
+.tipo::before, .tipo::after {
   content: '';
   height: 1px;
   flex: 1;
@@ -61,10 +61,10 @@
 }
 .marco img { display: block; width: 100%; border-radius: inherit; }
 .ficha { display: grid; gap: var(--espacio-4); }
-.carta dl, .carta dd, .carta h3 { margin: 0; }
+.carta dl, .carta dd { margin: 0; }
 .valores { display: flex; gap: var(--espacio-6); }
 .valores div { border-left: 2px solid var(--dorado); padding-left: .8rem; }
-.valores dt, .reglas h3 { color: var(--oro); }
+.valores dt { color: var(--oro); }
 .valores dd { font: 1.45rem/1.3 var(--serif); }
 .detalles > div {
   display: grid;
@@ -77,7 +77,7 @@
 .detalles dt { font-weight: 600; color: var(--azul); }
 .reglas { display: grid; gap: var(--espacio-4); }
 .reglas p { white-space: pre-line; line-height: 1.6; }
-.reglas h3 + p { margin-top: .45rem; }
+.reglas strong { display: block; }
 .descripcion { font: italic 1.13rem/1.55 var(--serif); color: var(--azul); }
 .contenido > .descripcion { border-top: 1px solid var(--borde); padding-top: var(--espacio-4); }
 .carta footer { color: #526672; font-size: .74rem; text-align: center; }

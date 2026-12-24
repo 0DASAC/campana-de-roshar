@@ -9,7 +9,7 @@ afterEach(cleanup);
 
 test.each([
   ['uniforme', ['Desvío', '0']],
-  ['armadura-esquirlada', ['Armadura · Objeto Investido', '5', 'Cargas', '4', 'Recarga', 'Atributos mejorados']],
+  ['armadura-esquirlada', ['Armadura · Objeto Investido', '5', 'Cargas', '4', 'Recarga:', 'Atributos mejorados:']],
   ['dolorial-aumentador', ['Fabrial · Arma', '1d6 vital', 'Cargas', '3']],
   ['escudo', ['Arma', '1d4 golpe', 'Defensiva']],
   ['esmeralda-gema-de-fabrial', ['Recompensa · Rango 1']],
@@ -26,4 +26,14 @@ test('el equipo conserva las reglas sin añadir propiedades de combate', () => {
   render(<CartaObjeto objeto={objeto} />);
   expect(screen.getByText(/Cuando dispones de tiempo/)).toBeTruthy();
   expect(screen.queryByText('Daño')).toBeNull();
+});
+
+test('muestra el nombre de cada habilidad en negrita antes de su descripción', () => {
+  const objeto = esquemaObjeto.parse(datos.find(dato => dato.id === 'armadura-esquirlada'));
+  render(<CartaObjeto objeto={objeto} />);
+  for (const habilidad of objeto.habilidades.filter(h => h.nombre)) {
+    const nombre = screen.getByText(`${habilidad.nombre}:`);
+    expect(nombre.tagName).toBe('STRONG');
+    expect(nombre.nextElementSibling?.textContent).toBe(habilidad.descripcion);
+  }
 });
