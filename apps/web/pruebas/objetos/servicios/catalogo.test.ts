@@ -10,7 +10,7 @@ test('solicita las cartas a la API, resuelve los SVG y conserva el orden en espa
   const { signal } = new AbortController();
   const objetos = await cargarCatalogo(signal);
   expect(solicitar).toHaveBeenCalledWith('/api/objetos', { signal });
-  expect(objetos[0]?.id).toBe('armadura-esquirlada');
+  expect(objetos[0]?.id).toBe('alabarda');
   for (const objeto of objetos) expect(objeto.imagen).toContain(objeto.id);
 });
 

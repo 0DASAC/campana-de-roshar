@@ -1,18 +1,22 @@
 import { expect, test } from 'vitest';
 import { esquemaCatalogo, esquemaObjeto } from '../src/objetos';
 
-const arma = {
+const objeto = {
   id: 'prueba', nombre: 'Prueba', imagen: 'ilustraciones/prueba.svg',
-  tipo: 'Arma', habilidad: 'Armamento ligero', dadoDeDanio: { cantidad: 1, caras: 6 },
-  tipoDeDanio: 'golpe', alcance: 'cuerpo a cuerpo', manosNecesarias: 2, manosConPericia: 1,
-  rasgos: ['A dos manos'], rasgosDeExperto: ['pierde el rasgo A dos manos'],
+  categoria: 'Arma', subcategoria: null, descripcion: null,
+  ilustradorOriginal: null, derechosOriginales: null,
+  marcos: null, cargasMaximas: null, usosMaximos: null, armadura: null,
+  arma: {
+    habilidad: 'Armamento ligero', cantidadDados: 1, carasDado: 6, tipoDeDanio: 'Golpe',
+    alcance: 'CuerpoACuerpo', alcanceMetros: null, alcanceMaximoMetros: null, pericia: null,
+  },
+  rasgos: [], habilidades: [],
 };
 
-test('valida las variantes y rechaza identificadores repetidos o datos de combate inválidos', () => {
-  expect(esquemaObjeto.parse(arma)).toEqual(arma);
-  expect(esquemaCatalogo.safeParse([arma, arma]).success).toBe(false);
+test('rechaza identificadores repetidos y datos de combate inválidos', () => {
+  expect(esquemaObjeto.parse(objeto)).toEqual(objeto);
+  expect(esquemaCatalogo.safeParse([objeto, objeto]).success).toBe(false);
   for (const cambio of [
-    { tipo: 'Armadura', desvio: -1 }, { alcance: undefined }, { manosNecesarias: 0 },
-    { manosConPericia: 3 }, { dadoDeDanio: { cantidad: 1, caras: 7 } }, { cargas: 4 },
-  ]) expect(esquemaObjeto.safeParse({ ...arma, ...cambio }).success).toBe(false);
+    { alcance: 'Distancia' }, { alcanceMaximoMetros: 3 }, { carasDado: 7 }, { tipoDeDanio: 'Otro' },
+  ]) expect(esquemaObjeto.safeParse({ ...objeto, arma: { ...objeto.arma, ...cambio } }).success).toBe(false);
 });

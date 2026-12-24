@@ -1,3 +1,4 @@
+import type { UnidadDistancia } from '@roshar/dominio';
 import { Aviso, Boton, CabeceraPagina, Dialogo, Panel } from '../../componentes/Controles';
 import { Icono } from '../../componentes/Icono';
 import { CartaObjeto } from '../componentes/CartaObjeto';
@@ -7,6 +8,7 @@ import { resumen } from '../modelos/objeto';
 import estilos from './VistaObjetos.module.css';
 
 type Propiedades = {
+  unidad: UnidadDistancia;
   objetos: Objeto[] | null;
   error: boolean;
   seleccionado?: Objeto;
@@ -14,7 +16,7 @@ type Propiedades = {
   alReintentar: () => void;
 };
 
-export function VistaObjetos({ objetos, error, seleccionado, alSeleccionar, alReintentar }: Propiedades) {
+export function VistaObjetos({ unidad, objetos, error, seleccionado, alSeleccionar, alReintentar }: Propiedades) {
   const cerrar = () => alSeleccionar(null);
   return <>
     <CabeceraPagina antetitulo="El Archivo de las Tormentas" acciones={null}>
@@ -34,14 +36,14 @@ export function VistaObjetos({ objetos, error, seleccionado, alSeleccionar, alRe
                 {objeto.nombre}
               </button>
             </td>
-            <td>{objeto.tipo}</td>
+            <td>{objeto.categoria}</td>
             <td>{resumen(objeto)} <Icono nombre="abrir" /></td>
           </tr>)}
         </tbody>
       </table>}
     </Panel>
     {seleccionado && <Dialogo titulo={seleccionado.nombre} alCerrar={cerrar} ocupado={false} sinMarco>
-      <CartaObjeto objeto={seleccionado} alCerrar={cerrar} />
+      <CartaObjeto unidad={unidad} objeto={seleccionado} alCerrar={cerrar} />
     </Dialogo>}
   </>;
 }

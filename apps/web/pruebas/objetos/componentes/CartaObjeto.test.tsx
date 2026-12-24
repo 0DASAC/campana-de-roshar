@@ -9,10 +9,10 @@ afterEach(cleanup);
 
 test.each([
   ['uniforme', ['Desvío', '0']],
-  ['armadura-esquirlada', ['Armadura · Objeto Investido', '5', 'Cargas', '4']],
+  ['armadura-esquirlada', ['Armadura · Objeto Investido', '5', 'Cargas', '4', 'Recarga', 'Atributos mejorados']],
   ['dolorial-aumentador', ['Fabrial · Arma', '1d6 vital', 'Cargas', '3']],
   ['escudo', ['Arma', '1d4 golpe', 'Defensiva']],
-  ['esmeralda-gema-de-fabrial', ['Rango', '1']],
+  ['esmeralda-gema-de-fabrial', ['Recompensa · Rango 1']],
   ['esferas-80-marcos', ['Valor', '80 marcos']],
 ] as const)('muestra los campos de %s', (id, textos) => {
   const objeto = esquemaObjeto.parse(datos.find(dato => dato.id === id));

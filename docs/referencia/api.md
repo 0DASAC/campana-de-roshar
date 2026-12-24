@@ -30,7 +30,7 @@ Para guardar `2d8`, envía `cantidadDadosRecuperacion` igual a 2 y `carasDadoRec
 
 ## Objetos
 
-`GET /api/objetos` devuelve 200 con la lista de cartas del [catálogo](../especificaciones/catalogo-objetos.md), incluidas las propiedades de cada tipo y las rutas relativas de los SVG. La [API](../../apps/api/src/objetos/servicioObjetos.ts) consulta PostgreSQL en cada petición y valida la respuesta con el [contrato compartido](../../packages/contracts/src/objetos.ts). Devuelve 503 si la base no está disponible o 500 ante un fallo inesperado. La consulta no exige autenticación.
+`GET /api/objetos` devuelve 200 con la lista de cartas del [catálogo](../especificaciones/catalogo-objetos.md), con categoría, subcategoría, máximos de cargas y usos, valor en marcos y ruta relativa del SVG. Cada carta incluye los bloques opcionales `arma` y `armadura` (nulos cuando no corresponden) y las listas ordenadas `rasgos` y `habilidades`. Las habilidades indican su posición en la carta. La [API](../../apps/api/src/objetos/servicioObjetos.ts) consulta PostgreSQL en cada petición y valida la respuesta con el [contrato compartido](../../packages/contracts/src/objetos.ts). Devuelve 503 si la base no está disponible o 500 ante un fallo inesperado. La consulta no exige autenticación.
 
 Aplicar la migración del catálogo y ejecutar `pnpm db:seed` antes de desplegar la API y después publicar la web.
 

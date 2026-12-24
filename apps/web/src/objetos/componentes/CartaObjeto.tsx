@@ -1,26 +1,37 @@
 import type { Objeto } from '@roshar/contracts';
+import type { UnidadDistancia } from '@roshar/dominio';
 import { Icono } from '../../componentes/Icono';
 import { caracteristicas, detalles } from '../modelos/objeto';
 import { Ilustracion } from './Ilustracion';
 import estilos from './CartaObjeto.module.css';
 
-type Propiedades = { objeto: Objeto; alCerrar?: () => void };
+type Propiedades = { objeto: Objeto; unidad?: UnidadDistancia; alCerrar?: () => void };
 
-export function CartaObjeto({ objeto, alCerrar }: Propiedades) {
+function Habilidades({ habilidades }: { habilidades: Objeto['habilidades'] }) {
+  if (!habilidades.length) return null;
+  return <div className={estilos.reglas}>
+    {habilidades.map(habilidad => <section key={habilidad.orden}>
+      {habilidad.nombre && <h3>{habilidad.nombre}</h3>}
+      <p>{habilidad.descripcion}</p>
+    </section>)}
+  </div>;
+}
+
+export function CartaObjeto({ objeto, unidad, alCerrar }: Propiedades) {
   const destacados = Object.entries(caracteristicas(objeto));
-  const datos = Object.entries(detalles(objeto));
+  const datos = Object.entries(detalles(objeto, unidad));
   const descripcion = objeto.descripcion && <p className={estilos.descripcion}>{objeto.descripcion}</p>;
 
   return <article className={estilos.carta} aria-label={objeto.nombre}>
     <header className={estilos.cabecera}>
       <div className={estilos.tipo}>
-        {objeto.tipo}{'subtipo' in objeto && ' · ' + objeto.subtipo}
-        {objeto.objetoInvestido && ' · Objeto Investido'}
+        {objeto.categoria}{objeto.subcategoria && ' · ' + objeto.subcategoria}
       </div>
       <h2>{objeto.nombre}</h2>
       {alCerrar && <button type="button" aria-label="Cerrar" onClick={alCerrar}><Icono nombre="cerrar" /></button>}
     </header>
     <div className={estilos.contenido}>
+      <Habilidades habilidades={objeto.habilidades.filter(h => h.posicion === 'Superior')} />
       <div className={estilos.resumen}>
         <div className={estilos.marco}><Ilustracion objeto={objeto} /></div>
         <div className={estilos.ficha}>
@@ -32,10 +43,7 @@ export function CartaObjeto({ objeto, alCerrar }: Propiedades) {
           </dl> : descripcion}
         </div>
       </div>
-      {objeto.reglas && <section className={estilos.reglas}>
-        <h3>Reglas de uso</h3>
-        {objeto.reglas.split('\n').map((parrafo, indice) => <p key={indice}>{parrafo}</p>)}
-      </section>}
+      <Habilidades habilidades={objeto.habilidades.filter(h => h.posicion === 'Inferior')} />
       {datos.length > 0 && descripcion}
       {(objeto.ilustradorOriginal || objeto.derechosOriginales) && <footer>
         Carta original · {[objeto.ilustradorOriginal, objeto.derechosOriginales].filter(Boolean).join(' · ')}

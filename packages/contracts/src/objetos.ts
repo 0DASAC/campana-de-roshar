@@ -1,45 +1,58 @@
-// Valida las propiedades impresas de cada tipo de objeto en la respuesta del catálogo.
-import { esquemaDados } from '@roshar/dominio';
+// Valida la definición de las cartas y sus capacidades independientes de cada personaje.
+import { carasDado, esquemaRasgo } from '@roshar/dominio';
 import { z } from 'zod';
 
 const texto = z.string().trim().min(1);
-const comun = {
+const entero = z.int32().positive();
+const distancia = z.number().positive().nullable();
+const arma = z.strictObject({
+  habilidad: z.enum(['Armamento ligero', 'Armamento pesado']),
+  cantidadDados: entero,
+  carasDado: z.literal(carasDado),
+  tipoDeDanio: z.enum(['Golpe', 'Laceracion', 'Espiritual', 'Vital']),
+  alcance: z.enum(['CuerpoACuerpo', 'Distancia']),
+  alcanceMetros: distancia,
+  alcanceMaximoMetros: distancia,
+  pericia: texto.nullable(),
+}).refine(a => a.alcance === 'Distancia'
+  ? a.alcanceMetros !== null && a.alcanceMaximoMetros !== null && a.alcanceMetros <= a.alcanceMaximoMetros
+  : a.alcanceMaximoMetros === null);
+
+const habilidad = z.strictObject({
+  nombre: texto.nullable(),
+  descripcion: texto,
+  posicion: z.enum(['Superior', 'Inferior']),
+  orden: z.int().nonnegative(),
+});
+
+export const esquemaObjeto = z.strictObject({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   nombre: texto,
+  categoria: z.enum(['Arma', 'Armadura', 'Fabrial', 'Moneda', 'Equipo', 'Recompensa']),
+  subcategoria: texto.nullable(),
   imagen: z.string().regex(/^ilustraciones\/[a-z0-9-]+\.svg$/),
-  descripcion: texto.optional(),
-  reglas: texto.optional(),
-  objetoInvestido: z.boolean().optional(),
-  ilustradorOriginal: texto.optional(),
-  derechosOriginales: texto.optional(),
-};
-const rasgos = { rasgos: z.array(texto), rasgosDeExperto: z.array(texto) };
-const arma = {
-  ...rasgos,
-  manosNecesarias: z.literal([1, 2]),
-  manosConPericia: z.literal([1, 2]),
-  habilidad: z.enum(['Armamento ligero', 'Armamento pesado']),
-  dadoDeDanio: esquemaDados,
-  tipoDeDanio: z.enum(['golpe', 'laceración', 'vital', 'espiritual']),
-  alcance: texto,
-  pericia: texto.optional(),
-};
-const cargas = z.int32().positive();
-const fabrial = { ...comun, tipo: z.literal('Fabrial'), cargas, reglas: texto };
-
-export const esquemaObjeto = z.union([
-  z.strictObject({ ...comun, tipo: z.literal('Arma'), ...arma }),
-  z.strictObject({ ...comun, tipo: z.literal('Armadura'), ...rasgos,
-    desvio: z.int32().nonnegative(), cargas: cargas.optional() }),
-  z.strictObject(fabrial),
-  z.strictObject({ ...fabrial, subtipo: z.literal('Arma'), ...arma }),
-  z.strictObject({ ...comun, tipo: z.literal('Equipo'), descripcion: texto }),
-  z.strictObject({ ...comun, tipo: z.literal('Moneda'), marcos: z.int32().positive(), descripcion: texto }),
-  z.strictObject({ ...comun, tipo: z.literal('Recompensa'), rango: z.int32().positive(), reglas: texto }),
-]);
+  descripcion: texto.nullable(),
+  ilustradorOriginal: texto.nullable(),
+  derechosOriginales: texto.nullable(),
+  marcos: entero.nullable(),
+  cargasMaximas: entero.nullable(),
+  usosMaximos: entero.nullable(),
+  arma: arma.nullable(),
+  armadura: z.strictObject({ desvio: z.int32().nonnegative() }).nullable(),
+  rasgos: z.array(esquemaRasgo).refine(rs => new Set(rs.map(r => r.tipo)).size === rs.length),
+  habilidades: z.array(habilidad).refine(hs => new Set(hs.map(h => h.orden)).size === hs.length),
+}).refine(o => {
+  switch (o.categoria) {
+    case 'Arma': return o.arma !== null;
+    case 'Armadura': return o.armadura !== null;
+    case 'Fabrial': return o.cargasMaximas !== null && (o.subcategoria !== 'Arma' || o.arma !== null);
+    case 'Moneda': return o.marcos !== null && o.descripcion !== null;
+    case 'Recompensa': return o.subcategoria !== null;
+    case 'Equipo': return o.descripcion !== null;
+  }
+});
 
 export type Objeto = z.infer<typeof esquemaObjeto>;
-
 export const esquemaCatalogo = z.array(esquemaObjeto).refine(
   objetos => new Set(objetos.map(objeto => objeto.id)).size === objetos.length,
   'Hay identificadores de objeto repetidos.',

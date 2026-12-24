@@ -75,7 +75,9 @@
   font-size: .91rem;
 }
 .detalles dt { font-weight: 600; color: var(--azul); }
-.reglas p { margin-top: .65rem; line-height: 1.6; }
+.reglas { display: grid; gap: var(--espacio-4); }
+.reglas p { white-space: pre-line; line-height: 1.6; }
+.reglas h3 + p { margin-top: .45rem; }
 .descripcion { font: italic 1.13rem/1.55 var(--serif); color: var(--azul); }
 .contenido > .descripcion { border-top: 1px solid var(--borde); padding-top: var(--espacio-4); }
 .carta footer { color: #526672; font-size: .74rem; text-align: center; }

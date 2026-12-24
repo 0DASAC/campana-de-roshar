@@ -28,29 +28,26 @@ La primera entrega es de consulta. Quedan fuera la edición del catálogo, los u
 
 ### Almacenamiento
 
-PostgreSQL conserva los textos, los créditos de origen, las propiedades y la ruta de la ilustración. La [migración](../../packages/database/prisma/migrations/20261223110000_catalogo_objetos/migration.sql) crea las tablas. El [seed del catálogo](../../packages/database/prisma/semillas/catalogo.json), ejecutado con `pnpm db:seed` después de las migraciones, carga o actualiza las 52 cartas de forma idempotente. Cada objeto conserva su identificador aunque cambien el nombre o la ilustración.
-
-El [esquema Prisma](../../packages/database/prisma/schema.prisma) relaciona Objeto con Arma, Armadura, Fabrial, Moneda y Recompensa. Un fabrial puede tener además una fila en Arma. ObjetoRasgo enlaza los rasgos con la carta y conserva su orden, el texto impreso y si son de experto. Las armas registran cuántas manos requieren normalmente y con pericia. La espada larga y la lanza corta pasan de dos a una. El mandoble sigue requiriendo dos. Estos valores describen las armas y todavía no restringen el inventario.
+PostgreSQL conserva los textos, los créditos de origen, las propiedades y la ruta de la ilustración. La [migración de capacidades](../../packages/database/prisma/migrations/20261224120000_capacidades_objetos/migration.sql) adapta las cartas existentes al esquema de cinco modelos. El [seed del catálogo](../../packages/database/prisma/semillas/catalogo.json), ejecutado con `pnpm db:seed` después de las migraciones, carga o actualiza las 52 cartas de forma idempotente. Cada objeto conserva su identificador aunque cambien el nombre o la ilustración.
 
 El [servicio web](../../apps/web/src/objetos/servicios/catalogo.ts) consulta `GET /api/objetos` y resuelve las rutas de los SVG incluidos en la web mediante `import.meta.glob`. Los cambios de texto se leen en la siguiente consulta. Añadir una ilustración requiere desplegar el archivo con la web.
 
 ### Modelo de datos
 
-El [contrato compartido](../../packages/contracts/src/objetos.ts) valida con Zod mediante variantes por `tipo` y bloques reutilizables. Inferir los tipos de TypeScript del esquema. Mantener los campos comunes `id`, `nombre`, `tipo` e `imagen`. Conservar cuando existan `descripcion`, `reglas`, `objetoInvestido`, `ilustradorOriginal` y `derechosOriginales`. Los dos últimos identifican la carta de origen y deben distinguirse de la autoría del SVG.
+El [esquema Prisma](../../packages/database/prisma/schema.prisma) separa la clasificación de la carta de sus capacidades. El [contrato compartido](../../packages/contracts/src/objetos.ts) valida cada carta con Zod.
 
-| Tipo | Cantidad inicial | Campos específicos |
-| --- | ---: | --- |
-| Arma | 21 | `manosNecesarias`, `manosConPericia`, `habilidad`, `dadoDeDanio`, `tipoDeDanio`, `alcance`, `rasgos`, `rasgosDeExperto` y `pericia` opcional |
-| Armadura | 7 | `desvio`, `rasgos`, `rasgosDeExperto` y `cargas` cuando proceda |
-| Fabrial | 9 | `cargas` y `reglas`. Si `subtipo` es `Arma`, exigir también el bloque de arma |
-| Equipo | 8 | Descripción y reglas cuando existan |
-| Moneda | 5 | `marcos` como entero positivo y `descripcion` |
-| Recompensa | 2 | `rango` y `reglas` |
+| Modelo | Relación por objeto | Datos |
+| --- | --- | --- |
+| Objeto | Una ficha | Identificador estable, nombre, categoría, subcategoría, descripción, imagen, créditos de la carta original, marcos, cargas máximas y usos máximos |
+| Arma | Opcional, única | Habilidad, cantidad y caras de los dados, tipo de daño, alcance, distancias en metros y texto de pericia |
+| Armadura | Opcional, única | Desvío, incluido el cero |
+| RasgoObjeto | Uno por tipo de rasgo presente | Condición de pericia, valor, valor secundario, valor de experto y orden |
+| HabilidadObjeto | Una fila por bloque de reglas | Nombre opcional, descripción, posición superior o inferior y orden |
 
-- Convertir la notación de los dados a cantidad y caras con [el esquema de dominio](../../packages/dominio/src/dados.ts). Mostrarla con `formatearDados`, por ejemplo `2d8`. Conservar los tipos de daño observados, golpe, laceración, vital y espiritual.
-- Conservar el alcance tal como figura en la carta, incluidos los intervalos y modificadores. Guardar cada grupo de rasgos como lista de textos. Evitar deducir efectos a partir de la prosa.
-- Admitir desvío cero y distinguirlo de un campo ausente. Las cargas expresan el valor impreso. Los objetos Investidos conservan su tipo principal.
-- Mantener una sola entrada para el dolorial aumentador. El escudo es un arma según su carta. Todas las monedas muestran la ilustración, el valor en marcos y la descripción.
+- Las 52 cartas incluyen 21 armas, 7 armaduras, 9 fabriales, 8 piezas de equipo, 5 monedas y 2 recompensas. El dolorial aumentador es un único fabrial con estadísticas de arma. Las monedas comparten valor en marcos y descripción. La subcategoría distingue, entre otros casos, los objetos investidos y el rango de las recompensas.
+- Las [reglas de dominio](../../packages/dominio/src/rasgos.ts) aplican cada rasgo siempre, solo con pericia o solo sin ella. El valor de experto sustituye al habitual cuando corresponde. El valor secundario de Arrojadiza indica la distancia máxima. La carta convierte las distancias a la unidad de alcance elegida.
+- Un arma requiere dos manos cuando está activo el rasgo A dos manos y una en los demás casos. Con pericia, la espada larga y la lanza corta pasan a una mano y el mandoble mantiene dos.
+- Las habilidades superiores preceden a la ilustración y las inferiores aparecen después. Se respeta el orden de cada grupo. Los máximos impresos pertenecen al catálogo. Las cargas y los usos restantes de cada ejemplar quedan para el inventario.
 
 ## Requisitos
 

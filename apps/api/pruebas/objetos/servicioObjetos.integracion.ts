@@ -9,16 +9,16 @@ it('recupera las 52 cartas con sus propiedades y permite consultar las manos por
   const objetos = await listarObjetos();
   expect(objetos).toHaveLength(52);
   expect(objetos.find(o => o.id === 'dolorial-aumentador')).toMatchObject({
-    tipo: 'Fabrial', subtipo: 'Arma', cargas: 3, dadoDeDanio: { cantidad: 1, caras: 6 },
+    categoria: 'Fabrial', subcategoria: 'Arma', cargasMaximas: 3, arma: { cantidadDados: 1, carasDado: 6 },
   });
-  expect(objetos.find(o => o.id === 'armadura-esquirlada')).toMatchObject({ desvio: 5, cargas: 4 });
-  expect(objetos.find(o => o.id === 'espada-larga')).toMatchObject({
-    rasgos: ['A dos manos', 'Preparación rápida'], rasgosDeExperto: ['pierde el rasgo A dos manos'],
-  });
-  const armas = await getDatabase().arma.findMany({
-    where: { manosNecesarias: 2, manosConPericia: 1 },
+  const armadura = objetos.find(o => o.id === 'armadura-esquirlada');
+  expect(armadura).toMatchObject({ armadura: { desvio: 5 }, cargasMaximas: 4 });
+  expect(armadura?.habilidades.map(h => h.nombre)).toEqual([
+    'Cargas (4 cargas)', 'Rompible', 'Recarga', 'Atributos mejorados', 'Protección de capacidad investida',
+  ]);
+  const armas = await getDatabase().rasgoObjeto.findMany({
+    where: { tipo: 'ADosManos', condicion: 'SoloSinPericia' },
     select: { objetoId: true }, orderBy: { objetoId: 'asc' },
   });
   expect(armas.map(arma => arma.objetoId)).toEqual(['espada-larga', 'lanza-corta']);
-  expect(objetos.find(o => o.id === 'mandoble')).toMatchObject({ manosNecesarias: 2, manosConPericia: 2 });
 });
