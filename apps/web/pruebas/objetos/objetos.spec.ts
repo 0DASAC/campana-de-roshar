@@ -71,14 +71,14 @@ test('resuelve las 52 ilustraciones y adapta el detalle de las armas al ancho di
   }
 });
 
-test('sitúa las habilidades de la armadura esquirlada a ambos lados de la ilustración', async ({ page }) => {
+test('sitúa las habilidades de la armadura esquirlada después de la ilustración', async ({ page }) => {
   await page.goto('/objetos');
   await page.getByRole('button', { name: 'Armadura esquirlada' }).click();
   const carta = page.getByRole('dialog');
-  const recarga = await carta.getByRole('heading', { name: 'Recarga' }).boundingBox();
+  const recarga = await carta.getByText('Recarga:', { exact: true }).boundingBox();
   const imagen = await carta.getByRole('img').boundingBox();
-  const atributos = await carta.getByRole('heading', { name: 'Atributos mejorados' }).boundingBox();
+  const atributos = await carta.getByText('Atributos mejorados:', { exact: true }).boundingBox();
   if (!recarga || !imagen || !atributos) throw new Error('Falta una sección de la armadura.');
-  expect(recarga.y + recarga.height).toBeLessThanOrEqual(imagen.y);
+  expect(recarga.y).toBeGreaterThanOrEqual(imagen.y + imagen.height);
   expect(atributos.y).toBeGreaterThanOrEqual(imagen.y + imagen.height);
 });
