@@ -11,6 +11,7 @@ afterEach(() => {
 
 it('ofrece la enciclopedia y los personajes mientras las cuentas siguen deshabilitadas', () => {
   render(<MemoryRouter><Rutas /></MemoryRouter>);
+  expect(screen.getByText('Para ver tus personajes y campañas, inicia sesión.')).toBeTruthy();
   for (const nombre of ['Iniciar sesión', 'Registrarse']) {
     expect(screen.getByRole('button', { name: nombre }).hasAttribute('disabled')).toBe(true);
   }

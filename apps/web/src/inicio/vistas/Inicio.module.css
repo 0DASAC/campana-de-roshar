@@ -1,13 +1,22 @@
 .cuenta {
+  border: 2px dashed var(--borde);
+  border-radius: var(--radio-panel);
+  background: var(--papel);
+  margin-top: var(--espacio-6);
+  padding: var(--espacio-8);
+  min-height: 18rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--espacio-2);
-  width: min(100%, 21rem);
-  font-size: .9rem;
+  gap: var(--espacio-3);
+  text-align: center;
 }
-.cuenta span { width: 100%; text-align: center; }
+.iconoCuenta { color: var(--oro); display: inline-flex; }
+.cuenta h2 { margin: 0; font-size: 1.75rem; }
+.cuenta p { margin: 0; }
+.cuenta .notaCuenta { color: #5e696e; font-size: .9rem; }
+.accionesCuenta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--espacio-2); }
 .personajes, .entradas strong {
   display: inline-flex;
   align-items: center;

@@ -34,7 +34,7 @@ export function Aviso({ children, error = false }: { children: ReactNode; error?
 }
 
 export function CabeceraPagina({ antetitulo, children, acciones, compacta }: {
-  antetitulo: string; children: ReactNode; acciones: ReactNode; compacta?: boolean;
+  antetitulo: string; children: ReactNode; acciones?: ReactNode; compacta?: boolean;
 }) {
   return <div className={compacta ? estilos.compacta : estilos.portada}>
     <div>

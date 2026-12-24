@@ -7,18 +7,22 @@ import estilos from './Inicio.module.css';
 
 export function VistaInicio() {
   return <>
-    <CabeceraPagina antetitulo="El Archivo de las Tormentas" acciones={
-      <div className={estilos.cuenta}>
-        <span>Cuentas disponibles próximamente</span>
-        <Boton disabled>Iniciar sesión</Boton>
-        <Boton disabled variante="secundario">Registrarse</Boton>
-      </div>
-    }>
+    <CabeceraPagina antetitulo="El Archivo de las Tormentas">
       <h1>Campaña de Roshar</h1>
       <Link className={estilos.personajes} to={rutaPersonajes}>
         <Icono nombre="persona" />Ver personajes<Icono nombre="abrir" />
       </Link>
     </CabeceraPagina>
+    <section className={estilos.cuenta} aria-labelledby="titulo-cuenta">
+      <span className={estilos.iconoCuenta}><Icono nombre="candado" tamano={26} /></span>
+      <h2 id="titulo-cuenta">Tus campañas y personajes</h2>
+      <p>Para ver tus personajes y campañas, inicia sesión.</p>
+      <div className={estilos.accionesCuenta}>
+        <Boton disabled>Iniciar sesión</Boton>
+        <Boton disabled variante="secundario">Registrarse</Boton>
+      </div>
+      <p className={estilos.notaCuenta}>Cuentas disponibles próximamente</p>
+    </section>
     <section className={estilos.biblioteca}>
       <h2>Enciclopedia</h2>
       <p>¿Es tu primera partida? Aprende a leer una ficha o consulta el equipo para tu aventura.</p>

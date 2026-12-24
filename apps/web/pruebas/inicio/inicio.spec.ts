@@ -2,8 +2,10 @@ import { expect, test } from '@playwright/test';
 
 test('recarga el ejemplo y consulta el catálogo desde la enciclopedia', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Iniciar sesión' })).toBeDisabled();
-  await expect(page.getByRole('button', { name: 'Registrarse' })).toBeDisabled();
+  for (const nombre of ['Iniciar sesión', 'Registrarse']) {
+    await expect(page.getByRole('navigation', { name: 'Cuenta' }).getByRole('button', { name: nombre })).toBeDisabled();
+    await expect(page.getByRole('main').getByRole('button', { name: nombre })).toBeDisabled();
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('link', { name: /Hoja de personaje/ }).click();
   await page.reload();
