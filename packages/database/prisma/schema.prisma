@@ -73,7 +73,7 @@ model HabilidadPersonaje {
   @@id([personajeId, habilidadId])
 }
 
-enum TipoObjeto {
+enum CategoriaObjeto {
   Arma
   Armadura
   Fabrial
@@ -82,79 +82,106 @@ enum TipoObjeto {
   Recompensa
 }
 
-/// Definición común del catálogo, independiente de los ejemplares de cada personaje.
+enum TipoDanio {
+  Golpe
+  Laceracion
+  Espiritual
+  Vital
+}
+
+enum TipoAlcance {
+  CuerpoACuerpo
+  Distancia
+}
+
+enum TipoRasgo {
+  ADosManos
+  PreparacionRapida
+  Arrojadiza
+  Defensiva
+  Discreta
+  Indirecta
+  Inercia
+  ManoSecundaria
+  Mortifera
+  Peligrosa
+  Presentable
+  Voluminosa
+  Cargada
+  AlcanceCuerpoACuerpo
+}
+
+enum CondicionRasgo {
+  Siempre
+  SoloConPericia
+  SoloSinPericia
+}
+
+enum PosicionHabilidad {
+  Superior
+  Inferior
+}
+
+/// Datos de la carta compartidos por todos sus ejemplares.
 model Objeto {
-  id                 String        @id
+  id                 String            @id
   nombre             String
-  tipo               TipoObjeto
+  categoria          CategoriaObjeto
+  subcategoria       String?
   imagen             String
   descripcion        String?
-  reglas             String?
-  objetoInvestido    Boolean       @default(false)
+  cargasMaximas      Int?
+  usosMaximos        Int?
+  marcos             Int?
   ilustradorOriginal String?
   derechosOriginales String?
   arma               Arma?
   armadura           Armadura?
-  fabrial            Fabrial?
-  moneda             Moneda?
-  recompensa         Recompensa?
-  rasgos             ObjetoRasgo[]
+  rasgos             RasgoObjeto[]
+  habilidades        HabilidadObjeto[]
 }
 
 model Arma {
-  objetoId        String  @id
-  objeto          Objeto  @relation(fields: [objetoId], references: [id], onDelete: Cascade)
-  habilidad       String
-  cantidadDados   Int
-  carasDado       Int
-  tipoDeDanio     String
-  alcance         String
-  pericia         String?
-  manosNecesarias Int
-  manosConPericia Int
+  objetoId            String      @id
+  objeto              Objeto      @relation(fields: [objetoId], references: [id], onDelete: Cascade)
+  habilidad           String
+  cantidadDados       Int
+  carasDado           Int
+  tipoDeDanio         TipoDanio
+  alcance             TipoAlcance
+  alcanceMetros       Float?
+  alcanceMaximoMetros Float?
+  pericia             String?
 }
 
 model Armadura {
   objetoId String @id
   objeto   Objeto @relation(fields: [objetoId], references: [id], onDelete: Cascade)
   desvio   Int
-  cargas   Int?
 }
 
-model Fabrial {
-  objetoId String @id
-  objeto   Objeto @relation(fields: [objetoId], references: [id], onDelete: Cascade)
-  cargas   Int
+/// La pericia cambia la disponibilidad o el valor de un único rasgo.
+model RasgoObjeto {
+  objetoId        String
+  objeto          Objeto         @relation(fields: [objetoId], references: [id], onDelete: Cascade)
+  tipo            TipoRasgo
+  condicion       CondicionRasgo @default(Siempre)
+  valor           Float?
+  valorSecundario Float?
+  valorExperto    Float?
+  orden           Int
+
+  @@id([objetoId, tipo])
+  @@index([tipo, condicion])
 }
 
-model Moneda {
-  objetoId String @id
-  objeto   Objeto @relation(fields: [objetoId], references: [id], onDelete: Cascade)
-  marcos   Int
-}
+model HabilidadObjeto {
+  objetoId    String
+  objeto      Objeto            @relation(fields: [objetoId], references: [id], onDelete: Cascade)
+  posicion    PosicionHabilidad
+  nombre      String?
+  descripcion String
+  orden       Int
 
-model Recompensa {
-  objetoId String @id
-  objeto   Objeto @relation(fields: [objetoId], references: [id], onDelete: Cascade)
-  rango    Int
-}
-
-model Rasgo {
-  id      String        @id
-  nombre  String        @unique
-  objetos ObjetoRasgo[]
-}
-
-model ObjetoRasgo {
-  objetoId  String
-  rasgoId   String
-  deExperto Boolean
-  orden     Int
-  /// Conserva los valores y las excepciones tal como aparecen en la carta.
-  texto     String
-  objeto    Objeto  @relation(fields: [objetoId], references: [id], onDelete: Cascade)
-  rasgo     Rasgo   @relation(fields: [rasgoId], references: [id], onDelete: Restrict)
-
-  @@id([objetoId, deExperto, orden])
-  @@index([rasgoId, deExperto])
+  @@id([objetoId, orden])
 }

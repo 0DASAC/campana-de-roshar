@@ -11,27 +11,31 @@ it('carga el JSON sin duplicados y restaura propiedades y rasgos sin borrar obje
   const consultar = () => cliente.objeto.findMany({
     where: { id: { not: 'objeto-ajeno' } },
     orderBy: { id: 'asc' },
-    include: { arma: true, armadura: true, fabrial: true, moneda: true, recompensa: true,
-      rasgos: { orderBy: [{ deExperto: 'asc' }, { orden: 'asc' }] } },
+    include: { arma: true, armadura: true, habilidades: { orderBy: { orden: 'asc' } },
+      rasgos: { orderBy: { orden: 'asc' } } },
   });
   try {
     await cargarCatalogo(cliente);
     const inicial = await consultar();
     expect(inicial).toHaveLength(52);
-    const monedas = inicial.filter(objeto => objeto.tipo === 'Moneda');
+    const monedas = inicial.filter(objeto => objeto.categoria === 'Moneda');
     expect(monedas).toHaveLength(5);
     for (const objeto of monedas) {
       expect(objeto.descripcion).toBeTruthy();
-      expect(objeto.moneda).toEqual({ objetoId: objeto.id, marcos: expect.any(Number) });
+      expect(objeto.marcos).toBeGreaterThan(0);
     }
+    expect(inicial.find(o => o.id === 'armadura-esquirlada')?.habilidades).toHaveLength(5);
+    expect(inicial.find(o => o.id === 'espada-larga')?.rasgos[0]).toMatchObject({
+      tipo: 'ADosManos', condicion: 'SoloSinPericia',
+    });
     await cliente.objeto.update({ where: { id: 'espada-larga' }, data: {
-      nombre: 'Nombre temporal', arma: { update: { manosConPericia: 2 } }, rasgos: { deleteMany: {} },
+      nombre: 'Nombre temporal', arma: { update: { cantidadDados: 2 } }, rasgos: { deleteMany: {} },
     } });
     await cargarCatalogo(cliente);
     expect(await consultar()).toEqual(inicial);
     await cargarCatalogo(cliente);
     expect(await consultar()).toEqual(inicial);
-    await cliente.objeto.create({ data: { id: 'objeto-ajeno', nombre: 'Objeto ajeno', tipo: 'Equipo', imagen: 'ajeno.svg' } });
+    await cliente.objeto.create({ data: { id: 'objeto-ajeno', nombre: 'Objeto ajeno', categoria: 'Equipo', imagen: 'ajeno.svg' } });
     await cargarCatalogo(cliente);
     expect(await cliente.objeto.findUnique({ where: { id: 'objeto-ajeno' } })).toMatchObject({ nombre: 'Objeto ajeno' });
   } finally {
