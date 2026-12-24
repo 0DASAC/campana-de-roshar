@@ -11,7 +11,9 @@ pnpm db:seed
 pnpm db:generate
 ```
 
-Las migraciones cambian la estructura. Para editar los datos iniciales, modifica [catalogo.json](../../packages/database/prisma/semillas/catalogo.json): cada objeto agrupa sus propiedades y rasgos. El cargador usa las operaciones de Prisma para guardar el JSON. `pnpm db:seed` carga o actualiza los 52 objetos y sus rasgos mediante identificadores estables, sin duplicarlos ni borrar otros objetos. Puede repetirse y restaura los valores del catálogo versionado; no conserva ediciones manuales de esos mismos campos. La carga completa se ejecuta en una transacción.
+Las migraciones cambian la estructura. Para editar los datos iniciales, modifica el archivo de la categoría correspondiente en [semillas](../../packages/database/prisma/semillas). El [catálogo](../../packages/database/prisma/semillas/objetos.ts) reúne las seis categorías. Cada archivo usa `satisfies Prisma.ObjetoCreateInput[]` para que `pnpm typecheck` compruebe los campos y las relaciones.
+
+Tras aplicar las migraciones, ejecuta `pnpm db:seed`. La carga actualiza los 52 objetos y sus relaciones en una transacción mediante identificadores estables. Puedes repetirla sin duplicar cartas ni borrar objetos ajenos. Al repetirla se sobrescriben las ediciones manuales de las cartas incluidas en las semillas.
 
 Cada entrada de `objetos` contiene los datos comunes, los bloques opcionales `arma` y `armadura`, y las listas `rasgos` y `habilidades`. Conserva los identificadores. Usa un único registro por tipo de rasgo con su condición de pericia y parámetros numéricos. Expresa las distancias en metros. Cada habilidad tiene posición, orden, descripción y un nombre opcional. Usa `null` para vaciar un campo opcional y elimina el bloque de una propiedad para retirar esa relación. Quitar un objeto completo del archivo no lo borra de la base.
 
