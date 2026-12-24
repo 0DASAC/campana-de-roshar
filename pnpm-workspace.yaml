@@ -18,6 +18,7 @@ catalog:
   '@prisma/adapter-pg': 7.10.1
 
 allowBuilds:
+  esbuild: true
   '@prisma/engines': true
   prisma: true
   sharp: true
