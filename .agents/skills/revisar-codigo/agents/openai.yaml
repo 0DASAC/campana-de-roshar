@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revisar código de Roshar"
+  short_description: "Contrasta código, arquitectura, estilos y documentación"
+  default_prompt: "Usa $revisar-codigo para revisar los cambios de esta rama y priorizar los hallazgos con evidencias."
