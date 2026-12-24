@@ -28,7 +28,7 @@ La primera entrega es de consulta. Quedan fuera la edición del catálogo, los u
 
 ### Almacenamiento
 
-PostgreSQL conserva los textos, los créditos de origen, las propiedades y la ruta de la ilustración. La [migración](../../packages/database/prisma/migrations/20261223110000_catalogo_objetos/migration.sql) crea las tablas y carga las 52 cartas una sola vez. Cada objeto conserva su identificador aunque cambien el nombre o la ilustración.
+PostgreSQL conserva los textos, los créditos de origen, las propiedades y la ruta de la ilustración. La [migración](../../packages/database/prisma/migrations/20261223110000_catalogo_objetos/migration.sql) crea las tablas. El [seed del catálogo](../../packages/database/prisma/semillas/catalogo.sql), ejecutado con `pnpm db:seed` después de las migraciones, carga o actualiza las 52 cartas de forma idempotente. Cada objeto conserva su identificador aunque cambien el nombre o la ilustración.
 
 El [esquema Prisma](../../packages/database/prisma/schema.prisma) relaciona Objeto con Arma, Armadura, Fabrial, Moneda y Recompensa. Un fabrial puede tener además una fila en Arma. ObjetoRasgo enlaza los rasgos con la carta y conserva su orden, el texto impreso y si son de experto. Las armas registran cuántas manos requieren normalmente y con pericia. La espada larga y la lanza corta pasan de dos a una. El mandoble sigue requiriendo dos. Estos valores describen las armas y todavía no restringen el inventario.
 
