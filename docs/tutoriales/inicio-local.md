@@ -30,7 +30,7 @@ El primer comando espera a que PostgreSQL acepte conexiones. El segundo aplica l
 
 ## 3. Comprobar el resultado
 
-Abre [la web local](http://127.0.0.1:5173). Comprueba que se carga la tabla de personajes, aunque esté vacía. El indicador de la cabecera solo confirma que responde la API. En otra terminal ejecuta la consulta que comprueba PostgreSQL.
+Abre [la web local](http://127.0.0.1:5173) y pulsa **Ver personajes** en la pantalla de inicio. Comprueba que se carga la tabla de personajes, aunque esté vacía. El indicador de la cabecera solo confirma que responde la API. En otra terminal ejecuta la consulta que comprueba PostgreSQL.
 
 ```bash
 curl -i http://127.0.0.1:5173/api/health/database

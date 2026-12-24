@@ -1,13 +1,11 @@
 import { Link } from 'react-router';
 import type { EdicionPersonaje, FichaPersonaje } from '@roshar/contracts';
-import { Aviso, Boton, CabeceraPagina, Etiqueta, Panel } from '../../componentes/Controles';
+import { Aviso, Boton, CabeceraPagina, Panel } from '../../componentes/Controles';
 import { Icono } from '../../componentes/Icono';
 import type { PreferenciasUnidades } from '../servicios/preferenciasUnidades';
 import { FormularioFicha } from '../formularios/FormularioFicha';
-import { GruposAtributos } from '../componentes/GruposAtributos';
-import { EstadisticasSecundarias } from '../componentes/EstadisticasSecundarias';
+import { ResumenFicha } from '../componentes/ResumenFicha';
 import estilos from './VistaFicha.module.css';
-import identidad from '../componentes/Identidad.module.css';
 
 type Propiedades = {
   ficha: FichaPersonaje | null;
@@ -21,21 +19,6 @@ type Propiedades = {
   cambiarUnidad: (cambio: Partial<PreferenciasUnidades>) => void;
   avisoUnidades: boolean;
 };
-
-export function ResumenFicha({ ficha, preferencias, cambiarUnidad }: Pick<Propiedades, 'preferencias' | 'cambiarUnidad'> & {
-  ficha: FichaPersonaje;
-}) {
-  return <>
-    <Panel className={identidad.campos}>
-      <Etiqueta>Nivel<strong>{ficha.nivel}</strong></Etiqueta>
-      <Etiqueta>Jugador<strong>{ficha.nombreJugador || '—'}</strong></Etiqueta>
-      <Etiqueta>Ascendencia<strong>{ficha.ascendencia || '—'}</strong></Etiqueta>
-      <Etiqueta>Caminos<strong>{ficha.caminos.join(', ') || '—'}</strong></Etiqueta>
-    </Panel>
-    <GruposAtributos ficha={ficha} />
-    <EstadisticasSecundarias ficha={ficha} preferencias={preferencias} cambiarUnidad={cambiarUnidad} />
-  </>;
-}
 
 export function VistaFicha({ ficha, volver, error, edicion, alEditar, alCancelar, alGuardar,
   preferencias, cambiarUnidad, avisoUnidades }: Propiedades) {

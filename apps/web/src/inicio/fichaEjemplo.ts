@@ -1,6 +1,8 @@
 // La enciclopedia usa datos ficticios sin depender de los personajes de la campaña.
 import type { FichaPersonaje } from '@roshar/contracts';
 
+export const atletismo = { id: 'atletismo', nombre: 'Atletismo', atributo: 'fuerza', puntos: 1 } as const;
+
 export const fichaEjemplo: FichaPersonaje = {
   id: 'ejemplo', nombre: 'Lira', nivel: 1, nombreJugador: 'Sol', ascendencia: 'Humana', caminos: ['Cazadora'],
   fuerza: 2, velocidad: 1, intelecto: 1, voluntad: 1, discernimiento: 2, presencia: 0,
@@ -11,7 +13,7 @@ export const fichaEjemplo: FichaPersonaje = {
   cantidadDadosRecuperacion: 1, carasDadoRecuperacion: 6,
   habilidades: [
     { id: 'agilidad', nombre: 'Agilidad', atributo: 'velocidad', puntos: 0 },
-    { id: 'atletismo', nombre: 'Atletismo', atributo: 'fuerza', puntos: 1 },
+    atletismo,
     { id: 'disciplina', nombre: 'Disciplina', atributo: 'voluntad', puntos: 0 },
     { id: 'saber', nombre: 'Saber', atributo: 'intelecto', puntos: 1 },
     { id: 'percepcion', nombre: 'Percepción', atributo: 'discernimiento', puntos: 1 },

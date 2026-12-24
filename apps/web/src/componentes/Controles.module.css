@@ -10,17 +10,18 @@
   box-shadow: var(--sombra-boton);
   white-space: nowrap;
 }
-.boton:hover { background: #123347; }
-.boton:disabled { cursor: wait; opacity: .65; }
+.boton:where(:enabled):hover { background: #123347; }
+.boton:disabled { cursor: not-allowed; opacity: .85; }
+form .boton:disabled { cursor: wait; opacity: .65; }
 .boton svg { color: #f0cf92; }
 .primario { composes: boton; }
 .secundario { composes: boton; background: var(--papel); border-color: var(--borde); color: var(--tinta); }
-.secundario:hover { background: #f5ecd9; }
+.secundario:where(:enabled):hover { background: #f5ecd9; }
 .borrar { composes: boton; background: transparent; color: #995148; box-shadow: none; padding: .6rem; }
 .borrar svg { color: inherit; }
-.borrar:hover { background: #fbe7df; }
+.borrar:where(:enabled):hover { background: #fbe7df; }
 .peligro { composes: boton; background: var(--peligro); }
-.peligro:hover { background: #76291f; }
+.peligro:where(:enabled):hover { background: #76291f; }
 
 :where(.etiqueta) {
   display: grid;

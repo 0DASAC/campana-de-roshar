@@ -5,7 +5,7 @@ import estilos from './Indices.module.css';
 import { ControladorPersonajes } from '../personajes/controladores/ControladorPersonajes';
 import { ControladorFicha } from '../personajes/controladores/ControladorFicha';
 import { VistaInicio } from '../inicio/vistas/VistaInicio';
-import { VistaEjemplo } from '../inicio/vistas/VistaEjemplo';
+import { ControladorEjemplo } from '../inicio/controladores/ControladorEjemplo';
 import { patronFicha, rutaInicio, rutaEjemplo, rutaFicha, rutaObjetos, rutaPersonajes } from './rutas';
 
 function Indices() {
@@ -32,7 +32,7 @@ function Ficha() {
 export function Rutas() {
   return <Routes>
     <Route path={rutaInicio} element={<Inicio />} />
-    <Route path={rutaEjemplo} element={<VistaEjemplo />} />
+    <Route path={rutaEjemplo} element={<ControladorEjemplo />} />
     <Route element={<Indices />}>
       <Route path={rutaPersonajes} element={<ControladorPersonajes />} />
       <Route path={rutaObjetos} element={<ControladorObjetos />} />
