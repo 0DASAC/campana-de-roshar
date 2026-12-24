@@ -30,7 +30,6 @@ export function CartaObjeto({ objeto, alCerrar }: Propiedades) {
           {datos.length > 0 ? <dl className={estilos.detalles}>
             {datos.map(([nombre, valor]) => <div key={nombre}><dt>{nombre}</dt><dd>{valor}</dd></div>)}
           </dl> : descripcion}
-          {'soloReverso' in objeto && objeto.soloReverso && <p>Solo se dispone del reverso de esta carta.</p>}
         </div>
       </div>
       {objeto.reglas && <section className={estilos.reglas}>

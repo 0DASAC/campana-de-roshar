@@ -36,7 +36,7 @@ El [servicio web](../../apps/web/src/objetos/servicios/catalogo.ts) consulta `GE
 
 ### Modelo de datos
 
-El [contrato compartido](../../packages/contracts/src/objetos.ts) valida con Zod mediante variantes por `tipo` y bloques reutilizables. Inferir los tipos de TypeScript del esquema. Mantener los campos comunes `id`, `nombre`, `tipo` e `imagen`. Conservar cuando existan `descripcion`, `reglas`, `objetoInvestido`, `soloReverso`, `ilustradorOriginal` y `derechosOriginales`. Los dos últimos identifican la carta de origen y deben distinguirse de la autoría del SVG.
+El [contrato compartido](../../packages/contracts/src/objetos.ts) valida con Zod mediante variantes por `tipo` y bloques reutilizables. Inferir los tipos de TypeScript del esquema. Mantener los campos comunes `id`, `nombre`, `tipo` e `imagen`. Conservar cuando existan `descripcion`, `reglas`, `objetoInvestido`, `ilustradorOriginal` y `derechosOriginales`. Los dos últimos identifican la carta de origen y deben distinguirse de la autoría del SVG.
 
 | Tipo | Cantidad inicial | Campos específicos |
 | --- | ---: | --- |
@@ -44,13 +44,13 @@ El [contrato compartido](../../packages/contracts/src/objetos.ts) valida con Zod
 | Armadura | 7 | `desvio`, `rasgos`, `rasgosDeExperto` y `cargas` cuando proceda |
 | Fabrial | 9 | `cargas` y `reglas`. Si `subtipo` es `Arma`, exigir también el bloque de arma |
 | Equipo | 8 | Descripción y reglas cuando existan |
-| Moneda | 5 | `marcos` como entero positivo |
+| Moneda | 5 | `marcos` como entero positivo y `descripcion` |
 | Recompensa | 2 | `rango` y `reglas` |
 
 - Convertir la notación de los dados a cantidad y caras con [el esquema de dominio](../../packages/dominio/src/dados.ts). Mostrarla con `formatearDados`, por ejemplo `2d8`. Conservar los tipos de daño observados, golpe, laceración, vital y espiritual.
 - Conservar el alcance tal como figura en la carta, incluidos los intervalos y modificadores. Guardar cada grupo de rasgos como lista de textos. Evitar deducir efectos a partir de la prosa.
 - Admitir desvío cero y distinguirlo de un campo ausente. Las cargas expresan el valor impreso. Los objetos Investidos conservan su tipo principal.
-- Mantener una sola entrada para el dolorial aumentador. El escudo es un arma según su carta. Las esferas de 30 y 80 marcos solo muestran el reverso en las fotos. Conservar el valor conocido e indicar que falta el anverso.
+- Mantener una sola entrada para el dolorial aumentador. El escudo es un arma según su carta. Todas las monedas muestran la ilustración, el valor en marcos y la descripción.
 
 ## Requisitos
 
@@ -72,7 +72,7 @@ El [controlador](../../apps/web/src/objetos/controladores/ControladorObjetos.tsx
 | CA-01 | RF-01 | Cambiar de pestaña, recargar y usar Atrás | Se conserva la ruta activa y siguen funcionando las fichas de personajes |
 | CA-02 | RF-02 | Abrir el catálogo inicial | Aparecen los 52 registros una sola vez con su imagen correspondiente |
 | CA-03 | RF-03 | Abrir el uniforme, la armadura esquirlada y el dolorial aumentador | Se ven desvío 0, desvío y cargas, y daño y cargas, respectivamente |
-| CA-04 | RF-03 | Abrir el moldeador de almas y las esferas de 30 marcos en móvil | La carta larga se lee completa y la incompleta identifica el texto pendiente |
+| CA-04 | RF-03 | Abrir el moldeador de almas y las esferas de 30 marcos en móvil | La carta larga se lee completa y la moneda muestra su valor y descripción |
 | CA-05 | RF-02, RF-03 | Abrir con teclado y cerrar con Escape | El foco vuelve al control de origen sin perder la posición |
 | CA-06 | RF-04 | Simular una imagen ausente y un fallo de carga del catálogo | Se conserva la carta en el primer caso y se ofrece reintento en el segundo |
 

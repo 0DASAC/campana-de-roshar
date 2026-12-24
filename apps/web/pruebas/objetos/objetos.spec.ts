@@ -25,7 +25,8 @@ test('navega entre índices y abre una carta larga desde el teclado', async ({ p
   await expect(abrir).toBeFocused();
   expect(await page.evaluate(() => window.scrollY)).toBe(posicion);
   await tabla.getByRole('row').filter({ hasText: 'Esferas (30 marcos)' }).click();
-  await expect(page.getByRole('dialog')).toContainText('Solo se dispone del reverso');
+  await expect(page.getByRole('dialog')).toContainText('30 marcos');
+  await expect(page.getByRole('dialog')).toContainText('gemas de tonos rojos y dorados');
   await page.getByRole('button', { name: 'Cerrar' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

@@ -4,7 +4,7 @@
     "nombre": "Esferas (80 marcos)",
     "tipo": "Moneda",
     "marcos": 80,
-    "soloReverso": true,
+    "descripcion": "Un conjunto de esferas con gemas de distintos colores.",
     "imagen": "ilustraciones/esferas-80-marcos.svg"
   },
   {

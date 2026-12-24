@@ -13,7 +13,7 @@ test.each([
   ['dolorial-aumentador', ['Fabrial · Arma', '1d6 vital', 'Cargas', '3']],
   ['escudo', ['Arma', '1d4 golpe', 'Defensiva']],
   ['esmeralda-gema-de-fabrial', ['Rango', '1']],
-  ['esferas-80-marcos', ['80 marcos', 'Solo se dispone del reverso de esta carta.']],
+  ['esferas-80-marcos', ['Valor', '80 marcos']],
 ] as const)('muestra los campos de %s', (id, textos) => {
   const objeto = esquemaObjeto.parse(datos.find(dato => dato.id === id));
   render(<CartaObjeto objeto={objeto} />);

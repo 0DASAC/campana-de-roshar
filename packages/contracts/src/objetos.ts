@@ -34,8 +34,7 @@ export const esquemaObjeto = z.union([
   z.strictObject(fabrial),
   z.strictObject({ ...fabrial, subtipo: z.literal('Arma'), ...arma }),
   z.strictObject({ ...comun, tipo: z.literal('Equipo'), descripcion: texto }),
-  z.strictObject({ ...comun, tipo: z.literal('Moneda'), marcos: z.int32().positive(),
-    soloReverso: z.boolean().optional() }),
+  z.strictObject({ ...comun, tipo: z.literal('Moneda'), marcos: z.int32().positive(), descripcion: texto }),
   z.strictObject({ ...comun, tipo: z.literal('Recompensa'), rango: z.int32().positive(), reglas: texto }),
 ]);
 
