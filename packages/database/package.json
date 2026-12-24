@@ -12,22 +12,24 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "db:seed": "prisma generate && prisma db seed"
   },
   "dependencies": {
-    "@prisma/client": "catalog:",
     "@prisma/adapter-pg": "catalog:",
-    "pg": "8.23.1",
+    "@prisma/client": "catalog:",
     "dotenv": "18.0.10",
+    "pg": "8.23.1",
     "server-only": "0.0.1"
   },
   "devDependencies": {
-    "@roshar/typescript-config": "workspace:*",
     "@roshar/eslint-config": "workspace:*",
-    "typescript": "catalog:",
+    "@roshar/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/pg": "8.23.1",
     "eslint": "catalog:",
     "prisma": "catalog:",
-    "@types/node": "catalog:",
-    "@types/pg": "8.23.1"
+    "tsx": "^4.23.16",
+    "typescript": "catalog:"
   }
 }

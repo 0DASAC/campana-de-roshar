@@ -22,10 +22,11 @@ Si usas PostgreSQL externo, omite los comandos `db:up` y `db:down` de Docker.
 ```bash
 pnpm db:up
 pnpm db:deploy
+pnpm db:seed
 pnpm dev
 ```
 
-El primer comando espera a que PostgreSQL acepte conexiones. El segundo aplica las migraciones pendientes. El último genera el cliente de Prisma e inicia Next.js y Vite. Deja esa terminal abierta.
+El primer comando espera a que PostgreSQL acepte conexiones. El segundo aplica las migraciones pendientes y el tercero carga el catálogo. El último genera el cliente de Prisma e inicia Next.js y Vite. Deja esa terminal abierta.
 
 ## 3. Comprobar el resultado
 
