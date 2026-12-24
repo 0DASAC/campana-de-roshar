@@ -190,19 +190,19 @@ export const armaduras = [
       create: [
         {
           orden: 0,
-          posicion: 'Superior',
+          posicion: 'Inferior',
           nombre: 'Cargas (4 cargas)',
           descripcion: 'Antes de sufrir daño, puedes gastar una carga para aumentar tu valor de desvío en 10 contra ese daño. Cuando la armadura se queda sin cargas, sufre el rasgo Voluminosa [6] y pierde todos los rasgos siguientes excepto Recarga.'
         },
         {
           orden: 1,
-          posicion: 'Superior',
+          posicion: 'Inferior',
           nombre: 'Rompible',
           descripcion: 'Un atacante puede gastar [oportunidad] para hacer que la armadura esquirlada pierda una carga.'
         },
         {
           orden: 2,
-          posicion: 'Superior',
+          posicion: 'Inferior',
           nombre: 'Recarga',
           descripcion: 'Restaurar 1 carga cuesta 5 puntos de Investidura o 5 gemas.'
         },

@@ -223,13 +223,13 @@ export const armas = [
       create: [
         {
           orden: 0,
-          posicion: 'Superior',
+          posicion: 'Inferior',
           nombre: 'Drenar Investidura',
           descripcion: 'Al impactar, el objetivo pierde 1 punto de Investidura.'
         },
         {
           orden: 1,
-          posicion: 'Superior',
+          posicion: 'Inferior',
           nombre: 'Extraer alma',
           descripcion: 'Si una sombra cognitiva con cuerpo físico queda reducida a 0 de salud y sufre una lesión debido a esta arma, muere de inmediato y su alma queda capturada en la esmeralda. Hasta que se libera su alma, no puede volver renacer ni escapar al Reino Cognitivo, y finalmente se desvanecerá (destruyéndola permanentemente).'
         }
@@ -839,13 +839,13 @@ export const armas = [
       create: [
         {
           orden: 0,
-          posicion: 'Superior',
+          posicion: 'Inferior',
           nombre: 'Invocación/Descarte',
           descripcion: 'Una vez vinculada, puedes usar la acción Interactuar para sacar tu hoja esquirlada, pero no se materializa hasta el inicio de tu siguiente turno. Puedes descartarla con un pensamiento.'
         },
         {
           orden: 1,
-          posicion: 'Superior',
+          posicion: 'Inferior',
           nombre: 'Lesión espiritual',
           descripcion: 'Cuando su objetivo hace una tirada de lesión, tira contra la tabla Duración de lesiones de hoja esquirlada (MAT, Cap. 7).'
         }
@@ -894,13 +894,13 @@ export const armas = [
       create: [
         {
           orden: 0,
-          posicion: 'Superior',
+          posicion: 'Inferior',
           nombre: 'Invocación/Descarte',
           descripcion: 'Una vez vinculada, puedes usar la acción Interactuar para sacar tu hoja esquirlada, pero no se materializa hasta el inicio de tu siguiente turno. Puedes descartarla con un pensamiento.'
         },
         {
           orden: 1,
-          posicion: 'Superior',
+          posicion: 'Inferior',
           nombre: 'Lesión espiritual',
           descripcion: 'Cuando su objetivo hace una tirada de lesión, tira contra la tabla Duración de lesiones de hoja esquirlada (MAT, Cap. 7).'
         }
