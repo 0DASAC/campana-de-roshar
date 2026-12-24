@@ -32,3 +32,4 @@ jobs:
           fi
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:deploy
+      - run: pnpm db:seed

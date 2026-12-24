@@ -7,7 +7,7 @@ En Neon crea un proyecto con PostgreSQL 17 cerca de la región de la API. Conser
 ## 2. Preparar las migraciones
 
 1. En GitHub, guarda la conexión directa de Neon como secreto `DIRECT_URL` del entorno `production`.
-2. Ejecuta [Migrar base de datos de producción](../../.github/workflows/migrate-production.yaml) desde GitHub Actions en la rama `main`. Este proceso manual aplica las migraciones pendientes con `pnpm db:deploy`.
+2. Ejecuta [Migrar base de datos de producción](../../.github/workflows/migrate-production.yaml) desde GitHub Actions en la rama `main`. Este proceso manual aplica las migraciones pendientes con `pnpm db:deploy` y carga o actualiza el catálogo con `pnpm db:seed`.
 3. Espera a que termine antes de publicar código que dependa del nuevo esquema. Los despliegues automáticos de Vercel funcionan de manera independiente.
 
 ## 3. Publicar las aplicaciones
@@ -19,7 +19,7 @@ Importa el mismo repositorio en dos proyectos. En ambos habilita el acceso a arc
 | 1. API | `apps/api` | [Next.js y generación de Prisma](../../apps/api/vercel.json) | `DATABASE_URL` de Neon con conexiones agrupadas |
 | 2. Web | `apps/web` | [Vite y reenvío de rutas](../../apps/web/vercel.ts) | `API_ORIGIN` con el dominio HTTPS estable de la API, sin `/api` |
 
-Para las vistas previas configura otra base o rama de Neon, aplica allí las migraciones y usa una API de pruebas como destino de la web. El proceso de producción solo migra la base asociada a su secreto.
+Para las vistas previas configura otra base o rama de Neon, aplica allí las migraciones y ejecuta `pnpm db:seed` y usa una API de pruebas como destino de la web. El proceso de producción solo migra la base asociada a su secreto.
 
 ## Comprobar el despliegue
 
