@@ -1,0 +1,443 @@
+[
+  {
+    "id": "esferas-80-marcos",
+    "nombre": "Esferas (80 marcos)",
+    "imagen": "ilustraciones/esferas-80-marcos.svg",
+    "descripcion": "Descripción de prueba.",
+    "ilustradorOriginal": null,
+    "derechosOriginales": null,
+    "categoria": "Moneda",
+    "subcategoria": null,
+    "marcos": 80,
+    "cargasMaximas": null,
+    "usosMaximos": null,
+    "rasgos": [],
+    "habilidades": [],
+    "arma": null,
+    "armadura": null
+  },
+  {
+    "id": "libro",
+    "nombre": "Libro",
+    "imagen": "ilustraciones/libro.svg",
+    "descripcion": "Descripción de prueba.",
+    "ilustradorOriginal": "Vincent Dutrait",
+    "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
+    "categoria": "Equipo",
+    "subcategoria": null,
+    "marcos": null,
+    "cargasMaximas": null,
+    "usosMaximos": null,
+    "rasgos": [],
+    "habilidades": [
+      {
+        "orden": 0,
+        "posicion": "Superior",
+        "nombre": null,
+        "descripcion": "Cuando dispones de tiempo para consultar este libro mientras haces una prueba relacionada con tu atributo Intelecto, se considera que tienes pericia en el tema."
+      }
+    ],
+    "arma": null,
+    "armadura": null
+  },
+  {
+    "id": "dolorial-aumentador",
+    "nombre": "Dolorial (aumentador)",
+    "imagen": "ilustraciones/dolorial-aumentador.svg",
+    "descripcion": "Descripción de prueba.",
+    "ilustradorOriginal": "Vincent Dutrait",
+    "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
+    "arma": {
+      "habilidad": "Armamento ligero",
+      "cantidadDados": 1,
+      "carasDado": 6,
+      "tipoDeDanio": "Vital",
+      "alcance": "CuerpoACuerpo",
+      "pericia": null,
+      "alcanceMetros": null,
+      "alcanceMaximoMetros": null
+    },
+    "categoria": "Fabrial",
+    "subcategoria": "Arma",
+    "marcos": null,
+    "cargasMaximas": 3,
+    "usosMaximos": null,
+    "rasgos": [],
+    "habilidades": [
+      {
+        "orden": 0,
+        "posicion": "Superior",
+        "nombre": null,
+        "descripcion": "Texto de prueba."
+      }
+    ],
+    "armadura": null
+  },
+  {
+    "id": "alabarda",
+    "nombre": "Alabarda",
+    "imagen": "ilustraciones/alabarda.svg",
+    "descripcion": "Descripción de prueba.",
+    "ilustradorOriginal": "Vincent Dutrait",
+    "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
+    "arma": {
+      "habilidad": "Armamento pesado",
+      "cantidadDados": 1,
+      "carasDado": 10,
+      "tipoDeDanio": "Laceracion",
+      "alcance": "CuerpoACuerpo",
+      "pericia": null,
+      "alcanceMetros": null,
+      "alcanceMaximoMetros": null
+    },
+    "categoria": "Arma",
+    "subcategoria": null,
+    "marcos": null,
+    "cargasMaximas": null,
+    "usosMaximos": null,
+    "rasgos": [
+      {
+        "tipo": "ADosManos",
+        "condicion": "Siempre",
+        "orden": 0,
+        "valor": null,
+        "valorSecundario": null,
+        "valorExperto": null
+      },
+      {
+        "tipo": "AlcanceCuerpoACuerpo",
+        "condicion": "SoloConPericia",
+        "orden": 1,
+        "valor": 1.5,
+        "valorSecundario": null,
+        "valorExperto": null
+      }
+    ],
+    "habilidades": [],
+    "armadura": null
+  },
+  {
+    "id": "jabalina",
+    "nombre": "Jabalina",
+    "imagen": "ilustraciones/jabalina.svg",
+    "descripcion": "Descripción de prueba.",
+    "ilustradorOriginal": "Vincent Dutrait",
+    "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
+    "arma": {
+      "habilidad": "Armamento ligero",
+      "cantidadDados": 1,
+      "carasDado": 6,
+      "tipoDeDanio": "Laceracion",
+      "alcance": "CuerpoACuerpo",
+      "pericia": null,
+      "alcanceMetros": null,
+      "alcanceMaximoMetros": null
+    },
+    "categoria": "Arma",
+    "subcategoria": null,
+    "marcos": null,
+    "cargasMaximas": null,
+    "usosMaximos": null,
+    "rasgos": [
+      {
+        "tipo": "Arrojadiza",
+        "condicion": "Siempre",
+        "orden": 0,
+        "valor": 10.0,
+        "valorSecundario": 40,
+        "valorExperto": null
+      },
+      {
+        "tipo": "Indirecta",
+        "condicion": "SoloConPericia",
+        "orden": 1,
+        "valor": null,
+        "valorSecundario": null,
+        "valorExperto": null
+      }
+    ],
+    "habilidades": [],
+    "armadura": null
+  },
+  {
+    "id": "arco-largo",
+    "nombre": "Arco largo",
+    "imagen": "ilustraciones/arco-largo.svg",
+    "descripcion": "Descripción de prueba.",
+    "ilustradorOriginal": null,
+    "derechosOriginales": null,
+    "arma": {
+      "habilidad": "Armamento pesado",
+      "cantidadDados": 1,
+      "carasDado": 6,
+      "tipoDeDanio": "Laceracion",
+      "alcance": "Distancia",
+      "pericia": null,
+      "alcanceMetros": 45.0,
+      "alcanceMaximoMetros": 180
+    },
+    "categoria": "Arma",
+    "subcategoria": null,
+    "marcos": null,
+    "cargasMaximas": null,
+    "usosMaximos": null,
+    "rasgos": [
+      {
+        "tipo": "ADosManos",
+        "condicion": "Siempre",
+        "orden": 0,
+        "valor": null,
+        "valorSecundario": null,
+        "valorExperto": null
+      },
+      {
+        "tipo": "Indirecta",
+        "condicion": "SoloConPericia",
+        "orden": 1,
+        "valor": null,
+        "valorSecundario": null,
+        "valorExperto": null
+      }
+    ],
+    "habilidades": [],
+    "armadura": null
+  },
+  {
+    "id": "armadura-de-placas-y-malla",
+    "nombre": "Armadura de placas y malla",
+    "imagen": "ilustraciones/armadura-de-placas-y-malla.svg",
+    "descripcion": "Descripción de prueba.",
+    "ilustradorOriginal": "Sami Rytkönen",
+    "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
+    "armadura": {
+      "desvio": 3
+    },
+    "categoria": "Armadura",
+    "subcategoria": null,
+    "marcos": null,
+    "cargasMaximas": null,
+    "usosMaximos": null,
+    "rasgos": [
+      {
+        "tipo": "Voluminosa",
+        "condicion": "Siempre",
+        "orden": 0,
+        "valor": 4.0,
+        "valorExperto": 3,
+        "valorSecundario": null
+      }
+    ],
+    "habilidades": [],
+    "arma": null
+  },
+  {
+    "id": "uniforme",
+    "nombre": "Uniforme",
+    "imagen": "ilustraciones/uniforme.svg",
+    "descripcion": "Descripción de prueba.",
+    "ilustradorOriginal": "Sami Rytkönen",
+    "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
+    "armadura": {
+      "desvio": 0
+    },
+    "categoria": "Armadura",
+    "subcategoria": null,
+    "marcos": null,
+    "cargasMaximas": null,
+    "usosMaximos": null,
+    "rasgos": [
+      {
+        "tipo": "Presentable",
+        "condicion": "Siempre",
+        "orden": 0,
+        "valor": null,
+        "valorSecundario": null,
+        "valorExperto": null
+      }
+    ],
+    "habilidades": [],
+    "arma": null
+  },
+  {
+    "id": "armadura-esquirlada",
+    "nombre": "Armadura esquirlada",
+    "imagen": "ilustraciones/armadura-esquirlada.svg",
+    "descripcion": null,
+    "ilustradorOriginal": "Sami Rytkönen",
+    "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
+    "armadura": {
+      "desvio": 5
+    },
+    "categoria": "Armadura",
+    "subcategoria": "Objeto Investido",
+    "marcos": null,
+    "cargasMaximas": 4,
+    "usosMaximos": null,
+    "rasgos": [
+      {
+        "tipo": "Peligrosa",
+        "condicion": "SoloSinPericia",
+        "orden": 0,
+        "valor": null,
+        "valorSecundario": null,
+        "valorExperto": null
+      }
+    ],
+    "habilidades": [
+      {
+        "orden": 0,
+        "posicion": "Superior",
+        "nombre": "Cargas (4 cargas)",
+        "descripcion": "Texto de prueba."
+      },
+      {
+        "orden": 1,
+        "posicion": "Superior",
+        "nombre": "Rompible",
+        "descripcion": "Texto de prueba."
+      },
+      {
+        "orden": 2,
+        "posicion": "Superior",
+        "nombre": "Recarga",
+        "descripcion": "Texto de prueba."
+      },
+      {
+        "orden": 3,
+        "posicion": "Inferior",
+        "nombre": "Atributos mejorados",
+        "descripcion": "Texto de prueba."
+      },
+      {
+        "orden": 4,
+        "posicion": "Inferior",
+        "nombre": "Protección de capacidad investida",
+        "descripcion": "Texto de prueba."
+      }
+    ],
+    "arma": null
+  },
+  {
+    "id": "hoja-esquirlada",
+    "nombre": "Hoja esquirlada",
+    "imagen": "ilustraciones/hoja-esquirlada.svg",
+    "descripcion": "Descripción de prueba.",
+    "ilustradorOriginal": "Sami Rytkönen",
+    "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
+    "arma": {
+      "habilidad": "Armamento pesado",
+      "cantidadDados": 2,
+      "carasDado": 8,
+      "tipoDeDanio": "Espiritual",
+      "alcance": "CuerpoACuerpo",
+      "pericia": null,
+      "alcanceMetros": null,
+      "alcanceMaximoMetros": null
+    },
+    "categoria": "Arma",
+    "subcategoria": "Objeto Investido",
+    "marcos": null,
+    "cargasMaximas": null,
+    "usosMaximos": null,
+    "rasgos": [
+      {
+        "tipo": "Mortifera",
+        "condicion": "Siempre",
+        "orden": 0,
+        "valor": null,
+        "valorSecundario": null,
+        "valorExperto": null
+      },
+      {
+        "tipo": "Peligrosa",
+        "condicion": "SoloSinPericia",
+        "orden": 1,
+        "valor": null,
+        "valorSecundario": null,
+        "valorExperto": null
+      }
+    ],
+    "habilidades": [
+      {
+        "orden": 0,
+        "posicion": "Superior",
+        "nombre": "Invocación/Descarte",
+        "descripcion": "Texto de prueba."
+      },
+      {
+        "orden": 1,
+        "posicion": "Superior",
+        "nombre": "Lesión espiritual",
+        "descripcion": "Texto de prueba."
+      }
+    ],
+    "armadura": null
+  },
+  {
+    "id": "esmeralda-gema-de-fabrial",
+    "nombre": "Esmeralda (gema de fabrial)",
+    "imagen": "ilustraciones/esmeralda-gema-de-fabrial.svg",
+    "descripcion": "Descripción de prueba.",
+    "ilustradorOriginal": "Sami Rytkönen",
+    "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
+    "categoria": "Recompensa",
+    "subcategoria": "Rango 1",
+    "marcos": null,
+    "cargasMaximas": null,
+    "usosMaximos": null,
+    "rasgos": [],
+    "habilidades": [
+      {
+        "orden": 0,
+        "posicion": "Superior",
+        "nombre": null,
+        "descripcion": "Texto de prueba."
+      }
+    ],
+    "arma": null,
+    "armadura": null
+  },
+  {
+    "id": "escudo",
+    "nombre": "Escudo",
+    "imagen": "ilustraciones/escudo.svg",
+    "descripcion": "Descripción de prueba.",
+    "ilustradorOriginal": "Sami Rytkönen",
+    "derechosOriginales": "© 2025 BWG Y DRAGONSTEEL",
+    "arma": {
+      "habilidad": "Armamento pesado",
+      "cantidadDados": 1,
+      "carasDado": 4,
+      "tipoDeDanio": "Golpe",
+      "alcance": "CuerpoACuerpo",
+      "pericia": null,
+      "alcanceMetros": null,
+      "alcanceMaximoMetros": null
+    },
+    "categoria": "Arma",
+    "subcategoria": null,
+    "marcos": null,
+    "cargasMaximas": null,
+    "usosMaximos": null,
+    "rasgos": [
+      {
+        "tipo": "Defensiva",
+        "condicion": "Siempre",
+        "orden": 0,
+        "valor": null,
+        "valorSecundario": null,
+        "valorExperto": null
+      },
+      {
+        "tipo": "ManoSecundaria",
+        "condicion": "SoloConPericia",
+        "orden": 1,
+        "valor": null,
+        "valorSecundario": null,
+        "valorExperto": null
+      }
+    ],
+    "habilidades": [],
+    "armadura": null
+  }
+]

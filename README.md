@@ -22,10 +22,11 @@ El español es el idioma del proyecto para la documentación, la interfaz, el c�
 | Necesito… | Consultar |
 | --- | --- |
 | Entender el diseño y las decisiones técnicas | [Arquitectura](docs/explicacion/arquitectura.md) |
-| Consultar el comportamiento de la aplicación | [Personajes y estado de la API](docs/referencia/api.md) |
+| Consultar el comportamiento de la aplicación | [Personajes, objetos y estado de la API](docs/referencia/api.md) |
 | Revisar la configuración o la cobertura actual | [Variables](docs/referencia/entorno.md) · [Comprobaciones e integración continua](docs/referencia/comprobaciones.md) |
 | Actualizar la base o publicar una versión | [Migraciones](docs/guias/crear-migracion.md) · [Vercel y Neon](docs/guias/despliegue.md) |
 | Definir una funcionalidad | [Plantilla de especificación](docs/especificaciones/plantilla.md) |
+| Consultar el alcance del catálogo | [Catálogo de objetos](docs/especificaciones/catalogo-objetos.md) |
 | Crear o actualizar documentación | [Estructura y convenciones](docs/README.md) |
 | Preparar o revisar un PR | [Ramas, commits, descripción y etiquetas](docs/guias/preparar-pr.md) |
 
