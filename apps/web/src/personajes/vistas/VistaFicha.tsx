@@ -22,6 +22,21 @@ type Propiedades = {
   avisoUnidades: boolean;
 };
 
+export function ResumenFicha({ ficha, preferencias, cambiarUnidad }: Pick<Propiedades, 'preferencias' | 'cambiarUnidad'> & {
+  ficha: FichaPersonaje;
+}) {
+  return <>
+    <Panel className={identidad.campos}>
+      <Etiqueta>Nivel<strong>{ficha.nivel}</strong></Etiqueta>
+      <Etiqueta>Jugador<strong>{ficha.nombreJugador || '—'}</strong></Etiqueta>
+      <Etiqueta>Ascendencia<strong>{ficha.ascendencia || '—'}</strong></Etiqueta>
+      <Etiqueta>Caminos<strong>{ficha.caminos.join(', ') || '—'}</strong></Etiqueta>
+    </Panel>
+    <GruposAtributos ficha={ficha} />
+    <EstadisticasSecundarias ficha={ficha} preferencias={preferencias} cambiarUnidad={cambiarUnidad} />
+  </>;
+}
+
 export function VistaFicha({ ficha, volver, error, edicion, alEditar, alCancelar, alGuardar,
   preferencias, cambiarUnidad, avisoUnidades }: Propiedades) {
   return <>
@@ -34,14 +49,7 @@ export function VistaFicha({ ficha, volver, error, edicion, alEditar, alCancelar
           acciones={<Boton onClick={alEditar}><Icono nombre="editar" />Editar ficha</Boton>}>
           <h1>{ficha.nombre}</h1>
         </CabeceraPagina>
-        <Panel className={identidad.campos}>
-          <Etiqueta>Nivel<strong>{ficha.nivel}</strong></Etiqueta>
-          <Etiqueta>Jugador<strong>{ficha.nombreJugador || '—'}</strong></Etiqueta>
-          <Etiqueta>Ascendencia<strong>{ficha.ascendencia || '—'}</strong></Etiqueta>
-          <Etiqueta>Caminos<strong>{ficha.caminos.join(', ') || '—'}</strong></Etiqueta>
-        </Panel>
-        <GruposAtributos ficha={ficha} />
-        <EstadisticasSecundarias ficha={ficha} preferencias={preferencias} cambiarUnidad={cambiarUnidad} />
+        <ResumenFicha ficha={ficha} preferencias={preferencias} cambiarUnidad={cambiarUnidad} />
       </>}
     {avisoUnidades && <p role="status">El navegador no pudo guardar las unidades. Se usarán mientras tengas esta ficha abierta.</p>}
   </>;

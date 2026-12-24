@@ -1,6 +1,6 @@
 import { BrowserRouter, Link } from 'react-router';
 import { Rutas } from './rutas/Rutas';
-import { rutaPersonajes } from './rutas/rutas';
+import { rutaInicio } from './rutas/rutas';
 import { useEstadoApi } from './useEstadoApi';
 import estilos from './App.module.css';
 
@@ -9,7 +9,7 @@ export function App() {
   return <BrowserRouter>
     <header className={estilos.barra}>
       <div className={estilos.ancho}>
-        <Link className={estilos.marca} to={rutaPersonajes}>
+        <Link className={estilos.marca} to={rutaInicio}>
           <img src="/brujula.svg" alt="" />Campaña de Roshar
         </Link>
         <span className={estilos.estado} data-activa={activa} role="status">{mensaje}</span>
