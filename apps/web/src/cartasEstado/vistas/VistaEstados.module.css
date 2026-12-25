@@ -1,0 +1,3 @@
+.desventaja { --acento: #922b32; --oscuro: #521218; }
+.contenido { padding: clamp(.75rem, 4vw, 1.65rem); color: var(--tinta); background: var(--papel); }
+.contenido p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin: 0; }
