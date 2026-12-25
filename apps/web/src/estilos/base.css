@@ -6,7 +6,15 @@
   background: var(--fondo);
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: url('/mesetas.svg') center 72px / max(100%, 1080px) 355px no-repeat; }
+body { margin: 0; min-height: 100vh; isolation: isolate; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--imagen-banner) center 72px / max(100%, 1080px) 355px no-repeat;
+}
 a { text-decoration: none; color: var(--azul); }
 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 svg { flex: none; }
@@ -18,5 +26,5 @@ main { padding-bottom: 4rem; }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 @media (max-width: 760px) {
-  body { background-position: 55% 72px; background-size: 920px 320px; }
+  body::before { background-position: 55% 72px; background-size: 920px 320px; }
 }
