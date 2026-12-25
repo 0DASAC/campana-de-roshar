@@ -1,6 +1,6 @@
 // Asocia las URL con los controladores y redirige los enlaces anteriores de las fichas.
 import { Navigate, Route, Routes, useParams, useSearchParams } from 'react-router';
-import { VistaEstados } from '../cartasEstado/vistas/VistaEstados';
+import { ControladorEstados } from '../cartasEstado/controladores/ControladorEstados';
 import { ControladorCartasEvento } from '../cartasEvento/controladores/ControladorCartasEvento';
 import { ControladorObjetos } from '../objetos/controladores/ControladorObjetos';
 import { ControladorPersonajes } from '../personajes/controladores/ControladorPersonajes';
@@ -24,7 +24,7 @@ export function Rutas() {
   return <Routes>
     <Route path={rutaInicio} element={<Inicio />} />
     <Route path="/enciclopedia/objetos" element={<Navigate replace to={rutaObjetos} />} />
-    <Route path={rutaEstados} element={<VistaEstados />} />
+    <Route path={rutaEstados} element={<ControladorEstados />} />
     <Route path={rutaCartasEvento} element={<ControladorCartasEvento />} />
     <Route path={rutaEjemplo} element={<ControladorFichaEjemplo />} />
       <Route path={rutaPersonajes} element={<ControladorPersonajes />} />

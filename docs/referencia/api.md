@@ -56,3 +56,7 @@ Para los datos que consume React, define el esquema Zod en `@roshar/contracts` y
 ## Complicaciones y oportunidades
 
 `GET /api/cartas-evento` devuelve las cartas ordenadas por tipo, título e identificador. Cada entrada contiene `id`, `tipo`, `titulo` y `textos` con `combate`, `conversacion` y `empresa`. La API valida la respuesta con el [contrato compartido](../../packages/contracts/src/cartasEvento.ts). Tras aplicar la migración, ejecuta `pnpm db:seed` para cargar las 52 cartas.
+
+## Estados
+
+`GET /api/cartas-estado` devuelve las cartas ordenadas por nombre e identificador, con id, nombre, tipo y texto. Después de aplicar la migración ejecuta `pnpm db:seed` para cargar los 14 estados.
