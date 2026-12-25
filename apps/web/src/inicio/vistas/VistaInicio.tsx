@@ -1,0 +1,49 @@
+import { Link } from 'react-router';
+import { Boton, CabeceraPagina } from '../../componentes/Controles';
+import { Icono } from '../../componentes/Icono';
+import escudo from '../../objetos/catalogo/ilustraciones/escudo.svg';
+import { rutaEjemplo, rutaObjetos, rutaPersonajes } from '../../rutas/rutas';
+import estilos from './Inicio.module.css';
+
+export function VistaInicio() {
+  return <>
+    <CabeceraPagina antetitulo="El Archivo de las Tormentas">
+      <h1>Campaña de Roshar</h1>
+      <Link className={estilos.personajes} to={rutaPersonajes}>
+        <Icono nombre="persona" />Ver personajes<Icono nombre="abrir" />
+      </Link>
+    </CabeceraPagina>
+    <section className={estilos.cuenta} aria-labelledby="titulo-cuenta">
+      <span className={estilos.iconoCuenta}><Icono nombre="candado" tamano={26} /></span>
+      <h2 id="titulo-cuenta">Tus campañas y personajes</h2>
+      <p>Para ver tus personajes y campañas, inicia sesión.</p>
+      <div className={estilos.accionesCuenta}>
+        <Boton disabled>Iniciar sesión</Boton>
+        <Boton disabled variante="secundario">Registrarse</Boton>
+      </div>
+      <p className={estilos.notaCuenta}>Cuentas disponibles próximamente</p>
+    </section>
+    <section className={estilos.biblioteca}>
+      <h2>Enciclopedia</h2>
+      <p>¿Es tu primera partida? Aprende a leer una ficha o consulta el equipo para tu aventura.</p>
+      <div className={estilos.entradas}>
+        <Link className={estilos.entrada} to={rutaEjemplo}>
+          <img src="/bitacora.svg" alt="" />
+          <div>
+            <h3>Hoja de personaje</h3>
+            <p>Descubre cómo se combinan los atributos y los puntos de habilidad en una ficha de ejemplo.</p>
+            <strong>Ver ejemplo <Icono nombre="abrir" /></strong>
+          </div>
+        </Link>
+        <Link className={estilos.entrada} to={rutaObjetos}>
+          <img src={escudo} alt="" />
+          <div>
+            <h3>Catálogo de objetos</h3>
+            <p>Elige un objeto para abrir su carta y consultar sus propiedades y usos.</p>
+            <strong>Explorar objetos <Icono nombre="abrir" /></strong>
+          </div>
+        </Link>
+      </div>
+    </section>
+  </>;
+}

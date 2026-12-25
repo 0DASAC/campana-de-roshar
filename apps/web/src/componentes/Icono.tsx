@@ -1,4 +1,5 @@
 const trazos = {
+  candado: 'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
   cerrar: 'M5 5 19 19M5 19 19 5',
   sumar: 'M12 5v14M5 12h14',
   volver: 'M20 12H4m7-7-7 7 7 7',

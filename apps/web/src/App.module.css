@@ -1,16 +1,20 @@
 .ancho { width: min(1160px, 91%); margin: 0 auto; }
-.barra { background: var(--barra); border-bottom: 2px solid #bf9755; }
+.barra { background: var(--barra); border-bottom: 2px solid var(--oro); }
 .barra .ancho { display: flex; align-items: center; justify-content: space-between; }
-.barra .ancho { height: 70px; }
-.marca, .estado { display: inline-flex; align-items: center; gap: .6rem; }
-.marca { font: 1.5rem var(--serif); color: #fcf4df; letter-spacing: .01em; }
-.marca:hover { text-decoration: none; color: #cb9e54; }
+.barra .ancho { min-height: 70px; gap: var(--espacio-3); }
+.accesos { display: flex; align-items: center; gap: var(--espacio-2); }
+.accesos button { padding: .5rem .9rem; background: transparent; border-color: var(--papel); color: var(--papel); box-shadow: none; }
+.accesos button:last-child { background: var(--papel); border-color: var(--papel); color: var(--barra); }
+.marca { display: inline-flex; align-items: center; gap: .6rem; }
+.marca { font: 1.5rem var(--serif); color: var(--papel); letter-spacing: .01em; }
+.marca:hover { text-decoration: none; color: var(--oro); }
 .marca img { width: 45px; }
-.estado { font-size: .8rem; color: #d2dee2; }
-.estado::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #efaf77; box-shadow: 0 0 0 4px #ffffff10; }
-.estado[data-activa=true]::before { background: #8fd8ae; }
 @media (max-width: 760px) {
   .marca { font-size: 1.25rem; }
   .marca img { width: 35px; }
-  .estado { font-size: 0; gap: 0; margin-right: .5rem; }
+}
+
+@media (max-width: 600px) {
+  .barra .ancho { flex-wrap: wrap; padding: var(--espacio-2) 0; }
+  .accesos { width: 100%; flex-wrap: wrap; justify-content: flex-end; }
 }

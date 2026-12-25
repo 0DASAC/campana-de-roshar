@@ -4,6 +4,7 @@ import { respuestaFichaPersonaje } from '@roshar/contracts';
 test('crea un personaje y permite cancelar o confirmar el borrado', async ({ page }) => {
   const nombre = 'Lira ' + crypto.randomUUID().slice(0, 8);
   await page.goto('/');
+  await page.getByRole('link', { name: 'Ver personajes' }).click();
   await page.getByRole('button', { name: 'Nuevo personaje' }).click();
   await page.getByLabel('Nombre del personaje').fill(nombre);
   await page.getByRole('button', { name: 'Crear personaje' }).click();
@@ -44,6 +45,7 @@ test('abre enlaces anteriores y recuerda las unidades sin cambiar las medidas', 
 test('crea, edita, recarga y elimina una ficha en la campaña', async ({ page, request }) => {
   const nombre = 'Lira ' + crypto.randomUUID().slice(0, 8);
   await page.goto('/');
+  await page.getByRole('link', { name: 'Ver personajes' }).click();
   await page.getByRole('button', { name: 'Nuevo personaje' }).click();
   await page.getByLabel('Nombre del personaje').fill(nombre);
   await page.getByRole('button', { name: 'Crear personaje' }).click();

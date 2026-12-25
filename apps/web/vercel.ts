@@ -20,6 +20,8 @@ export const config = {
   outputDirectory: 'dist',
   rewrites: [
     { source: '/api/:path*', destination: `${apiUrl.origin}/api/:path*` },
+    { source: '/enciclopedia/hoja-de-personaje', destination: '/index.html' },
+    { source: '/enciclopedia/objetos', destination: '/index.html' },
     { source: '/objetos', destination: '/index.html' },
     { source: '/personajes/:path*', destination: '/index.html' },
   ],

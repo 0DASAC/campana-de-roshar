@@ -58,7 +58,7 @@ El [esquema Prisma](../../packages/database/prisma/schema.prisma) separa la clas
 
 ## Organización de la interfaz
 
-Las [rutas de los índices](../../apps/web/src/rutas/Rutas.tsx) comparten la navegación. La ficha de personaje queda fuera de esa disposición. [Vercel](../../apps/web/vercel.ts) permite recargar directamente `/objetos`.
+Las [rutas de los índices](../../apps/web/src/rutas/Rutas.tsx) comparten la navegación. La ficha de personaje queda fuera de esa disposición. [Vercel](../../apps/web/vercel.ts) permite recargar directamente `/objetos`. La ruta `/enciclopedia/objetos` redirige al catálogo.
 
 El [controlador](../../apps/web/src/objetos/controladores/ControladorObjetos.tsx) gestiona la carga y el identificador seleccionado. La [vista](../../apps/web/src/objetos/vistas/VistaObjetos.tsx) monta la [carta](../../apps/web/src/objetos/componentes/CartaObjeto.tsx) en el diálogo compartido. La carta coloca la ilustración junto a las propiedades principales en escritorio y encima de ellas en móvil. La cabecera identifica el tipo y el nombre. Las reglas se separan de la descripción en cursiva.
 

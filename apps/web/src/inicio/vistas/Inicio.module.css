@@ -1,0 +1,54 @@
+.cuenta {
+  border: 2px dashed var(--borde);
+  border-radius: var(--radio-panel);
+  background: var(--papel);
+  margin-top: var(--espacio-6);
+  padding: var(--espacio-8);
+  min-height: 18rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-3);
+  text-align: center;
+}
+.iconoCuenta { color: var(--oro); display: inline-flex; }
+.cuenta h2 { margin: 0; font-size: 1.75rem; }
+.cuenta p { margin: 0; }
+.cuenta .notaCuenta { color: #5e696e; font-size: .9rem; }
+.accionesCuenta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--espacio-2); }
+.personajes, .entradas strong {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-4);
+  font-weight: 600;
+}
+.personajes { min-height: 44px; }
+.biblioteca { padding-top: var(--espacio-6); }
+.biblioteca h2 { font-size: 2.25rem; margin-bottom: var(--espacio-2); }
+.entradas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-6);
+  margin-top: var(--espacio-6);
+}
+.entrada {
+  composes: panel from '../../componentes/Controles.module.css';
+  display: flex;
+  align-items: center;
+  padding: var(--espacio-6);
+  gap: var(--espacio-6);
+}
+.entradas a:hover { text-decoration: none; border-color: var(--oro); }
+.entradas img { width: 32%; border-radius: var(--radio-boton); }
+.entradas h3 { font: 1.55rem var(--serif); margin: 0 0 var(--espacio-2); }
+.entradas strong { font-size: .92rem; color: var(--oro); }
+@media (max-width: 940px) {
+  .entradas { grid-template-columns: 1fr; }
+  .entradas img { max-width: 10rem; }
+}
+@media (max-width: 540px) {
+  .entradas a { flex-direction: column; gap: var(--espacio-3); }
+  .entradas img { width: 8rem; }
+}

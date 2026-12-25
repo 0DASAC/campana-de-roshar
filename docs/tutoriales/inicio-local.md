@@ -30,13 +30,14 @@ El primer comando espera a que PostgreSQL acepte conexiones. El segundo aplica l
 
 ## 3. Comprobar el resultado
 
-Abre [la web local](http://127.0.0.1:5173). Comprueba que se carga la tabla de personajes, aunque esté vacía. El indicador de la cabecera solo confirma que responde la API. En otra terminal ejecuta la consulta que comprueba PostgreSQL.
+Abre [la web local](http://127.0.0.1:5173) y pulsa **Ver personajes** en la pantalla de inicio. Comprueba que se carga la tabla de personajes, aunque esté vacía. En otra terminal, comprueba por HTTP que responden la API y PostgreSQL por separado.
 
 ```bash
+curl -i http://127.0.0.1:5173/api/health
 curl -i http://127.0.0.1:5173/api/health/database
 ```
 
-Espera un HTTP 200 con `"database":"connected"`. Si la pantalla funciona pero la consulta falla, sigue el [diagnóstico por servicio](../referencia/comprobaciones.md#diagnóstico-local).
+Espera un HTTP 200 en ambas consultas: la primera debe incluir `"status":"ok"` y `"service":"roshar-api"`; la segunda, `"database":"connected"`. Si la pantalla funciona pero la consulta falla, sigue el [diagnóstico por servicio](../referencia/comprobaciones.md#diagnóstico-local).
 
 ## 4. Terminar la sesión
 
