@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import type { CartaEvento } from '@roshar/contracts';
 import { Aviso, Boton, CabeceraPagina, Etiqueta, Panel, Selector } from '../../componentes/Controles';
+import { Icono } from '../../componentes/Icono';
 import { IconoResultado } from '../../componentes/iconos/IconoResultado';
 import { rutaInicio } from '../../rutas/rutas';
 import combate from '../iconos/combate.svg';
@@ -26,13 +27,18 @@ export function VistaCartasEvento({ cartas, error, tipo, id, alCambiarTipo, alSe
         <Selector id="tipo-carta" value={tipo} onChange={evento => alCambiarTipo(evento.target.value as CartaEvento['tipo'])}>
           <option value="complicacion">Complicación</option><option value="oportunidad">Oportunidad</option>
         </Selector>
-        {filtradas.length === 0 ? <Aviso>No hay cartas de este tipo.</Aviso> : <>
-          <Etiqueta htmlFor="carta">Carta</Etiqueta>
-          <Selector id="carta" value={id} onChange={evento => alSeleccionar(evento.target.value)}>
-            <option value="">Selecciona una carta</option>
-            {filtradas.map(entrada => <option key={entrada.id} value={entrada.id}>{entrada.titulo}</option>)}
-          </Selector>
-        </>}
+        {filtradas.length === 0 ? <Aviso>No hay cartas de este tipo.</Aviso> :
+          <div className={estilos.registro}>
+            <table aria-label="Catálogo de cartas">
+              <thead><tr><th>Carta</th><th>Tipo</th></tr></thead>
+              <tbody>{filtradas.map(entrada => <tr key={entrada.id}>
+                <td><button type="button" aria-expanded={id === entrada.id} onClick={() => alSeleccionar(id === entrada.id ? '' : entrada.id)}>
+                  <IconoResultado tipo={entrada.tipo} tamano={40} decorativo />{entrada.titulo}
+                </button></td>
+                <td>{entrada.tipo === 'complicacion' ? 'Complicación' : 'Oportunidad'} <Icono nombre="abrir" /></td>
+              </tr>)}</tbody>
+            </table>
+          </div>}
         {carta && <article className={estilos.carta}>
           <header><IconoResultado tipo={carta.tipo} decorativo /><div><p>{tipo === 'complicacion' ? 'Complicación' : 'Oportunidad'}</p><h2>{carta.titulo}</h2></div></header>
           {([['Combate', combate, carta.textos.combate], ['Conversación', conversacion, carta.textos.conversacion], ['Empresa', empresa, carta.textos.empresa]] as const).map(([nombre, icono, texto]) =>
