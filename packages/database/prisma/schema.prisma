@@ -199,3 +199,15 @@ model CartaEvento {
   textoConversacion String
   textoEmpresa      String
 }
+
+enum TipoCartaEstado {
+  ventaja
+  desventaja
+}
+
+model CartaEstado {
+  id     String @id
+  nombre String
+  tipo   TipoCartaEstado
+  texto  String
+}
