@@ -36,7 +36,7 @@ Aplicar la migración del catálogo y ejecutar `pnpm db:seed` antes de desplegar
 
 ## Estado
 
-El indicador de la [cabecera](../../apps/web/src/App.tsx) comprueba la API independientemente de la carga de personajes. Ambas rutas de diagnóstico responden JSON con `Cache-Control: no-store`.
+Consulta `GET /api/health` para comprobar por HTTP que responde la API independientemente de la carga de personajes, y `GET /api/health/database` para comprobar PostgreSQL. Ambas rutas de diagnóstico responden JSON con `Cache-Control: no-store`. Los comandos están en el [diagnóstico local](comprobaciones.md#diagnóstico-local).
 
 | Petición | Respuesta |
 | --- | --- |
