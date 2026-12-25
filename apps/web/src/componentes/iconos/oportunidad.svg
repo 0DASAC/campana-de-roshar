@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" color="#314374" fill="currentColor">
+  <title>Oportunidad</title>
+  <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="5"/>
+  <path fill-rule="evenodd" d="M50 2Q53 47 98 50Q53 53 50 98Q47 53 2 50Q47 47 50 2ZM50 25Q57 43 75 50Q57 57 50 75Q43 57 25 50Q43 43 50 25Z"/>
+</svg>

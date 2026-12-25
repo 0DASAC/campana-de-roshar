@@ -1,8 +1,9 @@
 import { Link } from 'react-router';
 import { Boton, CabeceraPagina } from '../../componentes/Controles';
 import { Icono } from '../../componentes/Icono';
+import complicacion from '../../componentes/iconos/complicacion.svg';
 import escudo from '../../objetos/catalogo/ilustraciones/escudo.svg';
-import { rutaEjemplo, rutaObjetos, rutaPersonajes } from '../../rutas/rutas';
+import { rutaCartasEvento, rutaEjemplo, rutaObjetos, rutaPersonajes } from '../../rutas/rutas';
 import estilos from './Inicio.module.css';
 
 export function VistaInicio() {
@@ -42,6 +43,11 @@ export function VistaInicio() {
             <p>Elige un objeto para abrir su carta y consultar sus propiedades y usos.</p>
             <strong>Explorar objetos <Icono nombre="abrir" /></strong>
           </div>
+        </Link>
+        <Link className={estilos.entrada} to={rutaCartasEvento}>
+          <img src={complicacion} alt="" />
+          <div><h3>Complicaciones y oportunidades</h3><p>Consulta las cartas de tus aventuras.</p>
+            <strong>Ver cartas <Icono nombre="abrir" /></strong></div>
         </Link>
       </div>
     </section>
