@@ -2,13 +2,13 @@
 import { useEffect, useState } from 'react';
 import type { CartaEvento } from '@roshar/contracts';
 import { cargarCartasEvento } from '../servicios/cartasEvento';
-import { VistaCartasEvento } from '../vistas/VistaCartasEvento';
+import { type FiltroCarta, VistaCartasEvento } from '../vistas/VistaCartasEvento';
 
 export function ControladorCartasEvento() {
   const [cartas, cambiarCartas] = useState<CartaEvento[] | null>(null);
   const [error, cambiarError] = useState(false);
   const [intento, reintentar] = useState(0);
-  const [tipo, cambiarTipo] = useState<CartaEvento['tipo']>('complicacion');
+  const [tipo, cambiarTipo] = useState<FiltroCarta>('complicacion');
   const [id, seleccionar] = useState('');
   useEffect(() => {
     const peticion = new AbortController();
