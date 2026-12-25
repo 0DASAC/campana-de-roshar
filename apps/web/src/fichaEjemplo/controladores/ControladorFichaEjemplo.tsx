@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { calcularHabilidad } from '@roshar/dominio';
 import { leerUnidades } from '../../personajes/servicios/preferenciasUnidades';
 import { atletismo, fichaEjemplo } from '../datos/fichaEjemplo';
-import { VistaEjemplo } from '../vistas/VistaEjemplo';
+import { VistaFichaEjemplo } from '../vistas/VistaFichaEjemplo';
 
-export function ControladorEjemplo() {
+export function ControladorFichaEjemplo() {
   const [unidades, actualizar] = useState(leerUnidades);
-  return <VistaEjemplo ficha={fichaEjemplo} preferencias={unidades}
+  return <VistaFichaEjemplo ficha={fichaEjemplo} preferencias={unidades}
     puntos={atletismo.puntos} modificador={calcularHabilidad(fichaEjemplo[atletismo.atributo], atletismo.puntos)}
     cambiarUnidad={cambio => actualizar(actuales => ({ ...actuales, ...cambio }))} />;
 }

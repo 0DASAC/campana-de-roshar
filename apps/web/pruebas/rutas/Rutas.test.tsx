@@ -16,7 +16,7 @@ it('ofrece la enciclopedia y los personajes mientras las cuentas siguen deshabil
     expect(screen.getByRole('button', { name: nombre }).hasAttribute('disabled')).toBe(true);
   }
   expect(screen.getByRole('link', { name: 'Ver personajes' }).getAttribute('href')).toBe('/personajes');
-  expect(screen.getByRole('link', { name: /Catálogo de objetos/ }).getAttribute('href')).toBe('/enciclopedia/objetos');
+  expect(screen.getByRole('link', { name: /Catálogo de objetos/ }).getAttribute('href')).toBe('/objetos');
 });
 
 it('permite consultar la ficha guiada y volver sin solicitar datos ni guardar preferencias', () => {
@@ -34,9 +34,9 @@ it('permite consultar la ficha guiada y volver sin solicitar datos ni guardar pr
   expect(solicitar).not.toHaveBeenCalled();
 });
 
-it('redirige la ruta anterior de objetos al catálogo de la enciclopedia', () => {
+it('redirige la ruta de enciclopedia al catálogo de objetos', () => {
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
   function Ubicacion() { return <span>{useLocation().pathname}</span>; }
-  render(<MemoryRouter initialEntries={['/objetos']}><Rutas /><Ubicacion /></MemoryRouter>);
-  expect(screen.getByText('/enciclopedia/objetos')).toBeTruthy();
+  render(<MemoryRouter initialEntries={['/enciclopedia/objetos']}><Rutas /><Ubicacion /></MemoryRouter>);
+  expect(screen.getByText('/objetos')).toBeTruthy();
 });

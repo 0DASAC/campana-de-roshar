@@ -4,14 +4,14 @@ import { CabeceraPagina, Panel } from '../../componentes/Controles';
 import { Icono } from '../../componentes/Icono';
 import { ResumenFicha } from '../../personajes/componentes/ResumenFicha';
 import { rutaInicio } from '../../rutas/rutas';
-import estilos from './VistaEjemplo.module.css';
+import estilos from './VistaFichaEjemplo.module.css';
 
 type Propiedades = ComponentProps<typeof ResumenFicha> & {
   puntos: number;
   modificador: number;
 };
 
-export function VistaEjemplo({ puntos, modificador, ...resumen }: Propiedades) {
+export function VistaFichaEjemplo({ puntos, modificador, ...resumen }: Propiedades) {
   const { nombre, fuerza, saludActual, saludMaxima } = resumen.ficha;
   return <>
     <Link className={estilos.personajes} to={rutaInicio}><Icono nombre="volver" />Enciclopedia</Link>

@@ -2,7 +2,7 @@
 import { afterEach, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { ControladorEjemplo } from '../../../src/enciclopedia/controladores/ControladorEjemplo';
+import { ControladorFichaEjemplo } from '../../../src/fichaEjemplo/controladores/ControladorFichaEjemplo';
 import { guardarUnidades, leerUnidades } from '../../../src/personajes/servicios/preferenciasUnidades';
 
 afterEach(() => {
@@ -12,7 +12,7 @@ afterEach(() => {
 
 it('recupera las unidades guardadas al volver a abrir el ejemplo', () => {
   guardarUnidades({ movimiento: 'pies', levantamiento: 'lb', alcance: 'm' });
-  const abrir = () => render(<MemoryRouter><ControladorEjemplo /></MemoryRouter>);
+  const abrir = () => render(<MemoryRouter><ControladorFichaEjemplo /></MemoryRouter>);
   const movimiento = () => screen.getByLabelText<HTMLSelectElement>('Unidad de movimiento');
   const ejemplo = abrir();
   expect(movimiento().value).toBe('pies');
@@ -25,7 +25,7 @@ it('recupera las unidades guardadas al volver a abrir el ejemplo', () => {
 });
 
 it('explica los mismos valores de Atletismo y Salud que muestra la ficha', () => {
-  render(<MemoryRouter><ControladorEjemplo /></MemoryRouter>);
+  render(<MemoryRouter><ControladorFichaEjemplo /></MemoryRouter>);
   const explicacion = screen.getByText(/quiere trepar/, { selector: 'p' });
   const atletismo = screen.getByText('Atletismo', { selector: 'span' }).closest('li');
   expect(explicacion.textContent).toContain('Fuerza (2)');

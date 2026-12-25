@@ -51,16 +51,16 @@ El [esquema Prisma](../../packages/database/prisma/schema.prisma) separa la clas
 
 ## Requisitos
 
-- **RF-01** — Mostrar las pestañas Personajes y Objetos en una cabecera compartida de los índices. Usar enlaces con estado activo a `/personajes` y `/enciclopedia/objetos`. Mantener el inicio, las fichas y la acción Nuevo personaje en sus contextos actuales.
+- **RF-01** — Mostrar las pestañas Personajes y Objetos en una cabecera compartida de los índices. Usar enlaces con estado activo a `/personajes` y `/objetos`. Mantener el inicio, las fichas y la acción Nuevo personaje en sus contextos actuales.
 - **RF-02** — Mostrar inicialmente todos los objetos en orden alfabético, con miniatura, nombre, tipo y un resumen específico como daño, desvío, cargas, valor o rango. Evitar columnas vacías por tipo. Permitir abrir la carta con ratón, tacto o teclado.
 - **RF-03** — Abrir un diálogo con nombre, tipo, ilustración completa en proporción 4:3, propiedades, reglas y descripción. Respetar párrafos, listas y símbolos transcritos. Mostrar solo apartados aplicables y permitir desplazamiento en móvil. Cerrar con botón o Escape, devolver el foco al objeto y conservar la posición de la tabla.
 - **RF-04** — Si falla una imagen, mantener los textos disponibles con un aviso. Si no se puede cargar el catálogo, ofrecer reintento y conservar la navegación a Personajes. Distinguir una lista vacía de un fallo de carga.
 
 ## Organización de la interfaz
 
-Las [rutas de los índices](../../apps/web/src/rutas/Rutas.tsx) comparten la navegación. La ficha de personaje queda fuera de esa disposición. [Vercel](../../apps/web/vercel.ts) permite recargar directamente `/enciclopedia/objetos`. La ruta anterior `/objetos` redirige al catálogo.
+Las [rutas de los índices](../../apps/web/src/rutas/Rutas.tsx) comparten la navegación. La ficha de personaje queda fuera de esa disposición. [Vercel](../../apps/web/vercel.ts) permite recargar directamente `/objetos`. La ruta `/enciclopedia/objetos` redirige al catálogo.
 
-El [controlador](../../apps/web/src/enciclopedia/controladores/ControladorObjetos.tsx) gestiona la carga y el identificador seleccionado. La [vista](../../apps/web/src/enciclopedia/vistas/VistaObjetos.tsx) monta la [carta](../../apps/web/src/objetos/componentes/CartaObjeto.tsx) en el diálogo compartido. La carta coloca la ilustración junto a las propiedades principales en escritorio y encima de ellas en móvil. La cabecera identifica el tipo y el nombre. Las reglas se separan de la descripción en cursiva.
+El [controlador](../../apps/web/src/objetos/controladores/ControladorObjetos.tsx) gestiona la carga y el identificador seleccionado. La [vista](../../apps/web/src/objetos/vistas/VistaObjetos.tsx) monta la [carta](../../apps/web/src/objetos/componentes/CartaObjeto.tsx) en el diálogo compartido. La carta coloca la ilustración junto a las propiedades principales en escritorio y encima de ellas en móvil. La cabecera identifica el tipo y el nombre. Las reglas se separan de la descripción en cursiva.
 
 ## Criterios de aceptación
 
@@ -77,4 +77,4 @@ El [controlador](../../apps/web/src/enciclopedia/controladores/ControladorObjeto
 
 Las [pruebas de integración](../../apps/api/pruebas/objetos/servicioObjetos.integracion.ts) comprueban la carga inicial y los requisitos de manos. Las pruebas de [modelo](../../apps/web/pruebas/objetos/modelos/objeto.test.ts), [recursos](../../apps/web/pruebas/objetos/servicios/catalogo.test.ts) y [carta](../../apps/web/pruebas/objetos/componentes/CartaObjeto.test.tsx) verifican los campos, la correspondencia de las imágenes y los casos especiales. Las [pruebas de navegador](../../apps/web/pruebas/objetos/objetos.spec.ts) cubren navegación, teclado, recarga y recuperación ante errores en escritorio y móvil.
 
-Desde la raíz ejecutar `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` y `pnpm test:navegador` según las [comprobaciones del proyecto](../referencia/comprobaciones.md). Tras desplegar, abrir directamente `/enciclopedia/objetos` y comprobar la recarga de la tabla en Vercel.
+Desde la raíz ejecutar `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` y `pnpm test:navegador` según las [comprobaciones del proyecto](../referencia/comprobaciones.md). Tras desplegar, abrir directamente `/objetos` y comprobar la recarga de la tabla en Vercel.
