@@ -1,6 +1,7 @@
 // Centraliza los enlaces de la campaña y la enciclopedia.
 export const rutaInicio = '/';
 export const rutaEjemplo = '/enciclopedia/hoja-de-personaje';
+export const rutaEstados = '/enciclopedia/estados';
 export const rutaCartasEvento = '/enciclopedia/complicaciones-y-oportunidades';
 export const rutaObjetos = '/objetos';
 export const rutaPersonajes = '/personajes';
