@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" color="#781e22" fill="currentColor">
   <title>Desventaja</title>
-  <path d="M50 97 9 54 32 61 50 80 68 61 91 54ZM47 5 35 43 48 65 45 45 54 35ZM57 15 65 43 54 64 52 48 61 37ZM8 45 27 50 39 14 19 28ZM92 45 73 50 61 14 81 28Z"/>
+  <g transform="rotate(180 50 50)">
+    <path fill="none" stroke="currentColor" stroke-width="5" d="M19 54A31 31 0 0 1 39 21M61 21A31 31 0 0 1 81 54M23 65Q30 79 43 81M57 81Q70 79 77 65"/>
+    <path d="M50 2Q58 34 93 58Q65 52 50 30Q35 52 7 58Q42 34 50 2M50 44L61 59 50 77 39 59Z"/>
+  </g>
 </svg>
