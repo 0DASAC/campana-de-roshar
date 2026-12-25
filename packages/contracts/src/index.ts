@@ -11,3 +11,5 @@ export type HealthResponse = z.infer<typeof healthResponseSchema>;
 
 export * from './personajes';
 export * from './objetos';
+
+export * from './cartasEvento';

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" color="#ab742d" fill="currentColor">
+  <title>Combate</title>
+  <path transform="rotate(45 50 50)" d="M50 -11 55 4 53 82H65L67 87H53V101L55 105 50 110 45 105 47 101V87H33L35 82H47L45 4Z"/>
+  <path transform="rotate(-45 50 50)" d="M50 -11 55 4 53 82H65L67 87H53V101L55 105 50 110 45 105 47 101V87H33L35 82H47L45 4Z"/>
+</svg>

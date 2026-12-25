@@ -1,0 +1,7 @@
+.contenido { display: grid; gap: var(--espacio-4); }
+.carta { border: 1px solid var(--borde); border-radius: var(--radio-boton); padding: var(--espacio-4); max-width: 48rem; }
+.carta header, .carta h3 { display: flex; align-items: center; gap: var(--espacio-4); }
+.carta header p, .carta h2, .carta h3 { margin: 0; }
+.carta section { border-top: 1px solid var(--borde); padding-top: var(--espacio-4); margin-top: var(--espacio-4); }
+.carta h3 img { width: 2rem; height: 2rem; }
+.carta p { line-height: 1.5; overflow-wrap: anywhere; }
