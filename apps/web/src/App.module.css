@@ -1,4 +1,6 @@
 .ancho { width: min(1160px, 91%); margin: 0 auto; }
+.cabecera { position: sticky; top: 0; z-index: 10; }
+.navegacion { background: var(--fondo); padding-bottom: var(--espacio-2); }
 .barra { background: var(--barra); border-bottom: 2px solid var(--oro); }
 .barra .ancho { display: flex; align-items: center; justify-content: space-between; }
 .barra .ancho { min-height: 70px; gap: var(--espacio-3); }
