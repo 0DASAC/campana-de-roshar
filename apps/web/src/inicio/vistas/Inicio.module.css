@@ -41,14 +41,21 @@
   gap: var(--espacio-6);
 }
 .entradas a:hover { text-decoration: none; border-color: var(--oro); }
-.entradas img { width: 32%; border-radius: var(--radio-boton); }
+.entradas img, .iconoCartas { width: 32%; border-radius: var(--radio-boton); }
+.iconoCartas {
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  background:
+    url("../../componentes/iconos/complicacion.svg") top left / 56% no-repeat,
+    url("../../componentes/iconos/oportunidad.svg") bottom right / 56% no-repeat;
+}
 .entradas h3 { font: 1.55rem var(--serif); margin: 0 0 var(--espacio-2); }
 .entradas strong { font-size: .92rem; color: var(--oro); }
 @media (max-width: 940px) {
   .entradas { grid-template-columns: 1fr; }
-  .entradas img { max-width: 10rem; }
+  .entradas img, .iconoCartas { max-width: 10rem; }
 }
 @media (max-width: 540px) {
   .entradas a { flex-direction: column; gap: var(--espacio-3); }
-  .entradas img { width: 8rem; }
+  .entradas img, .iconoCartas { width: 8rem; }
 }
