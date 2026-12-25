@@ -185,3 +185,17 @@ model HabilidadObjeto {
 
   @@id([objetoId, orden])
 }
+
+enum TipoCartaEvento {
+  complicacion
+  oportunidad
+}
+
+model CartaEvento {
+  id                String @id
+  tipo              TipoCartaEvento
+  titulo            String
+  textoCombate      String
+  textoConversacion String
+  textoEmpresa      String
+}
