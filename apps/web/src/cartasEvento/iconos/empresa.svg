@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" color="#ab742d" fill="currentColor">
+  <title>Empresa o desafío</title>
+  <path fill-rule="evenodd" d="M50 2Q53 47 98 50Q53 53 50 98Q47 53 2 50Q47 47 50 2ZM50 27Q56 44 73 50Q56 56 50 73Q44 56 27 50Q44 44 50 27Z"/>
+  <path transform="rotate(45 50 50)" d="M50 3 53 23 50 27 47 23Z"/>
+  <path transform="rotate(135 50 50)" d="M50 3 53 23 50 27 47 23Z"/>
+  <path transform="rotate(225 50 50)" d="M50 3 53 23 50 27 47 23Z"/>
+  <path transform="rotate(315 50 50)" d="M50 3 53 23 50 27 47 23Z"/>
+</svg>

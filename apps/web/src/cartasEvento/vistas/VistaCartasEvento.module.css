@@ -1,0 +1,54 @@
+
+.registro { overflow: hidden; }
+.registro table { width: 100%; border-collapse: collapse; text-align: left; }
+.registro th, .registro td { padding: .75rem 1.5rem; }
+.registro th { background: #f2efe5; color: #5c665f; font-size: .72rem; text-transform: uppercase; letter-spacing: .11em; }
+.registro tr { position: relative; }
+.registro td { border-top: 1px solid var(--borde); font-size: .92rem; }
+.registro tbody tr:is(:hover, :focus-within) { background: var(--fondo); }
+.registro button[aria-haspopup] { display: flex; align-items: center; gap: var(--espacio-4); min-height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; text-align: left; font: bold 1.14rem var(--serif); }
+.registro button[aria-haspopup]::after { content: ''; position: absolute; inset: 0; }
+.registro td:last-child { color: var(--azul); padding-right: 3rem; }
+.registro td svg { position: absolute; right: 1rem; top: calc(50% - 9px); color: var(--oro); pointer-events: none; }
+@media (max-width: 760px) {
+  .registro th, .registro td { padding: .75rem .5rem; }
+  .registro td { font-size: .8rem; }
+  .registro button[aria-haspopup] { gap: .5rem; font-size: 1rem; overflow-wrap: anywhere; }
+  .registro td:last-child { padding-right: 1.5rem; }
+  .registro td svg { right: .25rem; }
+}
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--espacio-4);
+  padding: 1rem clamp(.75rem, 3vw, 1.5rem);
+  border-bottom: 1px solid var(--borde);
+}
+.barra a { color: var(--azul); font-weight: 600; text-underline-offset: .25em; }
+.filtro { display: flex; align-items: center; gap: .85rem; }
+.filtro select { width: 12rem; }
+.complicacion { --acento: #781e22; }
+.oportunidad { --acento: var(--azul); }
+.registro button img, .registro td span {
+  flex: none;
+  background: color-mix(in srgb, var(--acento) 6%, var(--papel));
+  border: 1px solid color-mix(in srgb, var(--acento) 22%, var(--papel));
+  border-radius: 2rem;
+}
+.registro button img { padding: .32rem; }
+.registro td span {
+  display: inline-block;
+  color: var(--acento);
+  font-size: .82rem;
+  font-weight: 600;
+  padding: .3rem .75rem;
+}
+.registro tr > :last-child { width: 30%; white-space: nowrap; }
+@media (max-width: 540px) {
+  .filtro { width: 100%; justify-content: space-between; }
+  .filtro select { width: 55%; }
+  .registro button img { width: 32px; height: 32px; }
+  .registro td span { font-size: .72rem; padding: .25rem .4rem; }
+}

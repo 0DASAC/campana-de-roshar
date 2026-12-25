@@ -1,0 +1,28 @@
+.complicacion {
+  --acento: #922b32;
+  --oscuro: #521218;
+}
+.contextos {
+  display: grid;
+  gap: var(--espacio-4);
+  padding: clamp(.75rem, 4vw, 1.65rem);
+  color: var(--acento, var(--azul));
+  background: color-mix(in srgb, currentColor 6%, var(--papel));
+}
+.contextos section {
+  padding: .85rem 1.1rem 1rem;
+  background: var(--papel);
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-inline-start: 4px solid currentColor;
+  border-radius: var(--radio-boton);
+}
+.contextos h3 {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0;
+  color: inherit;
+  font: bold 1.25rem var(--serif);
+}
+.contextos img { width: 2rem; height: 2rem; }
+.contextos p { margin: .5rem 0 0; line-height: 1.55; color: var(--tinta); }
