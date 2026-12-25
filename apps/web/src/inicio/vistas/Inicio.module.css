@@ -44,8 +44,6 @@
 .entradas img { width: 32%; border-radius: var(--radio-boton); }
 .entradas h3 { font: 1.55rem var(--serif); margin: 0 0 var(--espacio-2); }
 .entradas strong { font-size: .92rem; color: var(--oro); }
-.guia { padding: var(--espacio-6); margin-bottom: var(--espacio-4); }
-.guia p + p { margin-top: var(--espacio-2); }
 @media (max-width: 940px) {
   .entradas { grid-template-columns: 1fr; }
   .entradas img { max-width: 10rem; }

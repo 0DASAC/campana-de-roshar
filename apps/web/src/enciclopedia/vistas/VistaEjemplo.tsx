@@ -4,7 +4,7 @@ import { CabeceraPagina, Panel } from '../../componentes/Controles';
 import { Icono } from '../../componentes/Icono';
 import { ResumenFicha } from '../../personajes/componentes/ResumenFicha';
 import { rutaInicio } from '../../rutas/rutas';
-import estilos from './Inicio.module.css';
+import estilos from './VistaEjemplo.module.css';
 
 type Propiedades = ComponentProps<typeof ResumenFicha> & {
   puntos: number;

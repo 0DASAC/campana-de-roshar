@@ -2,7 +2,7 @@
 import { afterEach, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { ControladorEjemplo } from '../../../src/inicio/controladores/ControladorEjemplo';
+import { ControladorEjemplo } from '../../../src/enciclopedia/controladores/ControladorEjemplo';
 import { guardarUnidades, leerUnidades } from '../../../src/personajes/servicios/preferenciasUnidades';
 
 afterEach(() => {

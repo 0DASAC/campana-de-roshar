@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { calcularHabilidad } from '@roshar/dominio';
 import { leerUnidades } from '../../personajes/servicios/preferenciasUnidades';
-import { atletismo, fichaEjemplo } from '../fichaEjemplo';
+import { atletismo, fichaEjemplo } from '../datos/fichaEjemplo';
 import { VistaEjemplo } from '../vistas/VistaEjemplo';
 
 export function ControladorEjemplo() {

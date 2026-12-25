@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { Objeto } from '@roshar/contracts';
 import { leerUnidades } from '../../personajes/servicios/preferenciasUnidades';
-import { cargarCatalogo } from '../servicios/catalogo';
+import { cargarCatalogo } from '../../objetos/servicios/catalogo';
 import { VistaObjetos } from '../vistas/VistaObjetos';
 
 export function ControladorObjetos() {

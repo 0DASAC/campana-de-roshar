@@ -1,0 +1,3 @@
+.personajes { display: inline-flex; align-items: center; gap: var(--espacio-2); margin-top: var(--espacio-4); font-weight: 600; min-height: 44px; }
+.guia { padding: var(--espacio-6); margin-bottom: var(--espacio-4); }
+.guia p + p { margin-top: var(--espacio-2); }

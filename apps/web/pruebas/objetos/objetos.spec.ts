@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('navega entre índices y abre una carta larga desde el teclado', async ({ page }) => {
   await page.goto('/personajes');
   await page.getByRole('link', { name: 'Objetos' }).click();
-  await expect(page).toHaveURL('/objetos');
+  await expect(page).toHaveURL('/enciclopedia/objetos');
   await page.reload();
   await expect(page.getByRole('link', { name: 'Objetos' })).toHaveAttribute('aria-current', 'page');
   const tabla = page.getByRole('table', { name: 'Catálogo de objetos' });

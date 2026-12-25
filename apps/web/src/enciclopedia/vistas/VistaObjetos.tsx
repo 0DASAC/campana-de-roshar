@@ -1,10 +1,10 @@
 import type { UnidadDistancia } from '@roshar/dominio';
 import { Aviso, Boton, CabeceraPagina, Dialogo, Panel } from '../../componentes/Controles';
 import { Icono } from '../../componentes/Icono';
-import { CartaObjeto } from '../componentes/CartaObjeto';
-import { Ilustracion } from '../componentes/Ilustracion';
+import { CartaObjeto } from '../../objetos/componentes/CartaObjeto';
+import { Ilustracion } from '../../objetos/componentes/Ilustracion';
 import type { Objeto } from '@roshar/contracts';
-import { resumen } from '../modelos/objeto';
+import { resumen } from '../../objetos/modelos/objeto';
 import estilos from './VistaObjetos.module.css';
 
 type Propiedades = {
