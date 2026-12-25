@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { Boton, CabeceraPagina } from '../../componentes/Controles';
 import { Icono } from '../../componentes/Icono';
 import escudo from '../../objetos/catalogo/ilustraciones/escudo.svg';
-import { rutaCartasEvento, rutaEjemplo, rutaObjetos, rutaPersonajes } from '../../rutas/rutas';
+import { rutaEstados, rutaCartasEvento, rutaEjemplo, rutaObjetos, rutaPersonajes } from '../../rutas/rutas';
 import estilos from './Inicio.module.css';
 
 export function VistaInicio() {
@@ -47,6 +47,11 @@ export function VistaInicio() {
           <span className={estilos.iconoCartas} aria-hidden="true" />
           <div><h3>Complicaciones y oportunidades</h3><p>Consulta las cartas de tus aventuras.</p>
             <strong>Ver cartas <Icono nombre="abrir" /></strong></div>
+        </Link>
+        <Link className={estilos.entrada} to={rutaEstados}>
+          <span className={estilos.iconoEstados} aria-hidden="true" />
+          <div><h3>Estados</h3><p>Consulta las ventajas y desventajas de los personajes.</p>
+            <strong>Ver estados <Icono nombre="abrir" /></strong></div>
         </Link>
       </div>
     </section>
