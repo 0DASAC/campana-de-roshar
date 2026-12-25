@@ -4,6 +4,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client';
 import { cargarCatalogo } from '../src/semillas/catalogo';
 import { cargarCartasEvento } from '../src/semillas/cartasEvento';
+import { cargarCartasEstado } from '../src/semillas/cartasEstado';
 
 const conexion = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 if (!conexion) throw new Error('Configura DIRECT_URL o DATABASE_URL para cargar el catálogo.');
@@ -11,6 +12,7 @@ const cliente = new PrismaClient({ adapter: new PrismaPg({ connectionString: con
 try {
   await cargarCatalogo(cliente);
   await cargarCartasEvento(cliente);
+  await cargarCartasEstado(cliente);
 } finally {
   await cliente.$disconnect();
 }

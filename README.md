@@ -28,6 +28,7 @@ El español es el idioma del proyecto para la documentación, la interfaz, el c�
 | Definir una funcionalidad | [Plantilla de especificación](docs/especificaciones/plantilla.md) |
 | Consultar el alcance del catálogo | [Catálogo de objetos](docs/especificaciones/catalogo-objetos.md) |
 | Planificar las cartas de complicación y oportunidad | [Especificación en borrador](docs/especificaciones/cartas-complicaciones-oportunidades.md) |
+| Planificar las cartas de estado | [Especificación en borrador](docs/especificaciones/cartas-estado.md) |
 | Crear o actualizar documentación | [Estructura y convenciones](docs/README.md) |
 | Preparar o revisar un PR | [Ramas, commits, descripción y etiquetas](docs/guias/preparar-pr.md) |
 
