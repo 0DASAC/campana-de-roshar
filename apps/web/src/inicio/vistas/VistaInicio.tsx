@@ -1,6 +1,5 @@
 import { Link } from 'react-router';
 import { Boton, CabeceraPagina } from '../../componentes/Controles';
-import { IconoEstado } from '../../componentes/iconos/IconoEstado';
 import { Icono } from '../../componentes/Icono';
 import escudo from '../../objetos/catalogo/ilustraciones/escudo.svg';
 import { rutaEstados, rutaCartasEvento, rutaEjemplo, rutaObjetos, rutaPersonajes } from '../../rutas/rutas';
@@ -50,7 +49,7 @@ export function VistaInicio() {
             <strong>Ver cartas <Icono nombre="abrir" /></strong></div>
         </Link>
         <Link className={estilos.entrada} to={rutaEstados}>
-          <IconoEstado tipo="ventaja" tamano={60} decorativo />
+          <span className={estilos.iconoEstados} aria-hidden="true" />
           <div><h3>Estados</h3><p>Consulta las ventajas y desventajas de los personajes.</p>
             <strong>Ver estados <Icono nombre="abrir" /></strong></div>
         </Link>
