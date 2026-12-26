@@ -51,14 +51,14 @@ El [esquema Prisma](../../packages/database/prisma/schema.prisma) separa la clas
 
 ## Requisitos
 
-- **RF-01** — Mostrar las pestañas Personajes y Objetos en una cabecera compartida de los índices. Usar enlaces con estado activo a `/personajes` y `/objetos`. Mantener el inicio, las fichas y la acción Nuevo personaje en sus contextos actuales.
+- **RF-01** — Mostrar solo el catálogo en `/objetos` y solo los personajes en `/personajes`, sin pestañas compartidas que cubran el banner. Acceder a ambos índices desde el inicio. Mantener las fichas y la acción Nuevo personaje en sus contextos actuales.
 - **RF-02** — Mostrar inicialmente todos los objetos en orden alfabético, con miniatura, nombre, tipo y un resumen específico como daño, desvío, cargas, valor o rango. Evitar columnas vacías por tipo. Permitir abrir la carta con ratón, tacto o teclado.
 - **RF-03** — Abrir un diálogo con nombre, tipo, ilustración completa en proporción 4:3, propiedades, reglas y descripción. Respetar párrafos, listas y símbolos transcritos. Mostrar solo apartados aplicables y permitir desplazamiento en móvil. Cerrar con botón o Escape, devolver el foco al objeto y conservar la posición de la tabla.
-- **RF-04** — Si falla una imagen, mantener los textos disponibles con un aviso. Si no se puede cargar el catálogo, ofrecer reintento y conservar la navegación a Personajes. Distinguir una lista vacía de un fallo de carga.
+- **RF-04** — Si falla una imagen, mantener los textos disponibles con un aviso. Si no se puede cargar el catálogo, ofrecer reintento y conservar el acceso al inicio. Distinguir una lista vacía de un fallo de carga.
 
 ## Organización de la interfaz
 
-Las [rutas de los índices](../../apps/web/src/rutas/Rutas.tsx) comparten la navegación. La ficha de personaje queda fuera de esa disposición. [Vercel](../../apps/web/vercel.ts) permite recargar directamente `/objetos`. La ruta `/enciclopedia/objetos` redirige al catálogo.
+Las [rutas de los índices](../../apps/web/src/rutas/Rutas.tsx) se presentan sin pestañas compartidas; el inicio enlaza a ambos índices. La ficha de personaje queda fuera de esa disposición. [Vercel](../../apps/web/vercel.ts) permite recargar directamente `/objetos`. La ruta `/enciclopedia/objetos` redirige al catálogo.
 
 El [controlador](../../apps/web/src/objetos/controladores/ControladorObjetos.tsx) gestiona la carga y el identificador seleccionado. La [vista](../../apps/web/src/objetos/vistas/VistaObjetos.tsx) monta la [carta](../../apps/web/src/objetos/componentes/CartaObjeto.tsx) en el diálogo compartido. La carta coloca la ilustración junto a las propiedades principales en escritorio y encima de ellas en móvil. La cabecera identifica el tipo y el nombre. Las reglas se separan de la descripción en cursiva.
 
@@ -66,7 +66,7 @@ El [controlador](../../apps/web/src/objetos/controladores/ControladorObjetos.tsx
 
 | ID | Requisito | Situación | Resultado esperado |
 | --- | --- | --- | --- |
-| CA-01 | RF-01 | Cambiar de pestaña, recargar y usar Atrás | Se conserva la ruta activa y siguen funcionando las fichas de personajes |
+| CA-01 | RF-01 | Abrir ambos índices desde el inicio, recargar y usar Atrás | Cada índice muestra solo su contenido, sin pestañas, y siguen funcionando las fichas de personajes |
 | CA-02 | RF-02 | Abrir el catálogo inicial | Aparecen los 52 registros una sola vez con su imagen correspondiente |
 | CA-03 | RF-03 | Abrir el uniforme, la armadura esquirlada y el dolorial aumentador | Se ven desvío 0, desvío y cargas, y daño y cargas, respectivamente |
 | CA-04 | RF-03 | Abrir el moldeador de almas y las esferas de 30 marcos en móvil | La carta larga se lee completa y la moneda muestra su valor y descripción |
