@@ -11,6 +11,10 @@ model Personaje {
   id            String   @id @default(uuid())
   nombre        String
   nombreJugador String?
+  usuarioId     String?
+  usuario       Usuario? @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+
+  @@index([usuarioId])
   nivel         Int      @default(1)
   ascendencia   String?
   caminos       String[] @default([])
@@ -280,6 +284,7 @@ model Usuario {
   actualizadoEn    DateTime  @updatedAt
   sesiones         Sesion[]
   cuentas          Cuenta[]
+  personajes       Personaje[]
 }
 
 model Sesion {

@@ -2,24 +2,27 @@
 import { getDatabase } from '@roshar/database';
 import { respuestaFichaPersonaje, type EdicionPersonaje, type FichaPersonaje, type ResumenPersonaje } from '@roshar/contracts';
 
-const resumen = { id: true, nombre: true, nombreJugador: true, ascendencia: true, nivel: true } as const;
+const resumen = { id: true, nombre: true, usuario: { select: { nombre: true } }, ascendencia: true, nivel: true } as const;
 
-export function listarPersonajes(): Promise<ResumenPersonaje[]> {
-  return getDatabase().personaje.findMany({
+export async function listarPersonajes(usuarioId: string): Promise<ResumenPersonaje[]> {
+  const personajes = await getDatabase().personaje.findMany({
+    where: { usuarioId },
     select: resumen,
     orderBy: [{ nombre: 'asc' }, { id: 'asc' }],
   });
+  return personajes.map(({ usuario, ...datos }) => ({ ...datos, nombreJugador: usuario!.nombre }));
 }
 
-export function crearPersonaje(nombre: string): Promise<ResumenPersonaje> {
-  return getDatabase().personaje.create({ data: { nombre }, select: resumen });
+export async function crearPersonaje(usuarioId: string, nombre: string): Promise<ResumenPersonaje> {
+  const { usuario, ...datos } = await getDatabase().personaje.create({ data: { nombre, usuarioId }, select: resumen });
+  return { ...datos, nombreJugador: usuario!.nombre };
 }
 
-function buscarPersonaje(id: string) {
+function buscarPersonaje(usuarioId: string, id: string) {
   return getDatabase().personaje.findUnique({
-    where: { id },
+    where: { id, usuarioId },
     omit: { creadoEn: true, actualizadoEn: true },
-    include: { habilidades: true },
+    include: { habilidades: true, usuario: resumen.usuario },
   });
 }
 
@@ -27,9 +30,9 @@ function leerCatalogo() {
   return getDatabase().habilidad.findMany({ orderBy: { id: 'asc' } });
 }
 
-export function sustituirFicha(id: string, { habilidades, ...datos }: EdicionPersonaje) {
+export function sustituirFicha(usuarioId: string, id: string, { habilidades, ...datos }: EdicionPersonaje) {
   return getDatabase().$transaction(async transaccion => {
-    const cambio = await transaccion.personaje.updateMany({ where: { id }, data: datos });
+    const cambio = await transaccion.personaje.updateMany({ where: { id, usuarioId }, data: datos });
     if (!cambio.count) return false;
     await transaccion.habilidadPersonaje.deleteMany({ where: { personajeId: id } });
     if (habilidades.length) {
@@ -41,18 +44,19 @@ export function sustituirFicha(id: string, { habilidades, ...datos }: EdicionPer
   });
 }
 
-export async function eliminarPersonaje(id: string) {
-  const resultado = await getDatabase().personaje.deleteMany({ where: { id } });
+export async function eliminarPersonaje(usuarioId: string, id: string) {
+  const resultado = await getDatabase().personaje.deleteMany({ where: { id, usuarioId } });
   return resultado.count > 0;
 }
 
-export async function obtenerFicha(id: string): Promise<FichaPersonaje | null> {
-  const personaje = await buscarPersonaje(id);
+export async function obtenerFicha(usuarioId: string, id: string): Promise<FichaPersonaje | null> {
+  const personaje = await buscarPersonaje(usuarioId, id);
   if (!personaje) return null;
   const catalogo = await leerCatalogo();
   const puntos = new Map(personaje.habilidades.map(fila => [fila.habilidadId, fila.puntos]));
   return respuestaFichaPersonaje.parse({
     ...personaje,
+    nombreJugador: personaje.usuario!.nombre,
     habilidades: catalogo.map(habilidad => ({
       ...habilidad,
       puntos: puntos.get(habilidad.id) ?? 0,
@@ -60,7 +64,7 @@ export async function obtenerFicha(id: string): Promise<FichaPersonaje | null> {
   });
 }
 
-export async function guardarFicha(id: string, datos: EdicionPersonaje) {
+export async function guardarFicha(usuarioId: string, id: string, datos: EdicionPersonaje) {
   const catalogo = await leerCatalogo();
   // El contrato ya garantiza que los identificadores de la edición son únicos.
   const ids = new Set(catalogo.map(habilidad => habilidad.id));
@@ -68,5 +72,5 @@ export async function guardarFicha(id: string, datos: EdicionPersonaje) {
     return 'catalogo_invalido';
   }
   const habilidades = datos.habilidades.filter(fila => fila.puntos > 0);
-  return await sustituirFicha(id, { ...datos, habilidades }) ? 'guardado' : 'inexistente';
+  return await sustituirFicha(usuarioId, id, { ...datos, habilidades }) ? 'guardado' : 'inexistente';
 }

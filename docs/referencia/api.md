@@ -2,7 +2,9 @@
 
 ## Personajes
 
-La [tabla](../../apps/web/src/personajes/vistas/VistaPersonajes.tsx) de `/personajes` abre la [ficha](../../apps/web/src/personajes/vistas/VistaFicha.tsx) en `/personajes/<id>`. Los enlaces anteriores `/?personaje=<id>` redirigen a la ficha. Cada camino se edita en un campo independiente y admite comas. Las filas vacías se descartan al guardar. Los datos del personaje se guardan al pulsar **Guardar**. El borrado requiere confirmación en la interfaz y elimina los puntos asociados. La API aún no distingue usuarios.
+La [tabla](../../apps/web/src/personajes/vistas/VistaPersonajes.tsx) de `/personajes` abre la [ficha](../../apps/web/src/personajes/vistas/VistaFicha.tsx) en `/personajes/<id>`. Los enlaces anteriores `/?personaje=<id>` redirigen a la ficha. Cada camino se edita en un campo independiente y admite comas. Las filas vacías se descartan al guardar. Los datos del personaje se guardan al pulsar **Guardar**. El borrado requiere confirmación en la interfaz y elimina los puntos asociados. La API exige sesión (401) y restringe todas las operaciones al propietario, incluso para administradores. Una ficha ajena responde 404. El nombre del jugador procede de la cuenta y se ignora al editar. Las escrituras exigen el origen de la web.
+
+Las fichas anteriores a la migración conservan su nombre de jugador histórico y quedan ocultas. Tras confirmar la titularidad, asigna en PostgreSQL el identificador de la cuenta en `Personaje.usuarioId` exclusivamente en las filas pendientes. Verifica la lista con cada usuario antes de retirar la columna histórica en una futura migración.
 
 | Petición | Resultado |
 | --- | --- |

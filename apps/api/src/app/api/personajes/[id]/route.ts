@@ -2,7 +2,8 @@
 import { entradaEditarPersonaje } from '@roshar/contracts';
 import * as servicioPersonajes from '../../../../personajes/servicioPersonajes';
 import { leerJson } from '../../../../http/peticiones';
-import { error, responder } from '../../../../http/respuestas';
+import { conUsuario } from "../../../../autenticacion/conUsuario";
+import { error } from '../../../../http/respuestas';
 
 type Contexto = RouteContext<'/api/personajes/[id]'>;
 
@@ -14,10 +15,10 @@ function respuestaSinContenido() {
   return new Response(null, { status: 204 });
 }
 
-async function consultarFicha(_: Request, contexto: Contexto) {
+async function consultarFicha(peticion: Request, contexto: Contexto) {
   const { id } = await contexto.params;
-  return responder(async () => {
-    const ficha = await servicioPersonajes.obtenerFicha(id);
+  return conUsuario(peticion, async usuarioId => {
+    const ficha = await servicioPersonajes.obtenerFicha(usuarioId, id);
     if (!ficha) return personajeNoEncontrado();
     return Response.json(ficha);
   });
@@ -25,14 +26,13 @@ async function consultarFicha(_: Request, contexto: Contexto) {
 
 async function actualizarFicha(peticion: Request, contexto: Contexto) {
   const { id } = await contexto.params;
-  const cuerpo = await leerJson(peticion);
-  const validacion = entradaEditarPersonaje.safeParse(cuerpo);
-  if (!validacion.success) {
-    return error('Revisa los datos y los puntos de la ficha.', 400);
-  }
-
-  return responder(async () => {
-    const resultado = await servicioPersonajes.guardarFicha(id, validacion.data);
+  return conUsuario(peticion, async usuarioId => {
+    const cuerpo = await leerJson(peticion);
+    const validacion = entradaEditarPersonaje.safeParse(cuerpo);
+    if (!validacion.success) {
+      return error('Revisa los datos y los puntos de la ficha.', 400);
+    }
+    const resultado = await servicioPersonajes.guardarFicha(usuarioId, id, validacion.data);
     if (resultado === 'inexistente') return personajeNoEncontrado();
     if (resultado === 'catalogo_invalido') {
       return error('Las habilidades no coinciden con el catálogo.', 400);
@@ -41,10 +41,10 @@ async function actualizarFicha(peticion: Request, contexto: Contexto) {
   });
 }
 
-async function eliminarPersonaje(_: Request, contexto: Contexto) {
+async function eliminarPersonaje(peticion: Request, contexto: Contexto) {
   const { id } = await contexto.params;
-  return responder(async () => {
-    const eliminado = await servicioPersonajes.eliminarPersonaje(id);
+  return conUsuario(peticion, async usuarioId => {
+    const eliminado = await servicioPersonajes.eliminarPersonaje(usuarioId, id);
     if (!eliminado) return personajeNoEncontrado();
     return respuestaSinContenido();
   });

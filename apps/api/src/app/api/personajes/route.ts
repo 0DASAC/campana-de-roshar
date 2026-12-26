@@ -2,24 +2,24 @@
 import { entradaCrearPersonaje } from '@roshar/contracts';
 import * as servicioPersonajes from '../../../personajes/servicioPersonajes';
 import { leerJson } from '../../../http/peticiones';
-import { error, responder } from '../../../http/respuestas';
+import { conUsuario } from "../../../autenticacion/conUsuario";
+import { error } from '../../../http/respuestas';
 
-function listarPersonajes() {
-  return responder(async () => {
-    const personajes = await servicioPersonajes.listarPersonajes();
+function listarPersonajes(peticion: Request) {
+  return conUsuario(peticion, async usuarioId => {
+    const personajes = await servicioPersonajes.listarPersonajes(usuarioId);
     return Response.json(personajes);
   });
 }
 
 async function crearPersonaje(peticion: Request) {
-  const cuerpo = await leerJson(peticion);
-  const validacion = entradaCrearPersonaje.safeParse(cuerpo);
-  if (!validacion.success) {
-    return error('Escribe un nombre de entre 1 y 120 caracteres.', 400);
-  }
-
-  return responder(async () => {
-    const personaje = await servicioPersonajes.crearPersonaje(validacion.data.nombre);
+  return conUsuario(peticion, async usuarioId => {
+    const cuerpo = await leerJson(peticion);
+    const validacion = entradaCrearPersonaje.safeParse(cuerpo);
+    if (!validacion.success) {
+      return error('Escribe un nombre de entre 1 y 120 caracteres.', 400);
+    }
+    const personaje = await servicioPersonajes.crearPersonaje(usuarioId, validacion.data.nombre);
     return Response.json(personaje, { status: 201 });
   });
 }

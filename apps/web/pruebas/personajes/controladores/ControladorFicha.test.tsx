@@ -61,10 +61,11 @@ it('conserva las comas, los ceros y la precisión al guardar y envía solo punto
   expect(opciones?.method).toBe('PUT');
   expect(datos).toMatchObject({
     caminos: ['Erudito, médico'], saludActual: 0, saludMaxima: null, defensaFisica: 0,
-    capacidadLevantamientoKg: 12.345, nombreJugador: null,
+    capacidadLevantamientoKg: 12.345,
   });
   expect(datos.habilidades).toEqual([{ id: 'saber', puntos: 2 }]);
   expect(datos).not.toHaveProperty('id');
+  expect(datos).not.toHaveProperty('nombreJugador');
   expect(JSON.parse(localStorage.getItem('roshar.unidades')!).levantamiento).toBe('lb');
 });
 
