@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" color="#314374" fill="currentColor">
+  <title>Caminos heroicos</title>
+  <g fill="none" stroke="currentColor" stroke-width="4">
+    <circle cx="120" cy="120" r="94" pathLength="360" stroke-dasharray="36 9" transform="rotate(4.5 120 120)"/>
+  </g>
+  <g id="remate">
+    <path d="M120 3 125 10 120 17 115 10ZM120 19 123 29 120 44 117 29ZM46 40 66 66 40 46ZM36 32 40 36 36 40 32 36Z"/>
+  </g>
+  <use href="#remate" transform="rotate(90 120 120)"/>
+  <use href="#remate" transform="rotate(180 120 120)"/>
+  <use href="#remate" transform="rotate(270 120 120)"/>
+  <path fill-rule="evenodd" d="M120 44 126 64 144 70 126 76 120 96 114 76 96 70 114 64Z M120 59 115 70 120 81 125 70Z"/>
+  <path d="M84 75 90 87 102 93 89 90Z M156 75 150 87 138 93 151 90Z"/>
+  <path d="M43 148 82 94 95 109 90 117 82 106 68 131 83 118 60 148Z
+    M197 148 158 94 145 109 150 117 158 106 172 131 157 118 180 148Z
+    M68 148 109 88 114 100 96 127 109 120 92 148Z
+    M172 148 131 88 126 100 144 127 131 120 148 148Z"/>
+  <path d="M120 108Q101 130 127 138C159 148 158 157 133 166Q114 172 138 191L100 191Q82 170 119 159C149 150 108 147 108 133Q106 122 120 108Z
+    M53 154H112L89 163 72 162Z M187 154H158L150 163 168 162Z"/>
+</svg>
