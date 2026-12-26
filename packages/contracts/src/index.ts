@@ -13,3 +13,5 @@ export * from './personajes';
 export * from './objetos';
 
 export * from './cartasEvento';
+
+export * from './cartasEstado';
