@@ -1,9 +1,11 @@
+import { rutaOrdenesRadiantes } from '../../rutas/rutas';
 import { rutaCaminos } from '../../rutas/rutas';
 import { Link } from 'react-router';
 import { Boton, CabeceraPagina } from '../../componentes/Controles';
 import { Icono } from '../../componentes/Icono';
 import escudo from '../../objetos/catalogo/ilustraciones/escudo.svg';
 import iconoCaminos from './caminos-heroicos.svg';
+import glifoRadiante from './ordenes-radiantes.svg';
 import { rutaEstados, rutaCartasEvento, rutaEjemplo, rutaObjetos, rutaPersonajes } from '../../rutas/rutas';
 import estilos from './Inicio.module.css';
 
@@ -29,6 +31,7 @@ export function VistaInicio() {
       <h2>Enciclopedia</h2>
       <p>¿Es tu primera partida? Aprende a leer una ficha o consulta el equipo para tu aventura.</p>
       <div className={estilos.entradas}>
+        <Link className={estilos.entrada} to={rutaOrdenesRadiantes}><img src={glifoRadiante} alt="" /><div><h3>Órdenes radiantes</h3><p>Consulta las órdenes radiantes y sus especialidades.</p><strong>Ver órdenes <Icono nombre="abrir" /></strong></div></Link>
         <Link className={estilos.entrada} to={rutaCaminos}><img src={iconoCaminos} alt="" /><div><h3>Caminos heroicos</h3><p>Consulta los caminos y sus especialidades.</p><strong>Ver caminos <Icono nombre="abrir" /></strong></div></Link>
         <Link className={estilos.entrada} to={rutaEjemplo}>
           <img src="/bitacora.svg" alt="" />

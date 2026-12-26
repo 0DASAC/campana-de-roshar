@@ -9,3 +9,5 @@ export const patronFicha = rutaPersonajes + '/:id';
 export const rutaFicha = (id: string) => rutaPersonajes + '/' + encodeURIComponent(id);
 
 export const rutaCaminos = '/enciclopedia/caminos';
+
+export const rutaOrdenesRadiantes = '/enciclopedia/ordenes-radiantes';

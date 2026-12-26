@@ -68,3 +68,9 @@ Para los datos que consume React, define el esquema Zod en `@roshar/contracts` y
 La API y la web validan el catálogo con el [contrato compartido](../../packages/contracts/src/caminos.ts). La consulta no exige autenticación y devuelve 503 si la base no está disponible o 500 ante un fallo inesperado. Aplica las migraciones y ejecuta `pnpm db:seed` antes de publicar la API y después la web. El listado está en `/enciclopedia/caminos` y admite acceso directo y recarga en Vercel.
 
 El detalle de `/enciclopedia/caminos/<id>` muestra el banner, el talento principal y las especialidades con sus conexiones. Las conexiones también se presentan como texto para lectores de pantalla. Una URL con un identificador inexistente muestra un aviso; el detalle admite recarga directa en Vercel.
+
+## Órdenes radiantes
+
+`GET /api/ordenes-radiantes` devuelve 200 con las nueve órdenes del catálogo, ordenadas por nombre, y excluye los caminos heroicos. Cada entrada tiene `tipo: "ordenRadiante"` y los mismos campos de identificación, banner, glifo, especialidades y talentos descritos para los caminos. Los textos incluyen ideales, acciones y prerrequisitos; las conexiones se expresan mediante los identificadores de ambos talentos.
+
+La API y la web validan los datos con el [contrato compartido](../../packages/contracts/src/ordenesRadiantes.ts), que reutiliza la estructura de talentos y especialidades de caminos. La consulta no exige autenticación y devuelve 503 si la base no está disponible o 500 ante un fallo inesperado. Ejecuta `pnpm db:seed` con las migraciones al día antes de publicar la API y después la web; las órdenes no requieren una migración adicional. El listado está en `/enciclopedia/ordenes-radiantes` y admite recarga en Vercel.
