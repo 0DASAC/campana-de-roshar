@@ -17,8 +17,8 @@ function escritura(method: 'POST' | 'PUT', datos: unknown) {
 
 const rutaFicha = (id: string) => '/' + encodeURIComponent(id);
 
-export async function listar(signal: AbortSignal) {
-  return respuestaListaPersonajes.parse(await solicitar('', { signal }));
+export async function listar(signal: AbortSignal, enInicio = false) {
+  return respuestaListaPersonajes.parse(await solicitar(enInicio ? '?vista=inicio' : '', { signal }));
 }
 
 export async function crear(nombre: string) {

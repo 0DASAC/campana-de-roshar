@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => { await registrar(page.request); });
 test('crea un personaje y permite cancelar o confirmar el borrado', async ({ page }) => {
   const nombre = 'Lira ' + crypto.randomUUID().slice(0, 8);
   await page.goto('/');
-  await page.getByRole('link', { name: 'Ver personajes' }).click();
+  await page.getByRole('link', { name: 'Ver todos los personajes' }).click();
   await page.getByRole('button', { name: 'Nuevo personaje' }).click();
   await page.getByLabel('Nombre del personaje').fill(nombre);
   await page.getByRole('button', { name: 'Crear personaje' }).click();
@@ -47,7 +47,7 @@ test('abre enlaces anteriores y recuerda las unidades sin cambiar las medidas', 
 test('crea, edita, recarga y elimina una ficha en la campaña', async ({ page }) => {
   const nombre = 'Lira ' + crypto.randomUUID().slice(0, 8);
   await page.goto('/');
-  await page.getByRole('link', { name: 'Ver personajes' }).click();
+  await page.getByRole('link', { name: 'Ver todos los personajes' }).click();
   await page.getByRole('button', { name: 'Nuevo personaje' }).click();
   await page.getByLabel('Nombre del personaje').fill(nombre);
   await page.getByRole('button', { name: 'Crear personaje' }).click();
@@ -112,4 +112,21 @@ test('separa las fichas de dos jugadores aunque se conozca el identificador', as
   expect((await page.request.put(ruta, { headers, data: ficha })).status()).toBe(404);
   expect((await page.request.delete(ruta, { headers })).status()).toBe(404);
   expect(await (await request.get(ruta)).json()).toEqual(ficha);
+});
+
+test('el inicio muestra cinco fichas y permite abrir el listado completo', async ({ page }) => {
+  for (const nombre of ['Zeta', 'Alba', 'Bruma', 'Ceniza', 'Duna', 'Eco']) {
+    const alta = await page.request.post('/api/personajes', { headers, data: { nombre } });
+    expect(alta.status()).toBe(201);
+  }
+  await page.goto('/');
+  const tabla = page.getByRole('table', { name: 'Personajes de la campaña' });
+  await expect(tabla.locator('tbody tr')).toHaveCount(5);
+  await expect(tabla.getByRole('link', { name: 'Alba', exact: true })).toBeVisible();
+  await expect(tabla.getByText('Zeta')).toHaveCount(0);
+  await expect(page.getByText('Inicia sesión para crear y consultar tus fichas.')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Ver todos los personajes' }).click();
+  await expect(page).toHaveURL('/personajes');
+  await expect(tabla.locator('tbody tr')).toHaveCount(6);
+  await expect(tabla.getByText('Zeta')).toBeVisible();
 });

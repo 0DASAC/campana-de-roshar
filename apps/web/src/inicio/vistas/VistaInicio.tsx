@@ -1,6 +1,7 @@
 import { rutaOrdenesRadiantes } from '../../rutas/rutas';
 import { rutaCaminos } from '../../rutas/rutas';
 import { Link } from 'react-router';
+import { ControladorPersonajes } from '../../personajes/controladores/ControladorPersonajes';
 import { Accesos } from '../../autenticacion/Accesos';
 import { cliente } from '../../autenticacion/cliente';
 import { CabeceraPagina } from '../../componentes/Controles';
@@ -17,10 +18,11 @@ export function VistaInicio() {
   return <>
     <CabeceraPagina antetitulo="El Archivo de las Tormentas">
       <h1>Campaña de Roshar</h1>
-      <Link className={estilos.personajes} to={rutaPersonajes}>
+      {!isPending && !data && <Link className={estilos.personajes} to={rutaPersonajes}>
         <Icono nombre="persona" />Ver personajes<Icono nombre="abrir" />
-      </Link>
+      </Link>}
     </CabeceraPagina>
+    {!isPending && data && <ControladorPersonajes key={data.user.id} enInicio />}
     {!isPending && !data && <section className={estilos.cuenta} aria-labelledby="titulo-cuenta">
       <span className={estilos.iconoCuenta}><Icono nombre="candado" tamano={26} /></span>
       <h2 id="titulo-cuenta">Tus personajes</h2>

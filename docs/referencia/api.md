@@ -8,7 +8,7 @@ Las fichas anteriores a la migración conservan su nombre de jugador histórico 
 
 | Petición | Resultado |
 | --- | --- |
-| `GET /api/personajes` | 200 con los personajes ordenados por nombre e identificador. |
+| `GET /api/personajes` | 200 con los personajes ordenados por nombre e identificador. Con `?vista=inicio` devuelve como máximo los cinco primeros. |
 | `POST /api/personajes` | Recibe `{"nombre":"Lira"}` y devuelve 201 con el resumen del personaje creado. |
 | `GET /api/personajes/:id` | 200 con la ficha y el catálogo completo de habilidades. |
 | `PUT /api/personajes/:id` | Sustituye los campos editables y las asignaciones de puntos en una transacción. Devuelve 204. |
