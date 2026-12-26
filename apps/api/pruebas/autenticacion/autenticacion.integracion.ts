@@ -21,3 +21,20 @@ it('registra un jugador, protege su clave, revoca la sesión y permite volver co
   expect(await consultar()).toBeNull();
   expect((await enviar('sign-in/username', { username: 'nómada', password: datos.password })).status).toBe(200);
 });
+
+it('renueva la cookie junto con la caducidad de la sesión en PostgreSQL', async () => {
+  if (!process.env.BASE_PRUEBAS || process.env.DATABASE_URL !== process.env.BASE_PRUEBAS) throw new Error('Se necesita la base temporal.');
+  const origin = process.env.BETTER_AUTH_URL!;
+  const alta = await POST(new Request(origin + '/api/auth/sign-up/email', {
+    method: 'POST', headers: { origin, 'content-type': 'application/json' },
+    body: JSON.stringify({ username: 'Renovar', email: 'renovar@example.org', password: crypto.randomUUID() }),
+  }));
+  const cookie = alta.headers.get('set-cookie')!.split(';')[0]!;
+  const { user } = await alta.json();
+  const anterior = new Date(Date.now() + 3600_000);
+  await getDatabase().sesion.updateMany({ where: { usuarioId: user.id }, data: { expiraEn: anterior } });
+  const respuesta = await GET(new Request(origin + '/api/auth/get-session', { headers: { cookie } }));
+  expect(respuesta.headers.get('set-cookie')).toContain('Max-Age=604800');
+  const sesion = await getDatabase().sesion.findFirstOrThrow({ where: { usuarioId: user.id } });
+  expect(sesion.expiraEn.getTime()).toBeGreaterThan(anterior.getTime());
+});
