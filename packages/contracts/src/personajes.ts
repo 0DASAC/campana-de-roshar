@@ -96,13 +96,12 @@ export const entradaEditarPersonaje = z.object({
   ...camposFicha,
   ...entradaCrearPersonaje.shape,
   nivel: z.int32().positive(),
-  nombreJugador: z.string().trim().min(1).max(120).nullable(),
   ascendencia: z.string().trim().min(1).max(120).nullable(),
   caminos: z.string().trim().min(1).max(120).array(),
   habilidades: asignacionHabilidad.array().refine(
     filas => new Set(filas.map(fila => fila.id)).size === filas.length,
   ),
-}).partial(camposOpcionalesEdicion).refine(dadosCompletos);
+}).omit({ nombreJugador: true }).partial(camposOpcionalesEdicion).refine(dadosCompletos);
 
 export type ResumenPersonaje = z.infer<typeof respuestaResumenPersonaje>;
 export type FichaPersonaje = z.infer<typeof respuestaFichaPersonaje>;

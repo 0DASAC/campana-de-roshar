@@ -1,6 +1,8 @@
+import { headers, registrar } from '../autenticacion/registrar';
 import { test, expect } from '@playwright/test';
 import { respuestaFichaPersonaje } from '@roshar/contracts';
 
+test.beforeEach(async ({ page }) => { await registrar(page.request); });
 test('crea un personaje y permite cancelar o confirmar el borrado', async ({ page }) => {
   const nombre = 'Lira ' + crypto.randomUUID().slice(0, 8);
   await page.goto('/');
@@ -21,14 +23,14 @@ test('crea un personaje y permite cancelar o confirmar el borrado', async ({ pag
   await expect(fila).toHaveCount(0);
 });
 
-test('abre enlaces anteriores y recuerda las unidades sin cambiar las medidas', async ({ page, request }) => {
-  const creado = await request.post('/api/personajes', { data: { nombre: 'Exploradora' } });
+test('abre enlaces anteriores y recuerda las unidades sin cambiar las medidas', async ({ page }) => {
+  const creado = await page.request.post('/api/personajes', { headers, data: { nombre: 'Exploradora' } });
   expect(creado.status()).toBe(201);
   const { id } = await creado.json();
   const api = '/api/personajes/' + id;
   try {
-    const ficha = await (await request.get(api)).json();
-    expect((await request.put(api, { data: { ...ficha, movimientoMetros: 3 } })).status()).toBe(204);
+    const ficha = await (await page.request.get(api)).json();
+    expect((await page.request.put(api, { headers, data: { ...ficha, movimientoMetros: 3 } })).status()).toBe(204);
     await page.goto('/?personaje=' + id);
     await expect(page.getByRole('heading', { name: 'Exploradora' })).toBeVisible();
     await expect(page).toHaveURL('/personajes/' + id);
@@ -36,13 +38,13 @@ test('abre enlaces anteriores y recuerda las unidades sin cambiar las medidas', 
     await expect(page.getByText('9,8', { exact: true })).toBeVisible();
     await page.reload();
     await expect(page.getByLabel('Unidad de movimiento')).toHaveValue('pies');
-    expect((await (await request.get(api)).json()).movimientoMetros).toBe(3);
+    expect((await (await page.request.get(api)).json()).movimientoMetros).toBe(3);
   } finally {
-    await request.delete(api);
+    await page.request.delete(api, { headers });
   }
 });
 
-test('crea, edita, recarga y elimina una ficha en la campaña', async ({ page, request }) => {
+test('crea, edita, recarga y elimina una ficha en la campaña', async ({ page }) => {
   const nombre = 'Lira ' + crypto.randomUUID().slice(0, 8);
   await page.goto('/');
   await page.getByRole('link', { name: 'Ver personajes' }).click();
@@ -70,26 +72,44 @@ test('crea, edita, recarga y elimina una ficha en la campaña', async ({ page, r
   await expect(page.getByText('+5', { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
-  const ficha = respuestaFichaPersonaje.parse(await (await request.get(api)).json());
+  const ficha = respuestaFichaPersonaje.parse(await (await page.request.get(api)).json());
   expect(ficha.caminos).toEqual(['Erudito, médico', 'Explorador']);
   expect(ficha.saludActual).toBe(0);
   expect(ficha.saludMaxima).toBe(12);
   expect(ficha.habilidades).toHaveLength(18);
   const invalida = { ...ficha, nombre: 'No guardar', habilidades: ficha.habilidades.slice(1) };
-  expect((await request.put(api, { data: invalida })).status()).toBe(400);
-  expect(await (await request.get(api)).json()).toEqual(ficha);
+  expect((await page.request.put(api, { headers, data: invalida })).status()).toBe(400);
+  expect(await (await page.request.get(api)).json()).toEqual(ficha);
 
   await page.getByText('Editar ficha').click();
   await page.getByLabel('Quitar camino 1').click();
   await page.getByLabel('Agilidad, asignar 1 punto', { exact: true }).first().click();
   await page.getByText('Guardar', { exact: true }).click();
   await expect(page.getByText('Editar ficha')).toBeVisible();
-  const actualizada = respuestaFichaPersonaje.parse(await (await request.get(api)).json());
+  const actualizada = respuestaFichaPersonaje.parse(await (await page.request.get(api)).json());
   expect(actualizada.caminos).toEqual(['Explorador']);
   expect(actualizada.habilidades.find(h => h.id === 'agilidad')?.puntos).toBe(1);
   await page.getByRole('link', { name: 'Personajes', exact: true }).click();
   await page.getByLabel('Eliminar a ' + nombre).click();
   await page.getByRole('button', { name: 'Eliminar', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  expect((await request.get(api)).status()).toBe(404);
+  expect((await page.request.get(api)).status()).toBe(404);
+});
+
+test('separa las fichas de dos jugadores aunque se conozca el identificador', async ({ page, request }) => {
+  expect((await request.get('/api/personajes')).status()).toBe(401);
+  const nombreJugador = await registrar(request);
+  for (const nombre of ['Lira', 'Luna']) {
+    const alta = await request.post('/api/personajes', { headers, data: { nombre, nombreJugador: 'Falso' } });
+    expect(await alta.json()).toMatchObject({ nombre, nombreJugador });
+  }
+  const lista = await (await request.get('/api/personajes')).json();
+  expect(lista).toHaveLength(2);
+  const ruta = '/api/personajes/' + lista[0].id;
+  const ficha = await (await request.get(ruta)).json();
+  expect(await (await page.request.get('/api/personajes')).json()).toEqual([]);
+  expect((await page.request.get(ruta)).status()).toBe(404);
+  expect((await page.request.put(ruta, { headers, data: ficha })).status()).toBe(404);
+  expect((await page.request.delete(ruta, { headers })).status()).toBe(404);
+  expect(await (await request.get(ruta)).json()).toEqual(ficha);
 });

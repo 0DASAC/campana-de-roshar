@@ -43,7 +43,7 @@ export function FormularioFicha({ ficha, alCancelar, alGuardar, error, preferenc
       </Aviso>}
       <Panel className={identidad.campos}>
         <Etiqueta>Nivel<Campo required type="number" min={1} {...register('nivel', { valueAsNumber: true })} /></Etiqueta>
-        <Etiqueta>Jugador<Campo maxLength={120} {...register('nombreJugador', { setValueAs: textoOpcional })} /></Etiqueta>
+        <Etiqueta>Jugador<strong>{ficha.nombreJugador}</strong></Etiqueta>
         <Etiqueta>Ascendencia<Campo maxLength={120} {...register('ascendencia', { setValueAs: textoOpcional })} /></Etiqueta>
         <div className={estilos.caminos}>
           <Etiqueta htmlFor="camino-0">Caminos</Etiqueta>
