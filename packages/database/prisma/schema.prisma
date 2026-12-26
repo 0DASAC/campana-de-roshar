@@ -211,3 +211,56 @@ model CartaEstado {
   tipo   TipoCartaEstado
   texto  String
 }
+
+enum TipoPrincipal {
+  camino
+  ordenRadiante
+}
+
+model Principal {
+  id String @id
+  nombre String
+  tipo TipoPrincipal
+  imagen String
+  icono String?
+  especialidades Especialidad[]
+  talentos Talento[]
+}
+
+model Especialidad {
+  id String @id
+  principalId String
+  principal Principal @relation(fields: [principalId], references: [id], onDelete: Cascade)
+  nombre String
+  orden Int
+  talentos Talento[]
+  @@unique([id, principalId])
+  @@unique([principalId, orden])
+}
+
+model Talento {
+  id String @id
+  principalId String
+  principal Principal @relation(fields: [principalId], references: [id], onDelete: Cascade)
+  especialidadId String?
+  especialidad Especialidad? @relation(fields: [especialidadId, principalId], references: [id, principalId], onDelete: Cascade)
+  nombre String
+  texto String
+  tipoAccion String
+  prerrequisito String?
+  columna Int?
+  fila Int?
+  conexionesA Conexion[] @relation("origen")
+  conexionesB Conexion[] @relation("destino")
+  @@unique([id, principalId])
+}
+
+model Conexion {
+  principalId String
+  talentoAId String
+  talentoBId String
+  talentoA Talento @relation("origen", fields: [talentoAId, principalId], references: [id, principalId], onDelete: Cascade)
+  talentoB Talento @relation("destino", fields: [talentoBId, principalId], references: [id, principalId], onDelete: Cascade)
+  @@id([talentoAId, talentoBId])
+  @@index([talentoBId])
+}
