@@ -1,6 +1,6 @@
 // Organiza los talentos por posición y dibuja sus conexiones dentro de la especialidad.
 import { useLayoutEffect, useRef, useState } from 'react';
-import estilos from './caminos.module.css';
+import estilos from './arbolTalentos.module.css';
 import type { Talento } from '@roshar/contracts';
 const simbolos: Record<string, string> = { '1 acción': '▶', '2 acciones': '▶▶', '3 acciones': '▶▶▶', 'Acción gratuita': '▷', 'Reacción': '↩', 'Activación especial': '★', 'Siempre activo': '∞' };
 export function TarjetaTalento({ talento, talentos, principal = false }: { talento: Talento; talentos: Talento[]; principal?: boolean }) {

@@ -1,68 +1,11 @@
-// Mide las conexiones iniciales y presenta los talentos del camino seleccionado.
-import { useLayoutEffect, useRef, useState } from 'react';
 import type { Camino } from '@roshar/contracts';
 import { Link } from 'react-router';
 import { Aviso, CabeceraPagina } from '../componentes/Controles';
 import { rutaCaminos } from '../rutas/rutas';
-import estilos from './caminos.module.css';
-import { GrafoEspecialidad, TarjetaTalento } from './GrafoEspecialidad';
+import estilos from '../talentos/arbolTalentos.module.css';
+import { ConexionesIniciales } from '../talentos/ConexionesIniciales';
+import { GrafoEspecialidad, TarjetaTalento } from '../talentos/GrafoEspecialidad';
 import { IconoPrincipal } from '../componentes/IconoPrincipal';
-
-function ConexionesIniciales({ camino }: { camino: Camino }) {
-  const referencia = useRef<SVGSVGElement>(null);
-  const [trazos, cambiarTrazos] = useState<string[]>([]);
-  useLayoutEffect(() => {
-    const svg = referencia.current;
-    const contenedor = svg?.parentElement;
-    if (!svg || !contenedor) return;
-    const actualizar = () => {
-      const base = contenedor.getBoundingClientRect();
-      const principales = camino.talentos.filter(t => !t.especialidadId);
-      const rect = (selector: string, id: string) => Array.from(contenedor.querySelectorAll<HTMLElement>(selector))
-        .find(nodo => nodo.dataset.talento === id || nodo.dataset.especialidad === id)?.getBoundingClientRect();
-      const primeraCabecera = contenedor.querySelector('[data-especialidad]');
-      if (!primeraCabecera) return;
-      const primeraFila = primeraCabecera.getBoundingClientRect().top - base.top;
-      const resultado: string[] = [];
-      for (const especialidad of camino.especialidades) {
-        const cabecera = rect('[data-especialidad]', especialidad.id);
-        if (!cabecera) continue;
-        const x = cabecera.left + cabecera.width / 2 - base.left;
-        const arriba = cabecera.top - base.top;
-        const abajo = cabecera.bottom - base.top;
-        for (const principal of principales) {
-          const conexiones = [...principal.conexionesA, ...principal.conexionesB];
-          const iniciales = camino.talentos.filter(t => t.especialidadId === especialidad.id &&
-            conexiones.some(c => (c.talentoAId === principal.id && c.talentoBId === t.id) || (c.talentoBId === principal.id && c.talentoAId === t.id)));
-          if (!iniciales.length) continue;
-          const origen = rect('[data-talento]', principal.id);
-          if (!origen) continue;
-          const ox = origen.left + origen.width / 2 - base.left;
-          const oy = origen.bottom - base.top;
-          const medio = (oy + primeraFila) / 2;
-          // En pantallas estrechas, rodea las especialidades de las filas anteriores.
-          const desvio = arriba > primeraFila ? ` H -8 V ${arriba - (primeraFila - oy) / 2}` : '';
-          resultado.push(`M ${ox} ${oy} V ${medio}${desvio} H ${x} V ${arriba}`);
-          for (const inicial of iniciales) {
-            const destino = rect('[data-talento]', inicial.id);
-            if (!destino) continue;
-            const dx = destino.left + destino.width / 2 - base.left;
-            const dy = destino.top - base.top;
-            const intermedio = (abajo + dy) / 2;
-            resultado.push(`M ${x} ${abajo} V ${intermedio} H ${dx} V ${dy}`);
-          }
-        }
-      }
-      cambiarTrazos(resultado);
-    };
-    const observador = new ResizeObserver(actualizar);
-    observador.observe(contenedor);
-    contenedor.querySelectorAll('[data-talento], [data-especialidad]').forEach(nodo => observador.observe(nodo));
-    actualizar();
-    return () => observador.disconnect();
-  }, [camino]);
-  return <svg ref={referencia} className={estilos.lineas} aria-hidden="true">{trazos.map((trazo, indice) => <path key={indice} d={trazo} />)}</svg>;
-}
 
 export function VistaDetalleCamino({ camino, cargando, error }: { camino: Camino | undefined; cargando: boolean; error: boolean }) {
   return <>
@@ -75,7 +18,7 @@ export function VistaDetalleCamino({ camino, cargando, error }: { camino: Camino
       cargando ? <Aviso>Cargando camino…</Aviso> :
       !camino ? <Aviso>No se encontró el camino.</Aviso> :
       <div className={estilos.camino}>
-        <ConexionesIniciales camino={camino} />
+        <ConexionesIniciales principal={camino} />
         {camino.talentos.filter(t => !t.especialidadId).map(t =>
           <TarjetaTalento key={t.id} talento={t} talentos={camino.talentos} principal />)}
         <div className={estilos.especialidades}>

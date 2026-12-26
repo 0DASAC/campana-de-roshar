@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import type { Talento } from '@roshar/contracts';
-import { GrafoEspecialidad, TarjetaTalento } from '../../src/caminos/GrafoEspecialidad';
+import { GrafoEspecialidad, TarjetaTalento } from '../../src/talentos/GrafoEspecialidad';
 
 beforeEach(() => { vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} }); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });

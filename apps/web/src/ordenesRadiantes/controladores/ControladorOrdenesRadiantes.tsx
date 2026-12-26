@@ -1,9 +1,13 @@
-// Coordina la carga cancelable y los errores del catálogo de órdenes radiantes.
+// Coordina la carga, la selección y el banner de las órdenes radiantes.
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
+import { useImagenBanner } from '../../componentes/useImagenBanner';
+import { VistaDetalleOrdenRadiante } from '../vistas/VistaDetalleOrdenRadiante';
 import type { OrdenRadiante } from '@roshar/contracts';
 import { cargarOrdenesRadiantes } from '../servicios/ordenesRadiantes';
 import { VistaOrdenesRadiantes } from '../vistas/VistaOrdenesRadiantes';
 export function ControladorOrdenesRadiantes() {
+  const { id } = useParams();
   const [ordenes, cambiarOrdenes] = useState<OrdenRadiante[] | null>(null);
   const [error, cambiarError] = useState(false);
   useEffect(() => {
@@ -12,5 +16,8 @@ export function ControladorOrdenesRadiantes() {
       .catch(() => { if (!control.signal.aborted) cambiarError(true); });
     return () => control.abort();
   }, []);
+  const orden = ordenes?.find(entrada => entrada.id === id);
+  useImagenBanner(orden?.imagen);
+  if (id) return <VistaDetalleOrdenRadiante orden={orden} cargando={!ordenes} error={error} />;
   return <VistaOrdenesRadiantes ordenes={ordenes} error={error} />;
 }
