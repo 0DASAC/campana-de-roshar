@@ -22,6 +22,7 @@ export const config = {
     { source: '/api/:path*', destination: `${apiUrl.origin}/api/:path*` },
     { source: '/enciclopedia/hoja-de-personaje', destination: '/index.html' },
     { source: '/enciclopedia/ordenes-radiantes', destination: '/index.html' },
+    { source: '/enciclopedia/caminos/:path*', destination: '/index.html' },
     { source: '/enciclopedia/estados', destination: '/index.html' },
     { source: '/enciclopedia/complicaciones-y-oportunidades', destination: '/index.html' },
     { source: '/enciclopedia/objetos', destination: '/index.html' },
