@@ -16,11 +16,11 @@ test('expone las conexiones del principal y de la especialidad como texto accesi
     { ...comun, id: 'aislado', nombre: 'Paso firme', especialidadId: 'espia', conexionesA: [], conexionesB: [], fila: 2, columna: 1 },
   ];
   render(<>
-    <TarjetaTalento talento={talentos[0]} talentos={talentos} principal />
+    <TarjetaTalento talento={talentos[0]!} talentos={talentos} principal />
     <GrafoEspecialidad id="espia" nombre="Espía" talentos={talentos.slice(1)} todosLosTalentos={talentos} />
   </>);
   const tarjetas = screen.getAllByRole('article');
-  expect(within(tarjetas[0]).getByText('Conectado con: Talento inicial')).toBeTruthy();
-  expect(within(tarjetas[1]).getByText('Conectado con: Oportunista')).toBeTruthy();
-  expect(within(tarjetas[2]).getByText('Conectado con: ningún talento')).toBeTruthy();
+  expect(within(tarjetas[0]!).getByText('Conectado con: Talento inicial')).toBeTruthy();
+  expect(within(tarjetas[1]!).getByText('Conectado con: Oportunista')).toBeTruthy();
+  expect(within(tarjetas[2]!).getByText('Conectado con: ningún talento')).toBeTruthy();
 });
