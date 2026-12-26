@@ -17,3 +17,5 @@ export * from './cartasEvento';
 export * from './cartasEstado';
 
 export * from './ordenesRadiantes';
+export * from './principales';
+export * from './caminos';

@@ -12,7 +12,7 @@ const orden: OrdenRadiante = {
   especialidades: [{ id: 'vinculo', nombre: 'Vínculo con honorspren', orden: 0 }],
   talentos: [
     { id: 'principal', nombre: 'Primer Ideal', texto: 'Obtienes valor de Investidura.', tipoAccion: 'Activación especial', prerrequisito: 'nivel 2 o más', especialidadId: null, fila: null, columna: null, conexionesA: [{ talentoAId: 'principal', talentoBId: 'segundo' }], conexionesB: [] },
-    { id: 'segundo', nombre: 'Segundo Ideal', texto: 'Quedas Empoderado.', tipoAccion: 'Activación especial', prerrequisito: 'pronunciar el Primer Ideal', especialidadId: 'vinculo', fila: 1, columna: 1, conexionesA: [{ talentoAId: 'segundo', talentoBId: 'tercero' }], conexionesB: [] },
+    { id: 'segundo', nombre: 'Segundo Ideal', texto: 'Quedas Empoderado.', tipoAccion: 'Activación especial', prerrequisito: 'pronunciar el Primer Ideal', especialidadId: 'vinculo', fila: 1, columna: 1, conexionesA: [{ talentoAId: 'segundo', talentoBId: 'tercero' }], conexionesB: [{ talentoAId: 'principal', talentoBId: 'segundo' }] },
     { id: 'tercero', nombre: 'Tercer Ideal', texto: 'Manifiestas una hoja esquirlada.', tipoAccion: 'Activación especial', prerrequisito: null, especialidadId: 'vinculo', fila: 2, columna: 1, conexionesA: [], conexionesB: [{ talentoAId: 'segundo', talentoBId: 'tercero' }] },
   ],
 };
@@ -41,7 +41,8 @@ test('muestra los ideales, prerrequisitos, especialidades y conexiones y restaur
   expect(screen.getByText('Obtienes valor de Investidura.')).toBeTruthy();
   expect(screen.getByText('Prerrequisito: nivel 2 o más')).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Vínculo con honorspren' })).toBeTruthy();
-  expect(screen.getByText('Conectado con: Tercer Ideal')).toBeTruthy();
+  expect(screen.getByText('Conectado con: Tercer Ideal, Primer Ideal')).toBeTruthy();
+  expect(screen.getAllByText('Conectado con: Segundo Ideal')).toHaveLength(2);
   expect(document.querySelectorAll('svg path')).toHaveLength(3);
   expect(document.body.style.getPropertyValue('--imagen-banner')).toContain(orden.imagen);
   vista.unmount();
