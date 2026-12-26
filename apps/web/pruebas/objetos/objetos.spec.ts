@@ -1,4 +1,3 @@
-import { registrar } from '../autenticacion/registrar';
 import { expect, test } from '@playwright/test';
 
 test('accede desde el inicio y abre una carta larga desde el teclado', async ({ page }) => {
@@ -31,10 +30,9 @@ test('accede desde el inicio y abre una carta larga desde el teclado', async ({ 
   await page.getByRole('button', { name: 'Cerrar' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await registrar(page.request);
   await page.goBack();
   await page.getByRole('link', { name: 'Ver personajes' }).click();
-  await expect(page.getByRole('button', { name: 'Nuevo personaje' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible();
   await expect(page.getByRole('table', { name: 'Catálogo de objetos' })).toHaveCount(0);
 });
 

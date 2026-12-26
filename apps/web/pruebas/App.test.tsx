@@ -2,6 +2,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { App } from '../src/App';
+vi.mock('../src/autenticacion/cliente', () => ({ cliente: { useSession: () => ({ data: { user: { id: 'sol' } } }) } }));
 
 afterEach(() => {
   cleanup();

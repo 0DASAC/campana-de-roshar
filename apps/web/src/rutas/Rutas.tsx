@@ -1,4 +1,8 @@
 // Asocia las URL con los controladores y redirige los enlaces anteriores de las fichas.
+import { ControladorAcceso } from '../autenticacion/controladores/ControladorAcceso';
+import { VistaCuenta } from '../autenticacion/VistaCuenta';
+import { RutaProtegida } from '../autenticacion/RutaProtegida';
+import { rutaAcceso, rutaRegistro, rutaCuenta } from './rutas';
 import { ControladorOrdenesRadiantes } from '../ordenesRadiantes/controladores/ControladorOrdenesRadiantes';
 import { rutaOrdenesRadiantes } from './rutas';
 import { ControladorCaminos } from '../caminos/controladores/ControladorCaminos';
@@ -35,9 +39,14 @@ export function Rutas() {
     <Route path={rutaEstados} element={<ControladorEstados />} />
     <Route path={rutaCartasEvento} element={<ControladorCartasEvento />} />
     <Route path={rutaEjemplo} element={<ControladorFichaEjemplo />} />
+    <Route path={rutaObjetos} element={<ControladorObjetos />} />
+    <Route path={rutaAcceso} element={<ControladorAcceso key="acceso" />} />
+    <Route path={rutaRegistro} element={<ControladorAcceso key="registro" registro />} />
+    <Route element={<RutaProtegida />}>
+      <Route path={rutaCuenta} element={<VistaCuenta />} />
       <Route path={rutaPersonajes} element={<ControladorPersonajes />} />
-      <Route path={rutaObjetos} element={<ControladorObjetos />} />
-    <Route path={patronFicha} element={<Ficha />} />
+      <Route path={patronFicha} element={<Ficha />} />
+    </Route>
     <Route path="*" element={<Navigate replace to={rutaPersonajes} />} />
   </Routes>;
 }

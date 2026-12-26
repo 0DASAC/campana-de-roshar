@@ -19,6 +19,6 @@ Si cambias el puerto o los datos de acceso, revisa también las direcciones de c
 
 ## Cuentas y sesiones
 
-Ejecuta `pnpm setup` para generar `BETTER_AUTH_SECRET` si falta en el archivo local. En producción configura en la API un secreto propio generado con `openssl rand -hex 32` y `BETTER_AUTH_URL` con el origen HTTPS público de la **web**, sin ruta. El origen local predeterminado es `http://127.0.0.1:5173`. Todas las instancias de la API deben compartir el secreto. No lo publiques en Vite. El proxy debe sobrescribir la IP reenviada para que Better Auth limite intentos por cliente.
+Ejecuta `pnpm run setup` para generar `BETTER_AUTH_SECRET` si falta en el archivo local. En producción configura en la API un secreto propio generado con `openssl rand -hex 32` y `BETTER_AUTH_URL` con el origen HTTPS público de la **web**, sin ruta. El origen local predeterminado es `http://127.0.0.1:5173`. Todas las instancias de la API deben compartir el secreto. No lo publiques en Vite. El proxy debe sobrescribir la IP reenviada para que Better Auth limite intentos por cliente.
 
 Aplica las migraciones antes de activar la API. El registro requiere un nombre único, correo y contraseña de 15 a 128 caracteres. El correo se valida por formato y queda sin verificar. No hay envío de mensajes ni recuperación por correo. Better Auth guarda las sesiones en PostgreSQL durante siete días con renovación. El rol inicial es `jugador`. El rol `administrador` se reserva para futuras operaciones y se asigna únicamente desde el servidor.

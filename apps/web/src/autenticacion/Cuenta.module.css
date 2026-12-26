@@ -1,0 +1,8 @@
+.cuenta {
+  width: min(100%, 440px);
+  margin: var(--espacio-8) auto;
+  padding: clamp(1rem, 5vw, 2rem);
+}
+.cuenta, .campos { display: grid; gap: var(--espacio-4); }
+.cuenta h1 { font: 2rem var(--serif); margin: 0; }
+.campos small { margin-top: calc(-1 * var(--espacio-2)); }

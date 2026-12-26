@@ -23,6 +23,9 @@ const reescrituras = [
   { source: '/enciclopedia/complicaciones-y-oportunidades', destination: '/index.html' },
   { source: '/enciclopedia/objetos', destination: '/index.html' },
   { source: '/objetos', destination: '/index.html' },
+  { source: '/registro', destination: '/index.html' },
+  { source: '/iniciar-sesion', destination: '/index.html' },
+  { source: '/mi-cuenta', destination: '/index.html' },
   { source: '/personajes/:path*', destination: '/index.html' },
 ];
 
