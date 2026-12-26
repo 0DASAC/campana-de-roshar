@@ -15,3 +15,5 @@ export * from './objetos';
 export * from './cartasEvento';
 
 export * from './cartasEstado';
+
+export * from './ordenesRadiantes';

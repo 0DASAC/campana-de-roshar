@@ -1,4 +1,6 @@
 // Asocia las URL con los controladores y redirige los enlaces anteriores de las fichas.
+import { ControladorOrdenesRadiantes } from '../ordenesRadiantes/controladores/ControladorOrdenesRadiantes';
+import { rutaOrdenesRadiantes } from './rutas';
 import { VistaDetalleCamino } from '../caminos/VistaDetalleCamino';
 import { VistaCaminos } from '../caminos/VistaCaminos';
 import { rutaCaminos } from './rutas';
@@ -27,6 +29,7 @@ export function Rutas() {
   return <Routes>
     <Route path={rutaInicio} element={<Inicio />} />
     <Route path="/enciclopedia/objetos" element={<Navigate replace to={rutaObjetos} />} />
+    <Route path={rutaOrdenesRadiantes} element={<ControladorOrdenesRadiantes />} />
     <Route path={rutaCaminos} element={<VistaCaminos />} />
     <Route path={`${rutaCaminos}/:id`} element={<VistaDetalleCamino />} />
     <Route path={rutaEstados} element={<ControladorEstados />} />
