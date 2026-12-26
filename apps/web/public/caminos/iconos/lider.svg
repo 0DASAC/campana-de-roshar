@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="#ae7118">
+  <title>Líder · Corona y estandarte</title>
+  <g transform="translate(80 0)">
+    <path fill-rule="evenodd" d="M0 4 8 21 0 35 -8 21Z M0 40 19 74 0 86 -19 74Z M0 55 6 72 0 77 -6 72Z M0 90 9 85 5 140 0 156 -5 140 -9 85Z"/>
+    <g id="ala">
+      <path fill-rule="evenodd" d="M8 46 31 57 30 25 42 50 66 26 49 79 26 75Z M34 63 43 69 52 49Z"/>
+      <path fill-rule="evenodd" d="M13 83 23 78 49 84 45 93Z M13 89 44 99 55 132 30 114 16 142Z M21 99 26 119 30 108 41 115 36 104Z"/>
+      <path fill-rule="evenodd" d="M54 80 69 70 58 93 67 108 49 97Z M18 17 25 29 20 43 15 31Z"/>
+    </g>
+    <use href="#ala" transform="scale(-1 1)"/>
+  </g>
+</svg>
