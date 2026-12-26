@@ -6,7 +6,7 @@ import { cliente } from './cliente';
 
 export function Accesos() {
   const navegar = useNavigate();
-  const { data, isPending } = cliente.useSession();
+  const { data, isPending, error: falloSesion } = cliente.useSession();
   const [error, avisar] = useState(false);
   const [ocupado, ocupar] = useState(false);
 
@@ -24,7 +24,7 @@ export function Accesos() {
     }
   }
 
-  if (isPending) return null;
+  if (isPending || falloSesion) return null;
   if (!data) return <>
     <Boton onClick={() => navegar(rutaAcceso)}>Iniciar sesión</Boton>
     <Boton variante="secundario" onClick={() => navegar(rutaRegistro)}>Registrarse</Boton>

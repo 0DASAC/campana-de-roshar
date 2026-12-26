@@ -1,8 +1,10 @@
 // Encapsula las llamadas HTTP de personajes y valida los datos recibidos de la API.
+import { cliente } from '../../autenticacion/cliente';
 import { respuestaFichaPersonaje, respuestaListaPersonajes, respuestaResumenPersonaje, type EdicionPersonaje } from '@roshar/contracts';
 
 async function solicitar(ruta = '', opciones?: RequestInit): Promise<unknown> {
   const respuesta = await fetch('/api/personajes' + ruta, opciones);
+  if (respuesta.status === 401) cliente.$store.notify('$sessionSignal');
   if (respuesta.status === 204) return;
   const datos = await respuesta.json().catch(() => null);
   if (!respuesta.ok) {

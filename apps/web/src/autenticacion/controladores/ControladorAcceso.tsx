@@ -30,7 +30,10 @@ export function ControladorAcceso({ registro = false }: { registro?: boolean }) 
         ? await cliente.signUp.email({ username, name: username, password, email: String(datos.get('correo')).trim() })
         : await cliente.signIn.username({ username, password });
       if (resultado.error) {
-        if (resultado.error.status === 429) avisar('Demasiados intentos. Espera un minuto y vuelve a intentarlo.');
+        const { status } = resultado.error;
+        if (!status || status >= 500) avisar('El servicio de cuentas no está disponible. Inténtalo de nuevo más tarde.');
+        else if (status === 403) avisar('No tienes permiso para realizar esta operación.');
+        else if (status === 429) avisar('Demasiados intentos. Espera un minuto y vuelve a intentarlo.');
         else avisar(registro ? 'Revisa el nombre y el correo. Es posible que ya estén en uso.' : 'El nombre o la contraseña son incorrectos.');
       } else {
         await refetch();
