@@ -4,10 +4,11 @@ import { respuestaFichaPersonaje, type EdicionPersonaje, type FichaPersonaje, ty
 
 const resumen = { id: true, nombre: true, usuario: { select: { nombre: true } }, ascendencia: true, nivel: true } as const;
 
-export async function listarPersonajes(usuarioId: string): Promise<ResumenPersonaje[]> {
+export async function listarPersonajes(usuarioId: string, enInicio = false): Promise<ResumenPersonaje[]> {
   const personajes = await getDatabase().personaje.findMany({
     where: { usuarioId },
     select: resumen,
+    ...(enInicio ? { take: 5 } : {}),
     orderBy: [{ nombre: 'asc' }, { id: 'asc' }],
   });
   return personajes.map(({ usuario, ...datos }) => ({ ...datos, nombreJugador: usuario!.nombre }));

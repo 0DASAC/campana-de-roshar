@@ -31,3 +31,19 @@ test('registra una cuenta, cierra sesión y vuelve a la ficha solicitada al iden
   await expect(page).toHaveURL(ruta);
   await expect(page.getByText(nombre, { exact: true })).toBeVisible();
 });
+
+test('al registrarse desde el inicio ofrece crear el primer personaje en lugar del aviso', async ({ page }) => {
+  const nombre = 'Sol' + crypto.randomUUID().slice(0, 8);
+  const clave = crypto.randomUUID();
+  await page.goto('/');
+  await page.getByRole('main').getByRole('button', { name: 'Registrarse' }).click();
+  await page.getByLabel('Nombre de usuario').fill(nombre);
+  await page.getByLabel('Correo electrónico').fill(nombre + '@example.org');
+  await page.getByLabel('Contraseña', { exact: true }).fill(clave);
+  await page.getByLabel('Confirmar contraseña').fill(clave);
+  await page.getByRole('button', { name: 'Crear cuenta' }).click();
+  await expect(page).toHaveURL('/');
+  await expect(page.getByText('Aún no hay personajes')).toBeVisible();
+  await page.getByRole('button', { name: 'Nuevo personaje' }).click();
+  await expect(page.getByLabel('Nombre del personaje')).toBeVisible();
+});

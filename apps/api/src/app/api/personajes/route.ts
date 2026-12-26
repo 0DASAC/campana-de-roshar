@@ -7,7 +7,8 @@ import { error } from '../../../http/respuestas';
 
 function listarPersonajes(peticion: Request) {
   return conUsuario(peticion, async usuarioId => {
-    const personajes = await servicioPersonajes.listarPersonajes(usuarioId);
+    const enInicio = new URL(peticion.url).searchParams.get('vista') === 'inicio';
+    const personajes = await servicioPersonajes.listarPersonajes(usuarioId, enInicio);
     return Response.json(personajes);
   });
 }

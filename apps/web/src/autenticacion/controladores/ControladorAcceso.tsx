@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router';
 import { Panel } from '../../componentes/Controles';
-import { rutaAcceso, rutaPersonajes, rutaRegistro } from '../../rutas/rutas';
+import { rutaAcceso, rutaCuenta, rutaInicio, rutaPersonajes, rutaRegistro } from '../../rutas/rutas';
 import { cliente } from '../cliente';
 import { FormularioAcceso } from '../formularios/FormularioAcceso';
 import estilos from '../Cuenta.module.css';
@@ -12,8 +12,10 @@ export function ControladorAcceso({ registro = false }: { registro?: boolean }) 
   const { data, refetch } = cliente.useSession();
   const [error, avisar] = useState('');
   const [ocupado, ocupar] = useState(false);
-  const destino = typeof state?.destino === 'string' && state.destino.startsWith('/personajes/')
-    ? state.destino : rutaPersonajes;
+  const solicitado = state?.destino;
+  const destino = solicitado === rutaCuenta || solicitado === rutaPersonajes
+    || (typeof solicitado === 'string' && solicitado.startsWith(rutaPersonajes + '/'))
+    ? solicitado : rutaInicio;
   if (data) return <Navigate replace to={destino} />;
 
   async function enviar(datos: FormData) {
