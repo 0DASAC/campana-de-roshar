@@ -13,6 +13,7 @@ export default defineConfig({
         ssr: { resolve: { conditions: ['react-server', 'node'] } },
         test: {
           name: 'integracion',
+          fileParallelism: false,
           include: process.env.BASE_PRUEBAS ? ['apps/api/pruebas/**/*.integracion.ts', 'packages/*/pruebas/**/*.integracion.ts'] : [],
         },
       },
