@@ -1,0 +1,3623 @@
+{
+  "leyenda": {
+    ">": "1 acción",
+    ">>": "2 acciones",
+    ">>>": "3 acciones",
+    "▷": "Acción gratuita",
+    "↩": "Reacción",
+    "★": "Activación especial",
+    "∞": "Siempre activo"
+  },
+  "simbolosEnTexto": {
+    "[Oportunidad]": "Rombo dentro de un círculo",
+    "[Complicación]": "Sol dentado"
+  },
+  "grafo": {
+    "dirigido": false,
+    "descripcion": "Cada conexión contiene los identificadores de los dos extremos de una línea. Las especialidades y los puntos de unión también son nodos. Las filas se cuentan desde arriba en cada subrama. Los prerrequisitos se transcriben por separado."
+  },
+  "ordenesRadiantes": [
+    {
+      "id": "corredor_del_viento",
+      "nombre": "Corredor del Viento",
+      "tipo": "Camino Radiante",
+      "imagen": "Banners/corredor_del_viento.png",
+      "fotos": [
+        "20261221_222645.jpg",
+        "20261221_222716.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "corredor_del_viento_principal",
+        "titulo": "Primer Ideal (principal de Corredor del Viento)",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": "nivel 2 o más",
+        "texto": "Obtienes valor de Investidura y las acciones Absorber luz tormentosa, Aumentar y Revitalizar. Cuando completas la meta “Pronunciar el Primer Ideal” obtienes las habilidades Adhesión y Gravitación."
+      },
+      "especialidades": [
+        {
+          "id": "corredor_del_viento_vinculo",
+          "nombre": "Vínculo con honorspren",
+          "tipo": "vínculo",
+          "foto": "20261221_222645.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "corredor_del_viento_vinculo_i1",
+                "titulo": "Segundo Ideal (Corredor del Viento)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 4 o más; pronunciar el Primer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Segundo Ideal” quedas Empoderado y puedes usar Aumentar como ▷ sin gastar Investidura.",
+                "fila": 1
+              },
+              {
+                "id": "corredor_del_viento_vinculo_i2",
+                "titulo": "Tercer Ideal (Corredor del Viento)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 8 o más; pronunciar el Segundo Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Tercer Ideal” quedas Empoderado y puedes manifestar tu spren como una hoja esquirlada Radiante.",
+                "fila": 2
+              },
+              {
+                "id": "corredor_del_viento_vinculo_i3",
+                "titulo": "Cuarto Ideal (Corredor del Viento)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 13 o más; pronunciar el Tercer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Cuarto Ideal” quedas Empoderado y puedes manifestar una armadura esquirlada Radiante.",
+                "fila": 3
+              },
+              {
+                "id": "corredor_del_viento_vinculo_i4",
+                "titulo": "Vínculo estrechado",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "El alcance de tu vínculo spren aumenta a 30 metros, y asignar una tarea a tu spren te cuesta 1 punto de concentración menos.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "corredor_del_viento_vinculo_d1",
+                "titulo": "Enlace inverso",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Infunde a un objetivo con un Enlace inverso usando Adhesión y elige un tipo de objeto; el objetivo infuso atrae ese tipo de objetos desde una distancia igual a tu valor de gravitación.",
+                "fila": 1
+              },
+              {
+                "id": "corredor_del_viento_vinculo_d2",
+                "titulo": "Investido",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu Investidura máxima aumenta en tu rango.",
+                "fila": 2
+              },
+              {
+                "id": "corredor_del_viento_vinculo_d3",
+                "titulo": "Regeneración de heridas",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando usas Revitalizar, gasta 2 puntos de Investidura para recuperarte de una lesión temporal, o 3 puntos para recuperarte de una permanente.",
+                "fila": 3
+              },
+              {
+                "id": "corredor_del_viento_vinculo_d4",
+                "titulo": "Adoptar escudero (Corredor del Viento)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "Puedes elegir un escudero, otorgándole una de tus potencias o ambas. También puede Absorber luz tormentosa, Aumentar y Revitalizar. Puedes tener tantos escuderos como el doble de tu nivel actual.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "corredor_del_viento_adhesion",
+          "nombre": "Adhesión",
+          "tipo": "potencia",
+          "foto": "20261221_222716.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "corredor_del_viento_adhesion_i1",
+                "titulo": "Reclamación de luz tormentosa",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Finalizas las infusiones de Adhesión en tu cercanía y recuperas su Investidura restante.",
+                "fila": 1
+              },
+              {
+                "id": "corredor_del_viento_adhesion_i2",
+                "titulo": "Potenciación distante",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Usas tus potencias y sus talentos como si tu cercanía fuera de 6 metros.",
+                "fila": 2
+              },
+              {
+                "id": "corredor_del_viento_adhesion_i3",
+                "titulo": "Adhesión extendida",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tus Enlaces completos solo gastan 1 punto de Investidura durante un número de rondas igual a tus grados en Adhesión.",
+                "fila": 3
+              },
+              {
+                "id": "corredor_del_viento_adhesion_i4",
+                "titulo": "Adhesión viviente",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Puedes usar Adhesión sobre personajes. Cuando están Enlazados a un objeto mayor quedan Retenidos, sus pruebas físicas obtienen una desventaja y los ataques contra ellos obtienen una ventaja.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "corredor_del_viento_adhesion_d1",
+                "titulo": "Acometida vinculante",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Cuando impactas con un ataque cuerpo a cuerpo, gasta [Oportunidad] o 2 puntos de concentración para infundir Adhesión en un objeto que el objetivo está sosteniendo o usando.",
+                "fila": 1
+              },
+              {
+                "id": "corredor_del_viento_adhesion_d2",
+                "titulo": "Disparo vinculante",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Puedes usar Acometida vinculante cuando impactas con un ataque a distancia.",
+                "fila": 2
+              },
+              {
+                "id": "corredor_del_viento_adhesion_d3",
+                "titulo": "Trampa adhesiva",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Puedes infundir Adhesión a superficies. Los personajes que tocan dicha superficie pasan a Enlazarse completamente a ella.",
+                "fila": 3
+              },
+              {
+                "id": "corredor_del_viento_adhesion_d4",
+                "titulo": "Vínculo superior",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Superas automáticamente una prueba enfrentada para mantener los Enlaces completos sobre personajes cuya Fuerza no supera tus grados en Adhesión.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "corredor_del_viento_gravitacion",
+          "nombre": "Gravitación",
+          "tipo": "potencia",
+          "foto": "20261221_222716.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "corredor_del_viento_gravitacion_i1",
+                "titulo": "As del vuelo",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Vuelas hasta tu valor de gravitación, que se incrementa de manera permanente a 12 metros. Puedes gastar 1 punto de concentración para realizar un ataque con arma cuerpo a cuerpo durante este vuelo.",
+                "fila": 1
+              },
+              {
+                "id": "corredor_del_viento_gravitacion_i2",
+                "titulo": "Vuelo estable",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Mientras mantienes un Enlace básico sobre ti mismo, tus ataques a distancia no sufren una desventaja por estar volando ni por tener un punto de apoyo inestable.",
+                "fila": 2
+              },
+              {
+                "id": "corredor_del_viento_gravitacion_i3",
+                "titulo": "Vuelo en grupo",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando usas un Enlace básico fuera del combate, puedes infundir a tantos personajes adicionales como tus grados en Gravitación sin gastar Investidura adicional.",
+                "fila": 3
+              },
+              {
+                "id": "corredor_del_viento_gravitacion_i4",
+                "titulo": "Escuadrón aéreo",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Gravitación 3 o más",
+                "texto": "Puedes usar Vuelo en grupo en combate.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "corredor_del_viento_gravitacion_d1",
+                "titulo": "Impacto gravitacional",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Usas un Enlace básico para hacer que un objetivo golpee una superficie sólida, infligiendo 1d4 de daño por golpe por cada 3 metros que se ha movido. El objetivo puede Evitar peligro para reducir el daño a la mitad.",
+                "fila": 1
+              },
+              {
+                "id": "corredor_del_viento_gravitacion_d2",
+                "titulo": "Enlaces múltiples",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando desplazas a un personaje no dispuesto con Gravitación, puedes infundir Investidura hasta tus grados en Gravitación para prolongar el efecto.",
+                "fila": 2
+              },
+              {
+                "id": "corredor_del_viento_gravitacion_d3",
+                "titulo": "Disparo con Enlace",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": null,
+                "texto": "Propulsas un objeto hacia un objetivo, gastando una cantidad de Investidura igual a la distancia dividida por el valor de gravitación. Realiza un ataque de Gravitación a distancia contra Física y tira 2d4 de daño por golpe.",
+                "fila": 3
+              },
+              {
+                "id": "corredor_del_viento_gravitacion_d4",
+                "titulo": "Maestro de los cielos",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Mientras tengas Investidura, siempre estarás infuso con Gravitación.",
+                "fila": 4
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [
+        {
+          "id": "corredor_del_viento_vinculo_union",
+          "especialidad": "corredor_del_viento_vinculo",
+          "entreColumnas": true,
+          "fila": 4
+        }
+      ],
+      "conexiones": [
+        [
+          "corredor_del_viento_principal",
+          "corredor_del_viento_vinculo"
+        ],
+        [
+          "corredor_del_viento_vinculo",
+          "corredor_del_viento_vinculo_i1"
+        ],
+        [
+          "corredor_del_viento_vinculo",
+          "corredor_del_viento_vinculo_d1"
+        ],
+        [
+          "corredor_del_viento_vinculo_i1",
+          "corredor_del_viento_vinculo_i2"
+        ],
+        [
+          "corredor_del_viento_vinculo_i2",
+          "corredor_del_viento_vinculo_i3"
+        ],
+        [
+          "corredor_del_viento_vinculo_i2",
+          "corredor_del_viento_vinculo_union"
+        ],
+        [
+          "corredor_del_viento_vinculo_union",
+          "corredor_del_viento_vinculo_i4"
+        ],
+        [
+          "corredor_del_viento_vinculo_union",
+          "corredor_del_viento_vinculo_d4"
+        ],
+        [
+          "corredor_del_viento_vinculo_d1",
+          "corredor_del_viento_vinculo_d2"
+        ],
+        [
+          "corredor_del_viento_vinculo_d2",
+          "corredor_del_viento_vinculo_d3"
+        ],
+        [
+          "corredor_del_viento_principal",
+          "corredor_del_viento_adhesion"
+        ],
+        [
+          "corredor_del_viento_adhesion",
+          "corredor_del_viento_adhesion_i1"
+        ],
+        [
+          "corredor_del_viento_adhesion",
+          "corredor_del_viento_adhesion_d1"
+        ],
+        [
+          "corredor_del_viento_adhesion_i1",
+          "corredor_del_viento_adhesion_i2"
+        ],
+        [
+          "corredor_del_viento_adhesion_i2",
+          "corredor_del_viento_adhesion_i3"
+        ],
+        [
+          "corredor_del_viento_adhesion_i3",
+          "corredor_del_viento_adhesion_i4"
+        ],
+        [
+          "corredor_del_viento_adhesion_d1",
+          "corredor_del_viento_adhesion_d2"
+        ],
+        [
+          "corredor_del_viento_adhesion_d2",
+          "corredor_del_viento_adhesion_d3"
+        ],
+        [
+          "corredor_del_viento_adhesion_d3",
+          "corredor_del_viento_adhesion_d4"
+        ],
+        [
+          "corredor_del_viento_adhesion_i3",
+          "corredor_del_viento_adhesion_d4"
+        ],
+        [
+          "corredor_del_viento_principal",
+          "corredor_del_viento_gravitacion"
+        ],
+        [
+          "corredor_del_viento_gravitacion",
+          "corredor_del_viento_gravitacion_i1"
+        ],
+        [
+          "corredor_del_viento_gravitacion",
+          "corredor_del_viento_gravitacion_d1"
+        ],
+        [
+          "corredor_del_viento_gravitacion_i1",
+          "corredor_del_viento_gravitacion_i2"
+        ],
+        [
+          "corredor_del_viento_gravitacion_i2",
+          "corredor_del_viento_gravitacion_i3"
+        ],
+        [
+          "corredor_del_viento_gravitacion_i3",
+          "corredor_del_viento_gravitacion_i4"
+        ],
+        [
+          "corredor_del_viento_gravitacion_i3",
+          "corredor_del_viento_gravitacion_d4"
+        ],
+        [
+          "corredor_del_viento_gravitacion_d1",
+          "corredor_del_viento_gravitacion_d2"
+        ],
+        [
+          "corredor_del_viento_gravitacion_d1",
+          "corredor_del_viento_gravitacion_d3"
+        ],
+        [
+          "corredor_del_viento_gravitacion_d3",
+          "corredor_del_viento_gravitacion_d4"
+        ]
+      ]
+    },
+    {
+      "id": "custodio_de_la_piedra",
+      "nombre": "Custodio de la Piedra",
+      "tipo": "Camino Radiante",
+      "imagen": "Banners/custodio_de_la_piedra.png",
+      "fotos": [
+        "20261221_222840.jpg",
+        "20261221_222904.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "custodio_de_la_piedra_principal",
+        "titulo": "Primer Ideal (principal de Custodio de la Piedra)",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": "nivel 2 o más",
+        "texto": "Obtienes valor de Investidura y las acciones Absorber luz tormentosa, Aumentar y Revitalizar. Cuando completas la meta “Pronunciar el Primer Ideal” obtienes las habilidades Cohesión y Tensión."
+      },
+      "especialidades": [
+        {
+          "id": "custodio_de_la_piedra_vinculo",
+          "nombre": "Vínculo con cumbrespren",
+          "tipo": "vínculo",
+          "foto": "20261221_222840.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "custodio_de_la_piedra_vinculo_i1",
+                "titulo": "Segundo Ideal (Custodio de la Piedra)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 4 o más; pronunciar el Primer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Segundo Ideal” quedas Empoderado y puedes usar Aumentar como ▷ sin gastar Investidura.",
+                "fila": 1
+              },
+              {
+                "id": "custodio_de_la_piedra_vinculo_i2",
+                "titulo": "Tercer Ideal (Custodio de la Piedra)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 8 o más; pronunciar el Segundo Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Tercer Ideal” quedas Empoderado y puedes manifestar tu spren como una hoja esquirlada Radiante.",
+                "fila": 2
+              },
+              {
+                "id": "custodio_de_la_piedra_vinculo_i3",
+                "titulo": "Cuarto Ideal (Custodio de la Piedra)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 13 o más; pronunciar el Tercer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Cuarto Ideal” quedas Empoderado y puedes manifestar una armadura esquirlada Radiante.",
+                "fila": 3
+              },
+              {
+                "id": "custodio_de_la_piedra_vinculo_i4",
+                "titulo": "Vínculo estrechado",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "El alcance de tu vínculo spren aumenta a 30 metros, y asignar una tarea a tu spren te cuesta 1 punto de concentración menos.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "custodio_de_la_piedra_vinculo_d1",
+                "titulo": "Trabajo en equipo cohesivo",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Cohesión 2 o más; Tensión 2 o más; pronunciar el Primer Ideal",
+                "texto": "Al Obtener ventaja mientras te queda Investidura, la siguiente prueba que un aliado hace contra ese objetivo obtiene una ventaja, y nada puede obligarte a moverte ni a quedar Tumbado.",
+                "fila": 1
+              },
+              {
+                "id": "custodio_de_la_piedra_vinculo_d2",
+                "titulo": "Investido",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu Investidura máxima aumenta en tu rango.",
+                "fila": 2
+              },
+              {
+                "id": "custodio_de_la_piedra_vinculo_d3",
+                "titulo": "Regeneración de heridas",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando usas Revitalizar, gasta 2 puntos de Investidura para recuperarte de una lesión temporal, o 3 puntos para recuperarte de una permanente.",
+                "fila": 3
+              },
+              {
+                "id": "custodio_de_la_piedra_vinculo_d4",
+                "titulo": "Adoptar escudero (Custodio de la Piedra)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "Puedes elegir un escudero, otorgándole una de tus potencias o ambas. También puede Absorber luz tormentosa, Aumentar y Revitalizar. Puedes tener tantos escuderos como tu nivel actual.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "custodio_de_la_piedra_cohesion",
+          "nombre": "Cohesión",
+          "tipo": "potencia",
+          "foto": "20261221_222904.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "custodio_de_la_piedra_cohesion_i1",
+                "titulo": "Lanza de piedra",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gasta 1 punto de Investidura para realizar un ataque a distancia de Cohesión contra Física de un objetivo situado a 18 metros o menos, tira 2d4 de daño por golpe.",
+                "fila": 1
+              },
+              {
+                "id": "custodio_de_la_piedra_cohesion_i2",
+                "titulo": "Socavón",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Gastas 1 punto de Investidura y realizas una prueba de Cohesión contra Cognitiva de los objetivos que eliges que se encuentran sobre un suelo de piedra. Si la superas, el objetivo se hunde en el suelo y queda Inmovilizado.",
+                "fila": 2
+              },
+              {
+                "id": "custodio_de_la_piedra_cohesion_i3",
+                "titulo": "A través de la piedra",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Usas tus potencias y sus talentos como si tu cercanía fuera de 6 metros.",
+                "fila": 3
+              },
+              {
+                "id": "custodio_de_la_piedra_cohesion_i4",
+                "titulo": "Cohesión suelta",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Cohesión 4 o más",
+                "texto": "Usas Cohesión sobre cualquier material sólido que no está vivo, Investido, o infuso con luz tormentosa.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "custodio_de_la_piedra_cohesion_d1",
+                "titulo": "Recuerdos de piedra",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gasta 1 punto de Investidura para comunicarte con piedra que estés tocando. Si requiere interpretación, haz una prueba de Cohesión (CD determinada por la DJ).",
+                "fila": 1
+              },
+              {
+                "id": "custodio_de_la_piedra_cohesion_d2",
+                "titulo": "Excavar túnel",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Gastas 1 punto de Investidura para moverte a través de la piedra como si fuera terreno difícil, dejando un túnel de 1,5 metros detrás de ti.",
+                "fila": 2
+              },
+              {
+                "id": "custodio_de_la_piedra_cohesion_d3",
+                "titulo": "Escultura de piedra verdadera",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Cohesión 2 o más",
+                "texto": "Esculpes piedra profusa y detalladamente sin gastar acciones ni tiempo adicional.",
+                "fila": 3
+              },
+              {
+                "id": "custodio_de_la_piedra_cohesion_d4",
+                "titulo": "Tierra fluida",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Después de usar Cohesión, esculpes la piedra bajo tus pies y te propulsas en cualquier dirección hasta 1,5 metros x tus grados en Cohesión.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "custodio_de_la_piedra_tension",
+          "nombre": "Tensión",
+          "tipo": "potencia",
+          "foto": "20261221_222904.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "custodio_de_la_piedra_tension_i1",
+                "titulo": "Parada de tensión",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Antes de que tú o un aliado sufráis un rasguño o un impacto de un ataque, gastarás Investidura para infundir la ropa del objetivo, incrementar su Defensa física en 2 y, potencialmente, hacer que el ataque falle.",
+                "fila": 1
+              },
+              {
+                "id": "custodio_de_la_piedra_tension_i2",
+                "titulo": "Armamento trucado",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Gastas 1 punto de Investidura para incrementar la cercanía de tu arma cuerpo a cuerpo a 3 metros. Cuando impactas con un ataque cuerpo a cuerpo, gasta [Oportunidad] o 2 puntos de concentración para infundir Tensión a un objeto que el objetivo está sujetando.",
+                "fila": 2
+              },
+              {
+                "id": "custodio_de_la_piedra_tension_i3",
+                "titulo": "Maestría de tejidos",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Tensión 2 o más",
+                "texto": "Usas Tensión para crear objetos complejos y detallados.",
+                "fila": 3
+              },
+              {
+                "id": "custodio_de_la_piedra_tension_i4",
+                "titulo": "Control delicado",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": null,
+                "texto": "Gastas Investidura para infundir un objeto que puedes controlar con > mientras lo tocas. Puede moverse hasta 7,5 metros por superficies, llevar a cabo tareas y realizar ataques usando tu Tensión.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "custodio_de_la_piedra_tension_d1",
+                "titulo": "Reclamación de luz tormentosa",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Finalizas las infusiones de Tensión en tu cercanía y recuperas su Investidura restante.",
+                "fila": 1
+              },
+              {
+                "id": "custodio_de_la_piedra_tension_d2",
+                "titulo": "Tensión extendida",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tus infusiones de Tensión solo gastan 1 punto de Investidura por un número rondas equivalente a tus grados en Tensión. Mientras tengas Investidura, podrás mantener libremente las infusiones de Tensión sobre los objetos que sujetas.",
+                "fila": 2
+              },
+              {
+                "id": "custodio_de_la_piedra_tension_d3",
+                "titulo": "Tensión superficial",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Usas Tensión para incrementar la tensión superficial de un líquido y caminar sobre él como si fuera terreno sólido.",
+                "fila": 3
+              },
+              {
+                "id": "custodio_de_la_piedra_tension_d4",
+                "titulo": "Urdidor",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu efecto Defensa endurecida aumenta la Defensa física de tu objetivo en 4 en lugar de 2. Cuando creas un arma temporalmente con Tensión, obtiene un d4 de daño adicional.",
+                "fila": 4
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [
+        {
+          "id": "custodio_de_la_piedra_vinculo_union",
+          "especialidad": "custodio_de_la_piedra_vinculo",
+          "entreColumnas": true,
+          "fila": 4
+        }
+      ],
+      "conexiones": [
+        [
+          "custodio_de_la_piedra_principal",
+          "custodio_de_la_piedra_vinculo"
+        ],
+        [
+          "custodio_de_la_piedra_vinculo",
+          "custodio_de_la_piedra_vinculo_i1"
+        ],
+        [
+          "custodio_de_la_piedra_vinculo",
+          "custodio_de_la_piedra_vinculo_d1"
+        ],
+        [
+          "custodio_de_la_piedra_vinculo_i1",
+          "custodio_de_la_piedra_vinculo_i2"
+        ],
+        [
+          "custodio_de_la_piedra_vinculo_i2",
+          "custodio_de_la_piedra_vinculo_i3"
+        ],
+        [
+          "custodio_de_la_piedra_vinculo_i2",
+          "custodio_de_la_piedra_vinculo_union"
+        ],
+        [
+          "custodio_de_la_piedra_vinculo_union",
+          "custodio_de_la_piedra_vinculo_i4"
+        ],
+        [
+          "custodio_de_la_piedra_vinculo_union",
+          "custodio_de_la_piedra_vinculo_d4"
+        ],
+        [
+          "custodio_de_la_piedra_vinculo_d1",
+          "custodio_de_la_piedra_vinculo_d2"
+        ],
+        [
+          "custodio_de_la_piedra_vinculo_d2",
+          "custodio_de_la_piedra_vinculo_d3"
+        ],
+        [
+          "custodio_de_la_piedra_principal",
+          "custodio_de_la_piedra_cohesion"
+        ],
+        [
+          "custodio_de_la_piedra_cohesion",
+          "custodio_de_la_piedra_cohesion_i1"
+        ],
+        [
+          "custodio_de_la_piedra_cohesion",
+          "custodio_de_la_piedra_cohesion_d1"
+        ],
+        [
+          "custodio_de_la_piedra_cohesion_i1",
+          "custodio_de_la_piedra_cohesion_i2"
+        ],
+        [
+          "custodio_de_la_piedra_cohesion_i2",
+          "custodio_de_la_piedra_cohesion_i3"
+        ],
+        [
+          "custodio_de_la_piedra_cohesion_i3",
+          "custodio_de_la_piedra_cohesion_i4"
+        ],
+        [
+          "custodio_de_la_piedra_cohesion_i2",
+          "custodio_de_la_piedra_cohesion_d2"
+        ],
+        [
+          "custodio_de_la_piedra_cohesion_d2",
+          "custodio_de_la_piedra_cohesion_d3"
+        ],
+        [
+          "custodio_de_la_piedra_cohesion_d3",
+          "custodio_de_la_piedra_cohesion_d4"
+        ],
+        [
+          "custodio_de_la_piedra_principal",
+          "custodio_de_la_piedra_tension"
+        ],
+        [
+          "custodio_de_la_piedra_tension",
+          "custodio_de_la_piedra_tension_i1"
+        ],
+        [
+          "custodio_de_la_piedra_tension",
+          "custodio_de_la_piedra_tension_d1"
+        ],
+        [
+          "custodio_de_la_piedra_tension_i1",
+          "custodio_de_la_piedra_tension_i2"
+        ],
+        [
+          "custodio_de_la_piedra_tension_i2",
+          "custodio_de_la_piedra_tension_i3"
+        ],
+        [
+          "custodio_de_la_piedra_tension_i3",
+          "custodio_de_la_piedra_tension_i4"
+        ],
+        [
+          "custodio_de_la_piedra_tension_d1",
+          "custodio_de_la_piedra_tension_d2"
+        ],
+        [
+          "custodio_de_la_piedra_tension_d2",
+          "custodio_de_la_piedra_tension_d3"
+        ],
+        [
+          "custodio_de_la_piedra_tension_d3",
+          "custodio_de_la_piedra_tension_d4"
+        ],
+        [
+          "custodio_de_la_piedra_tension_i3",
+          "custodio_de_la_piedra_tension_d4"
+        ]
+      ]
+    },
+    {
+      "id": "danzante_del_filo",
+      "nombre": "Danzante del Filo",
+      "tipo": "Camino Radiante",
+      "imagen": "Banners/danzante_del_filo.png",
+      "fotos": [
+        "20261221_223041.jpg",
+        "20261221_223108.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "danzante_del_filo_principal",
+        "titulo": "Primer Ideal (principal de Danzante del Filo)",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": "nivel 2 o más",
+        "texto": "Obtienes valor de Investidura y las acciones Absorber luz tormentosa, Aumentar y Revitalizar. Cuando completas la meta “Pronunciar el Primer Ideal” obtienes las habilidades Abrasión y Progresión."
+      },
+      "especialidades": [
+        {
+          "id": "danzante_del_filo_vinculo",
+          "nombre": "Vínculo con cultivacispren",
+          "tipo": "vínculo",
+          "foto": "20261221_223041.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "danzante_del_filo_vinculo_i1",
+                "titulo": "Segundo Ideal (Danzante del Filo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 4 o más; pronunciar el Primer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Segundo Ideal” quedas Empoderado y puedes usar Aumentar como ▷ sin gastar Investidura.",
+                "fila": 1
+              },
+              {
+                "id": "danzante_del_filo_vinculo_i2",
+                "titulo": "Tercer Ideal (Danzante del Filo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 8 o más; pronunciar el Segundo Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Tercer Ideal” quedas Empoderado y puedes manifestar tu spren como una hoja esquirlada Radiante.",
+                "fila": 2
+              },
+              {
+                "id": "danzante_del_filo_vinculo_i3",
+                "titulo": "Cuarto Ideal (Danzante del Filo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 13 o más; pronunciar el Tercer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Cuarto Ideal” quedas Empoderado y puedes manifestar una armadura esquirlada Radiante.",
+                "fila": 3
+              },
+              {
+                "id": "danzante_del_filo_vinculo_i4",
+                "titulo": "Vínculo estrechado",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "El alcance de tu vínculo spren aumenta a 30 metros, y asignar una tarea a tu spren te cuesta 1 punto de concentración menos.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "danzante_del_filo_vinculo_d1",
+                "titulo": "Gracia del Danzante del Filo",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Abrasión 2 o más; Progresión 2 o más; pronunciar el Primer Ideal",
+                "texto": "Mientras tengas Investidura, obtendrás una ↩ adicional para Evitar peligro o Esquivar sin gastar concentración.",
+                "fila": 1
+              },
+              {
+                "id": "danzante_del_filo_vinculo_d2",
+                "titulo": "Investido",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu Investidura máxima aumenta en tu rango.",
+                "fila": 2
+              },
+              {
+                "id": "danzante_del_filo_vinculo_d3",
+                "titulo": "Regeneración de heridas",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando usas Revitalizar, gasta 2 puntos de Investidura para recuperarte de una lesión temporal, o 3 puntos para recuperarte de una permanente.",
+                "fila": 3
+              },
+              {
+                "id": "danzante_del_filo_vinculo_d4",
+                "titulo": "Adoptar escudero (Danzante del Filo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "Puedes elegir un escudero, otorgándole una de tus potencias o ambas. También puede Absorber luz tormentosa, Aumentar y Revitalizar. Puedes tener tantos escuderos como tu número de Ideal actual.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "danzante_del_filo_abrasion",
+          "nombre": "Abrasión",
+          "tipo": "potencia",
+          "foto": "20261221_223108.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "danzante_del_filo_abrasion_i1",
+                "titulo": "Movimiento sin fricción",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Mientras estés infuso con Abrasión, aumenta tu movimiento en 3 e ignora Ralentizado.",
+                "fila": 1
+              },
+              {
+                "id": "danzante_del_filo_abrasion_i2",
+                "titulo": "Patinaje grácil",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando usas Patinar y su acción gratuita de Movimiento, no estás obligado a moverte en línea recta.",
+                "fila": 2
+              },
+              {
+                "id": "danzante_del_filo_abrasion_i3",
+                "titulo": "Objetivo resbaladizo",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Mientras estés infuso con Abrasión, los ataques no pueden hacerte un rasguño y las Acometidas reactivas contra ti sufren una desventaja.",
+                "fila": 3
+              },
+              {
+                "id": "danzante_del_filo_abrasion_i4",
+                "titulo": "Combatiente escurridizo",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Mientras estés infuso con Abrasión, podrás interrumpir una acción de Moverse con otras acciones. Infliges daño adicional si atacas cuando te estás moviendo.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "danzante_del_filo_abrasion_d1",
+                "titulo": "Abrasión inversa",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Puedes aumentar la fricción de un objeto o zona, cancelando el terreno difícil y otorgando una ventaja para interactuar con él.",
+                "fila": 1
+              },
+              {
+                "id": "danzante_del_filo_abrasion_d2",
+                "titulo": "Reclamación de luz tormentosa",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": null,
+                "texto": "Al inicio de tu turno, puedes poner fin a cualquier número de infusiones para recuperar su Investidura restante.",
+                "fila": 2
+              },
+              {
+                "id": "danzante_del_filo_abrasion_d3",
+                "titulo": "Potenciación distante",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Usas tus potencias y sus talentos como si tu cercanía fuera de 6 metros.",
+                "fila": 3
+              },
+              {
+                "id": "danzante_del_filo_abrasion_d4",
+                "titulo": "Patinaje fluido",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Mientras tienes Investidura, estás infuso con Abrasión y Patinar te cuesta 1 punto menos de concentración.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "danzante_del_filo_progresion",
+          "nombre": "Progresión",
+          "tipo": "potencia",
+          "foto": "20261221_223108.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "danzante_del_filo_progresion_i1",
+                "titulo": "Regeneración de lesión",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gasta 2 puntos de Investidura para hacer que un objetivo se recupere de una lesión temporal, o 3 puntos para que se recupere de una permanente.",
+                "fila": 1
+              },
+              {
+                "id": "danzante_del_filo_progresion_i2",
+                "titulo": "Revitalización rápida",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Progresión 2 o más",
+                "texto": "Cuando usas Revitalizar, recuperas una cantidad de salud igual a 1d6 + tu modificador de Progresión. Mientras tengas Investidura, tú y los objetivos de Regeneración podréis añadir tu modificador de Progresión a las tiradas de lesión.",
+                "fila": 2
+              },
+              {
+                "id": "danzante_del_filo_progresion_i3",
+                "titulo": "Regeneración extendida",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tus infusiones de Regeneración solo gastan 1 punto de Investidura durante un número de rondas igual a tus grados en Progresión.",
+                "fila": 3
+              },
+              {
+                "id": "danzante_del_filo_progresion_i4",
+                "titulo": "Desde el abismo",
+                "accion": ">>>",
+                "tipoAccion": "3 acciones",
+                "prerrequisito": "Progresión 3 o más",
+                "texto": "Gasta 3 puntos de Investidura para devolver a la vida a un personaje dispuesto, que haya muerto durante el último minuto.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "danzante_del_filo_progresion_d1",
+                "titulo": "Crecimiento explosivo",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gasta 1 punto de Investidura para hacer que en una zona crezcan plantas de manera inmediata. Haz un ataque de Progresión contra Física de los personajes que elijas y tira 2d4 de daño por golpe o laceración.",
+                "fila": 1
+              },
+              {
+                "id": "danzante_del_filo_progresion_d2",
+                "titulo": "Crecimiento desmesurado",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando infundes Crecimiento en una planta, haz una prueba de Progresión (CD 15) para hacer que crezca muy por encima de los límites de tamaño y fortaleza de su especie.",
+                "fila": 2
+              },
+              {
+                "id": "danzante_del_filo_progresion_d3",
+                "titulo": "Progresión fiable",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Progresión 2 o más",
+                "texto": "Cuando hagas una tirada de Progresión, podrás hacer que el resultado sea igual a tus grados en Progresión.",
+                "fila": 3
+              },
+              {
+                "id": "danzante_del_filo_progresion_d4",
+                "titulo": "Fuente de vida",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Te cuesta una > menos usar la Progresión y sus talentos.",
+                "fila": 4
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [
+        {
+          "id": "danzante_del_filo_vinculo_union",
+          "especialidad": "danzante_del_filo_vinculo",
+          "entreColumnas": true,
+          "fila": 4
+        }
+      ],
+      "conexiones": [
+        [
+          "danzante_del_filo_principal",
+          "danzante_del_filo_vinculo"
+        ],
+        [
+          "danzante_del_filo_vinculo",
+          "danzante_del_filo_vinculo_i1"
+        ],
+        [
+          "danzante_del_filo_vinculo",
+          "danzante_del_filo_vinculo_d1"
+        ],
+        [
+          "danzante_del_filo_vinculo_i1",
+          "danzante_del_filo_vinculo_i2"
+        ],
+        [
+          "danzante_del_filo_vinculo_i2",
+          "danzante_del_filo_vinculo_i3"
+        ],
+        [
+          "danzante_del_filo_vinculo_i2",
+          "danzante_del_filo_vinculo_union"
+        ],
+        [
+          "danzante_del_filo_vinculo_union",
+          "danzante_del_filo_vinculo_i4"
+        ],
+        [
+          "danzante_del_filo_vinculo_union",
+          "danzante_del_filo_vinculo_d4"
+        ],
+        [
+          "danzante_del_filo_vinculo_d1",
+          "danzante_del_filo_vinculo_d2"
+        ],
+        [
+          "danzante_del_filo_vinculo_d2",
+          "danzante_del_filo_vinculo_d3"
+        ],
+        [
+          "danzante_del_filo_principal",
+          "danzante_del_filo_abrasion"
+        ],
+        [
+          "danzante_del_filo_abrasion",
+          "danzante_del_filo_abrasion_i1"
+        ],
+        [
+          "danzante_del_filo_abrasion",
+          "danzante_del_filo_abrasion_d1"
+        ],
+        [
+          "danzante_del_filo_abrasion_i1",
+          "danzante_del_filo_abrasion_i2"
+        ],
+        [
+          "danzante_del_filo_abrasion_i2",
+          "danzante_del_filo_abrasion_i3"
+        ],
+        [
+          "danzante_del_filo_abrasion_i3",
+          "danzante_del_filo_abrasion_i4"
+        ],
+        [
+          "danzante_del_filo_abrasion_i3",
+          "danzante_del_filo_abrasion_d4"
+        ],
+        [
+          "danzante_del_filo_abrasion_d1",
+          "danzante_del_filo_abrasion_d2"
+        ],
+        [
+          "danzante_del_filo_abrasion_d1",
+          "danzante_del_filo_abrasion_d3"
+        ],
+        [
+          "danzante_del_filo_abrasion_d3",
+          "danzante_del_filo_abrasion_d4"
+        ],
+        [
+          "danzante_del_filo_principal",
+          "danzante_del_filo_progresion"
+        ],
+        [
+          "danzante_del_filo_progresion",
+          "danzante_del_filo_progresion_i1"
+        ],
+        [
+          "danzante_del_filo_progresion",
+          "danzante_del_filo_progresion_d1"
+        ],
+        [
+          "danzante_del_filo_progresion_i1",
+          "danzante_del_filo_progresion_i2"
+        ],
+        [
+          "danzante_del_filo_progresion_i2",
+          "danzante_del_filo_progresion_i3"
+        ],
+        [
+          "danzante_del_filo_progresion_i3",
+          "danzante_del_filo_progresion_i4"
+        ],
+        [
+          "danzante_del_filo_progresion_i3",
+          "danzante_del_filo_progresion_d4"
+        ],
+        [
+          "danzante_del_filo_progresion_d1",
+          "danzante_del_filo_progresion_d2"
+        ],
+        [
+          "danzante_del_filo_progresion_d2",
+          "danzante_del_filo_progresion_d3"
+        ],
+        [
+          "danzante_del_filo_progresion_d3",
+          "danzante_del_filo_progresion_d4"
+        ]
+      ]
+    },
+    {
+      "id": "escultor_de_voluntad",
+      "nombre": "Escultor de Voluntad",
+      "tipo": "Camino Radiante",
+      "imagen": "Banners/escultor_de_voluntad.png",
+      "fotos": [
+        "20261221_223132.jpg",
+        "20261221_223145.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "escultor_de_voluntad_principal",
+        "titulo": "Primer Ideal (principal de Escultor de Voluntad)",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": "nivel 2 o más",
+        "texto": "Obtienes valor de Investidura y las acciones Absorber luz tormentosa, Aumentar y Revitalizar. Cuando completas la meta “Pronunciar el Primer Ideal” obtienes las habilidades Cohesión y Transportación."
+      },
+      "especialidades": [
+        {
+          "id": "escultor_de_voluntad_vinculo",
+          "nombre": "Vínculo con lumispren",
+          "tipo": "vínculo",
+          "foto": "20261221_223132.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "escultor_de_voluntad_vinculo_i1",
+                "titulo": "Segundo Ideal (Escultor de Voluntad)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 4 o más; pronunciar el Primer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Segundo Ideal” quedas Empoderado y puedes usar Aumentar como ▷ sin gastar Investidura.",
+                "fila": 1
+              },
+              {
+                "id": "escultor_de_voluntad_vinculo_i2",
+                "titulo": "Tercer Ideal (Escultor de Voluntad)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 8 o más; pronunciar el Segundo Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Tercer Ideal” quedas Empoderado y puedes manifestar tu spren como una hoja esquirlada Radiante.",
+                "fila": 2
+              },
+              {
+                "id": "escultor_de_voluntad_vinculo_i3",
+                "titulo": "Cuarto Ideal (Escultor de Voluntad)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 13 o más; pronunciar el Tercer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Cuarto Ideal” quedas Empoderado y puedes manifestar una armadura esquirlada Radiante.",
+                "fila": 3
+              },
+              {
+                "id": "escultor_de_voluntad_vinculo_i4",
+                "titulo": "Vínculo estrechado",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "El alcance de tu vínculo spren aumenta a 30 metros, y asignar una tarea a tu spren te cuesta 1 punto de concentración menos.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "escultor_de_voluntad_vinculo_d1",
+                "titulo": "Cohesión espiritual",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Elige aliados hasta tu Ideal actual para que pasen a estar Resueltos. Las [Oportunidad] de ese estado aumentan las Defensas cognitiva y espiritual de dichos aliados en 2.",
+                "fila": 1
+              },
+              {
+                "id": "escultor_de_voluntad_vinculo_d2",
+                "titulo": "Investido",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu Investidura máxima aumenta en tu rango.",
+                "fila": 2
+              },
+              {
+                "id": "escultor_de_voluntad_vinculo_d3",
+                "titulo": "Regeneración de heridas",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando usas Revitalizar, gasta 2 puntos de Investidura para recuperarte de una lesión temporal, o 3 puntos para recuperarte de una permanente.",
+                "fila": 3
+              },
+              {
+                "id": "escultor_de_voluntad_vinculo_d4",
+                "titulo": "Adoptar escudero (Escultor de Voluntad)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "Puedes elegir un escudero, otorgándole una de tus potencias o ambas. También puede Absorber luz tormentosa, Aumentar y Revitalizar. Puedes tener tantos escuderos como tu número de Ideal actual.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "escultor_de_voluntad_cohesion",
+          "nombre": "Cohesión",
+          "tipo": "potencia",
+          "foto": "20261221_223145.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "escultor_de_voluntad_cohesion_i1",
+                "titulo": "Lanza de piedra",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gasta 1 punto de Investidura para realizar un ataque a distancia de Cohesión contra Física de un objetivo situado a 18 metros o menos, tira 2d4 de daño por golpe.",
+                "fila": 1
+              },
+              {
+                "id": "escultor_de_voluntad_cohesion_i2",
+                "titulo": "Socavón",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Gastas 1 punto de Investidura y realizas una prueba de Cohesión contra Cognitiva de los objetivos que eliges que se encuentran sobre un suelo de piedra. Si la superas, el objetivo se hunde en el suelo y queda Inmovilizado.",
+                "fila": 2
+              },
+              {
+                "id": "escultor_de_voluntad_cohesion_i3",
+                "titulo": "A través de la piedra",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Usas tus potencias y sus talentos como si tu cercanía fuera de 6 metros.",
+                "fila": 3
+              },
+              {
+                "id": "escultor_de_voluntad_cohesion_i4",
+                "titulo": "Cohesión suelta",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Cohesión 4 o más",
+                "texto": "Usas Cohesión sobre cualquier material sólido que no está vivo, Investido, o infuso con luz tormentosa.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "escultor_de_voluntad_cohesion_d1",
+                "titulo": "Recuerdos de piedra",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gasta 1 punto de Investidura para comunicarte con piedra que estés tocando. Si requiere interpretación, haz una prueba de Cohesión (CD determinada por la DJ).",
+                "fila": 1
+              },
+              {
+                "id": "escultor_de_voluntad_cohesion_d2",
+                "titulo": "Excavar túnel",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Gastas 1 punto de Investidura para moverte a través de la piedra como si fuera terreno difícil, dejando un túnel de 1,5 metros detrás de ti.",
+                "fila": 2
+              },
+              {
+                "id": "escultor_de_voluntad_cohesion_d3",
+                "titulo": "Escultura de piedra verdadera",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Cohesión 2 o más",
+                "texto": "Esculpes piedra profusa y detalladamente sin gastar acciones ni tiempo adicional.",
+                "fila": 3
+              },
+              {
+                "id": "escultor_de_voluntad_cohesion_d4",
+                "titulo": "Tierra fluida",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Después de usar Cohesión, esculpes la piedra bajo tus pies y te propulsas en cualquier dirección hasta 1,5 metros x tus grados en Cohesión.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "escultor_de_voluntad_transportacion",
+          "nombre": "Transportación",
+          "tipo": "potencia",
+          "foto": "20261221_223145.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "escultor_de_voluntad_transportacion_i1",
+                "titulo": "Previsión cognitiva",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Puedes detectar cosas en el Reino Cognitivo hasta una distancia igual al triple del alcance de tu vínculo spren. Mientras tengas Investidura, podrás identificar el norte y la dirección al asentamiento más cercano.",
+                "fila": 1
+              },
+              {
+                "id": "escultor_de_voluntad_transportacion_i2",
+                "titulo": "Visión cognitiva",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando usas Transportación para asomarte al Reino Cognitivo, puedes averiguar las intenciones de un enemigo con una prueba de Transportación contra Cognitiva, y obtener información rápidamente acerca de tu entorno inmediato.",
+                "fila": 2
+              },
+              {
+                "id": "escultor_de_voluntad_transportacion_i3",
+                "titulo": "Transportación compartida",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Transportación 4 o más",
+                "texto": "Cuando te transportas a ti mismo, gasta 1 o más puntos de Investidura para llevar contigo a esa misma cantidad de personajes.",
+                "fila": 3
+              },
+              {
+                "id": "escultor_de_voluntad_transportacion_i4",
+                "titulo": "Puerta de lo otro",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Cuarto Ideal",
+                "texto": "Te transportas a ti mismo y hasta a diez compañeros a una Puerta Jurada o una perpendicularidad permanente que has visitado con anterioridad.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "escultor_de_voluntad_transportacion_d1",
+                "titulo": "Evasión entre reinos",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "pronunciar el Segundo Ideal",
+                "texto": "Antes de sufrir el impacto de un ataque, gasta 1 punto de Investidura y haz una prueba de Transportación (CD igual al ataque). Si fracasas, el ataque hace un rasguño. Si la superas, el ataque falla.",
+                "fila": 1
+              },
+              {
+                "id": "escultor_de_voluntad_transportacion_d2",
+                "titulo": "Paso entre reinos",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Haz una prueba de Transportación (CD 15) y gasta 2 puntos de Investidura para transportarte a un espacio dentro del alcance de tu vínculo spren.",
+                "fila": 2
+              },
+              {
+                "id": "escultor_de_voluntad_transportacion_d3",
+                "titulo": "Nominar lo otro",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "Gasta 1 punto de Investidura para transportarte a ti mismo del Reino Físico al Cognitivo, o haz una prueba de Transportación (CD 20) y gasta 2 puntos de Investidura para transportarte del Reino Cognitivo al Físico.",
+                "fila": 3
+              },
+              {
+                "id": "escultor_de_voluntad_transportacion_d4",
+                "titulo": "Caminareinos",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando haces pruebas de Transportación para un talento, tienes éxito automáticamente.",
+                "fila": 4
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [
+        {
+          "id": "escultor_de_voluntad_vinculo_union",
+          "especialidad": "escultor_de_voluntad_vinculo",
+          "entreColumnas": true,
+          "fila": 4
+        }
+      ],
+      "conexiones": [
+        [
+          "escultor_de_voluntad_principal",
+          "escultor_de_voluntad_vinculo"
+        ],
+        [
+          "escultor_de_voluntad_vinculo",
+          "escultor_de_voluntad_vinculo_i1"
+        ],
+        [
+          "escultor_de_voluntad_vinculo",
+          "escultor_de_voluntad_vinculo_d1"
+        ],
+        [
+          "escultor_de_voluntad_vinculo_i1",
+          "escultor_de_voluntad_vinculo_i2"
+        ],
+        [
+          "escultor_de_voluntad_vinculo_i2",
+          "escultor_de_voluntad_vinculo_i3"
+        ],
+        [
+          "escultor_de_voluntad_vinculo_i2",
+          "escultor_de_voluntad_vinculo_union"
+        ],
+        [
+          "escultor_de_voluntad_vinculo_union",
+          "escultor_de_voluntad_vinculo_i4"
+        ],
+        [
+          "escultor_de_voluntad_vinculo_union",
+          "escultor_de_voluntad_vinculo_d4"
+        ],
+        [
+          "escultor_de_voluntad_vinculo_d1",
+          "escultor_de_voluntad_vinculo_d2"
+        ],
+        [
+          "escultor_de_voluntad_vinculo_d2",
+          "escultor_de_voluntad_vinculo_d3"
+        ],
+        [
+          "escultor_de_voluntad_principal",
+          "escultor_de_voluntad_cohesion"
+        ],
+        [
+          "escultor_de_voluntad_cohesion",
+          "escultor_de_voluntad_cohesion_i1"
+        ],
+        [
+          "escultor_de_voluntad_cohesion",
+          "escultor_de_voluntad_cohesion_d1"
+        ],
+        [
+          "escultor_de_voluntad_cohesion_i1",
+          "escultor_de_voluntad_cohesion_i2"
+        ],
+        [
+          "escultor_de_voluntad_cohesion_i2",
+          "escultor_de_voluntad_cohesion_i3"
+        ],
+        [
+          "escultor_de_voluntad_cohesion_i3",
+          "escultor_de_voluntad_cohesion_i4"
+        ],
+        [
+          "escultor_de_voluntad_cohesion_i2",
+          "escultor_de_voluntad_cohesion_d2"
+        ],
+        [
+          "escultor_de_voluntad_cohesion_d2",
+          "escultor_de_voluntad_cohesion_d3"
+        ],
+        [
+          "escultor_de_voluntad_cohesion_d3",
+          "escultor_de_voluntad_cohesion_d4"
+        ],
+        [
+          "escultor_de_voluntad_principal",
+          "escultor_de_voluntad_transportacion"
+        ],
+        [
+          "escultor_de_voluntad_transportacion",
+          "escultor_de_voluntad_transportacion_i1"
+        ],
+        [
+          "escultor_de_voluntad_transportacion",
+          "escultor_de_voluntad_transportacion_d1"
+        ],
+        [
+          "escultor_de_voluntad_transportacion_i1",
+          "escultor_de_voluntad_transportacion_i2"
+        ],
+        [
+          "escultor_de_voluntad_transportacion_d1",
+          "escultor_de_voluntad_transportacion_d2"
+        ],
+        [
+          "escultor_de_voluntad_transportacion_d2",
+          "escultor_de_voluntad_transportacion_d3"
+        ],
+        [
+          "escultor_de_voluntad_transportacion_d3",
+          "escultor_de_voluntad_transportacion_i3"
+        ],
+        [
+          "escultor_de_voluntad_transportacion_i3",
+          "escultor_de_voluntad_transportacion_i4"
+        ],
+        [
+          "escultor_de_voluntad_transportacion_d3",
+          "escultor_de_voluntad_transportacion_d4"
+        ]
+      ]
+    },
+    {
+      "id": "nominador_de_lo_otro",
+      "nombre": "Nominador de lo Otro",
+      "tipo": "Camino Radiante",
+      "imagen": "Banners/nominador_de_lo_otro.png",
+      "fotos": [
+        "20261221_223245.jpg",
+        "20261221_223256.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "nominador_de_lo_otro_principal",
+        "titulo": "Primer Ideal (principal de Nominador de lo Otro)",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": "nivel 2 o más",
+        "texto": "Obtienes valor de Investidura y las acciones Absorber luz tormentosa, Aumentar y Revitalizar. Cuando completas la meta “Pronunciar el Primer Ideal” obtienes las habilidades Transformación y Transportación."
+      },
+      "especialidades": [
+        {
+          "id": "nominador_de_lo_otro_vinculo",
+          "nombre": "Vínculo de tintaspren",
+          "tipo": "vínculo",
+          "foto": "20261221_223245.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "nominador_de_lo_otro_vinculo_i1",
+                "titulo": "Segundo Ideal (Nominador de lo Otro)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 4 o más; pronunciar el Primer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Segundo Ideal” quedas Empoderado y puedes usar Aumentar como ▷ sin gastar Investidura.",
+                "fila": 1
+              },
+              {
+                "id": "nominador_de_lo_otro_vinculo_i2",
+                "titulo": "Tercer Ideal (Nominador de lo Otro)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 8 o más; pronunciar el Segundo Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Tercer Ideal” quedas Empoderado y puedes manifestar tu spren como una hoja esquirlada Radiante.",
+                "fila": 2
+              },
+              {
+                "id": "nominador_de_lo_otro_vinculo_i3",
+                "titulo": "Cuarto Ideal (Nominador de lo Otro)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 13 o más; pronunciar el Tercer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Cuarto Ideal” quedas Empoderado y puedes manifestar una armadura esquirlada Radiante.",
+                "fila": 3
+              },
+              {
+                "id": "nominador_de_lo_otro_vinculo_i4",
+                "titulo": "Vínculo estrechado",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "El alcance de tu vínculo spren aumenta a 30 metros, y asignar una tarea a tu spren te cuesta 1 punto de concentración menos.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "nominador_de_lo_otro_vinculo_d1",
+                "titulo": "Sagacidad del Nominador de lo Otro",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Transformación 2 o más; Transportación 2 o más; pronunciar el Primer Ideal",
+                "texto": "Mientras tienes Investidura, obtienes una ventaja en las reacciones, pruebas de Deducción y pruebas para fisgar entre reinos.",
+                "fila": 1
+              },
+              {
+                "id": "nominador_de_lo_otro_vinculo_d2",
+                "titulo": "Investido",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu Investidura máxima aumenta en tu rango.",
+                "fila": 2
+              },
+              {
+                "id": "nominador_de_lo_otro_vinculo_d3",
+                "titulo": "Regeneración de heridas",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando usas Revitalizar, gasta 2 puntos de Investidura para recuperarte de una lesión temporal, o 3 puntos para recuperarte de una permanente.",
+                "fila": 3
+              },
+              {
+                "id": "nominador_de_lo_otro_vinculo_d4",
+                "titulo": "Adoptar escudero (Nominador de lo Otro)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "Puedes elegir un escudero, otorgándole una de tus potencias o ambas. También puede Absorber luz tormentosa, Aumentar y Revitalizar. Puedes tener tantos escuderos como tu número de Ideal actual.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "nominador_de_lo_otro_transformacion",
+          "nombre": "Transformación",
+          "tipo": "potencia",
+          "foto": "20261221_223256.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "nominador_de_lo_otro_transformacion_i1",
+                "titulo": "Defensa moldeadora de almas",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Antes de que tú o un aliado sufra el impacto de un proyectil, gasta 1 punto de Investidura para realizar una prueba de Transformación (CD igual al ataque). Si fracasas, el proyectil hace un rasguño. Si la superas, el proyectil falla y se convierte en una Esencia.",
+                "fila": 1
+              },
+              {
+                "id": "nominador_de_lo_otro_transformacion_i2",
+                "titulo": "Parada moldeadora de almas",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Puedes usar la Defensa Moldeadora de almas contra ataques cuerpo a cuerpo.",
+                "fila": 2
+              },
+              {
+                "id": "nominador_de_lo_otro_transformacion_i3",
+                "titulo": "Potenciación distante",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Usas tus potencias y sus talentos como si tu cercanía fuera de 6 metros.",
+                "fila": 3
+              },
+              {
+                "id": "nominador_de_lo_otro_transformacion_i4",
+                "titulo": "Transformación persistente",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Transformación 2 o más",
+                "texto": "Cuando transformas objetos inanimados, tu CD máxima es 15. Además, puedes volver a intentar moldear almas, pero, si tienes éxito, debes gastar 1 punto de Investidura adicional por cada fracaso reciente al moldear almas.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "nominador_de_lo_otro_transformacion_d1",
+                "titulo": "Moldeado de almas viviente",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gastas 1 punto de Investidura y realizas un ataque cuerpo a cuerpo de Transformación contra Espiritual de un organismo vivo tirando 3d4 de daño espiritual. Si queda a 0 puntos de salud, el objetivo muere.",
+                "fila": 1
+              },
+              {
+                "id": "nominador_de_lo_otro_transformacion_d2",
+                "titulo": "Moldeado de sangre",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": null,
+                "texto": "Gastas 1 punto de Investidura y haces una prueba de Transformación (CD 15) para limpiar todo el veneno del objetivo y reducir el tiempo de recuperación de una lesión en 5 días.",
+                "fila": 2
+              },
+              {
+                "id": "nominador_de_lo_otro_transformacion_d3",
+                "titulo": "Moldeado de llamas",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Obtienes “Llama” como sexta categoría después de “Limpiar aire” (CD 30 para transformar la piedra en llama). Cuando moldees llamas, atacarás a los personajes situados a 1,5 metros o menos usando Transformación contra Física, tirando 2d4 de daño por energía.",
+                "fila": 3
+              },
+              {
+                "id": "nominador_de_lo_otro_transformacion_d4",
+                "titulo": "Transmutación expansiva",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Moldear materiales no orgánicos cuesta 2 puntos menos de Investidura.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "nominador_de_lo_otro_transportacion",
+          "nombre": "Transportación",
+          "tipo": "potencia",
+          "foto": "20261221_223256.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "nominador_de_lo_otro_transportacion_i1",
+                "titulo": "Previsión cognitiva",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Puedes detectar cosas en el Reino Cognitivo hasta una distancia igual al triple del alcance de tu vínculo spren. Mientras tengas Investidura, podrás identificar el norte y la dirección al asentamiento más cercano.",
+                "fila": 1
+              },
+              {
+                "id": "nominador_de_lo_otro_transportacion_i2",
+                "titulo": "Visión cognitiva",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando usas Transportación para asomarte al Reino Cognitivo, puedes averiguar las intenciones de un enemigo con una prueba de Transportación contra Cognitiva, y obtener información rápidamente acerca de tu entorno inmediato.",
+                "fila": 2
+              },
+              {
+                "id": "nominador_de_lo_otro_transportacion_i3",
+                "titulo": "Transportación compartida",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Transportación 4 o más",
+                "texto": "Cuando te transportas a ti mismo, gasta 1 o más puntos de Investidura para llevar contigo a esa misma cantidad de personajes.",
+                "fila": 3
+              },
+              {
+                "id": "nominador_de_lo_otro_transportacion_i4",
+                "titulo": "Puerta de lo otro",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Cuarto Ideal",
+                "texto": "Te transportas a ti mismo y hasta a diez compañeros a una Puerta Jurada o una perpendicularidad permanente que has visitado con anterioridad.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "nominador_de_lo_otro_transportacion_d1",
+                "titulo": "Evasión entre reinos",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "pronunciar el Segundo Ideal",
+                "texto": "Antes de sufrir el impacto de un ataque, gasta 1 punto de Investidura y haz una prueba de Transportación (CD igual al ataque). Si fracasas, el ataque hace un rasguño. Si la superas, el ataque falla.",
+                "fila": 1
+              },
+              {
+                "id": "nominador_de_lo_otro_transportacion_d2",
+                "titulo": "Paso entre reinos",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Haz una prueba de Transportación (CD 15) y gasta 2 puntos de Investidura para transportarte a un espacio dentro del alcance de tu vínculo spren.",
+                "fila": 2
+              },
+              {
+                "id": "nominador_de_lo_otro_transportacion_d3",
+                "titulo": "Nominar lo otro",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "Gasta 1 punto de Investidura para transportarte a ti mismo del Reino Físico al Cognitivo, o haz una prueba de Transportación (CD 20) y gasta 2 puntos de Investidura para transportarte del Reino Cognitivo al Físico.",
+                "fila": 3
+              },
+              {
+                "id": "nominador_de_lo_otro_transportacion_d4",
+                "titulo": "Caminareinos",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando haces pruebas de Transportación para un talento, tienes éxito automáticamente.",
+                "fila": 4
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [
+        {
+          "id": "nominador_de_lo_otro_vinculo_union",
+          "especialidad": "nominador_de_lo_otro_vinculo",
+          "entreColumnas": true,
+          "fila": 4
+        }
+      ],
+      "conexiones": [
+        [
+          "nominador_de_lo_otro_principal",
+          "nominador_de_lo_otro_vinculo"
+        ],
+        [
+          "nominador_de_lo_otro_vinculo",
+          "nominador_de_lo_otro_vinculo_i1"
+        ],
+        [
+          "nominador_de_lo_otro_vinculo",
+          "nominador_de_lo_otro_vinculo_d1"
+        ],
+        [
+          "nominador_de_lo_otro_vinculo_i1",
+          "nominador_de_lo_otro_vinculo_i2"
+        ],
+        [
+          "nominador_de_lo_otro_vinculo_i2",
+          "nominador_de_lo_otro_vinculo_i3"
+        ],
+        [
+          "nominador_de_lo_otro_vinculo_i2",
+          "nominador_de_lo_otro_vinculo_union"
+        ],
+        [
+          "nominador_de_lo_otro_vinculo_union",
+          "nominador_de_lo_otro_vinculo_i4"
+        ],
+        [
+          "nominador_de_lo_otro_vinculo_union",
+          "nominador_de_lo_otro_vinculo_d4"
+        ],
+        [
+          "nominador_de_lo_otro_vinculo_d1",
+          "nominador_de_lo_otro_vinculo_d2"
+        ],
+        [
+          "nominador_de_lo_otro_vinculo_d2",
+          "nominador_de_lo_otro_vinculo_d3"
+        ],
+        [
+          "nominador_de_lo_otro_principal",
+          "nominador_de_lo_otro_transformacion"
+        ],
+        [
+          "nominador_de_lo_otro_transformacion",
+          "nominador_de_lo_otro_transformacion_i1"
+        ],
+        [
+          "nominador_de_lo_otro_transformacion",
+          "nominador_de_lo_otro_transformacion_d1"
+        ],
+        [
+          "nominador_de_lo_otro_transformacion_i1",
+          "nominador_de_lo_otro_transformacion_i2"
+        ],
+        [
+          "nominador_de_lo_otro_transformacion_i2",
+          "nominador_de_lo_otro_transformacion_i3"
+        ],
+        [
+          "nominador_de_lo_otro_transformacion_i3",
+          "nominador_de_lo_otro_transformacion_i4"
+        ],
+        [
+          "nominador_de_lo_otro_transformacion_i2",
+          "nominador_de_lo_otro_transformacion_d3"
+        ],
+        [
+          "nominador_de_lo_otro_transformacion_d1",
+          "nominador_de_lo_otro_transformacion_d2"
+        ],
+        [
+          "nominador_de_lo_otro_transformacion_d3",
+          "nominador_de_lo_otro_transformacion_d4"
+        ],
+        [
+          "nominador_de_lo_otro_principal",
+          "nominador_de_lo_otro_transportacion"
+        ],
+        [
+          "nominador_de_lo_otro_transportacion",
+          "nominador_de_lo_otro_transportacion_i1"
+        ],
+        [
+          "nominador_de_lo_otro_transportacion",
+          "nominador_de_lo_otro_transportacion_d1"
+        ],
+        [
+          "nominador_de_lo_otro_transportacion_i1",
+          "nominador_de_lo_otro_transportacion_i2"
+        ],
+        [
+          "nominador_de_lo_otro_transportacion_d1",
+          "nominador_de_lo_otro_transportacion_d2"
+        ],
+        [
+          "nominador_de_lo_otro_transportacion_d2",
+          "nominador_de_lo_otro_transportacion_d3"
+        ],
+        [
+          "nominador_de_lo_otro_transportacion_d3",
+          "nominador_de_lo_otro_transportacion_i3"
+        ],
+        [
+          "nominador_de_lo_otro_transportacion_i3",
+          "nominador_de_lo_otro_transportacion_i4"
+        ],
+        [
+          "nominador_de_lo_otro_transportacion_d3",
+          "nominador_de_lo_otro_transportacion_d4"
+        ]
+      ]
+    },
+    {
+      "id": "portador_del_polvo",
+      "nombre": "Portador del Polvo",
+      "tipo": "Camino Radiante",
+      "imagen": "Banners/portador_del_polvo.png",
+      "fotos": [
+        "20261221_223346.jpg",
+        "20261221_223408.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "portador_del_polvo_principal",
+        "titulo": "Primer Ideal (principal de Portador del Polvo)",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": "nivel 2 o más",
+        "texto": "Obtienes valor de Investidura y las acciones Absorber luz tormentosa, Aumentar y Revitalizar. Cuando completas la meta “Pronunciar el Primer Ideal” obtienes las habilidades Abrasión y División."
+      },
+      "especialidades": [
+        {
+          "id": "portador_del_polvo_vinculo",
+          "nombre": "Vínculo con cenizaspren",
+          "tipo": "vínculo",
+          "foto": "20261221_223346.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "portador_del_polvo_vinculo_i1",
+                "titulo": "Segundo Ideal (Portador del Polvo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 4 o más; pronunciar el Primer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Segundo Ideal” quedas Empoderado y puedes usar Aumentar como ▷ sin gastar Investidura.",
+                "fila": 1
+              },
+              {
+                "id": "portador_del_polvo_vinculo_i2",
+                "titulo": "Tercer Ideal (Portador del Polvo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 8 o más; pronunciar el Segundo Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Tercer Ideal” quedas Empoderado y puedes manifestar tu spren como una hoja esquirlada Radiante.",
+                "fila": 2
+              },
+              {
+                "id": "portador_del_polvo_vinculo_i3",
+                "titulo": "Cuarto Ideal (Portador del Polvo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 13 o más; pronunciar el Tercer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Cuarto Ideal” quedas Empoderado y puedes manifestar una armadura esquirlada Radiante.",
+                "fila": 3
+              },
+              {
+                "id": "portador_del_polvo_vinculo_i4",
+                "titulo": "Vínculo estrechado",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "El alcance de tu vínculo spren aumenta a 30 metros, y asignar una tarea a tu spren te cuesta 1 punto de concentración menos.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "portador_del_polvo_vinculo_d1",
+                "titulo": "Tormenta de polvo abrasadora",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gastas Investidura para levantar una oscura nube de polvo a medida que usas Moverse. Los enemigos del interior de esta nube sufren una cantidad de daño adicional igual a tus grados en Disciplina.",
+                "fila": 1
+              },
+              {
+                "id": "portador_del_polvo_vinculo_d2",
+                "titulo": "Investido",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu Investidura máxima aumenta en tu rango.",
+                "fila": 2
+              },
+              {
+                "id": "portador_del_polvo_vinculo_d3",
+                "titulo": "Regeneración de heridas",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando usas Revitalizar, gasta 2 puntos de Investidura para recuperarte de una lesión temporal, o 3 puntos para recuperarte de una permanente.",
+                "fila": 3
+              },
+              {
+                "id": "portador_del_polvo_vinculo_d4",
+                "titulo": "Adoptar escudero (Portador del Polvo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "Puedes elegir un escudero, otorgándole una de tus potencias o ambas. También puede Absorber luz tormentosa, Aumentar y Revitalizar. Puedes tener tantos escuderos como tu número de Ideal actual.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "portador_del_polvo_abrasion",
+          "nombre": "Abrasión",
+          "tipo": "potencia",
+          "foto": "20261221_223408.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "portador_del_polvo_abrasion_i1",
+                "titulo": "Movimiento sin fricción",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Mientras estés infuso con Abrasión, aumenta tu movimiento en 3 e ignora Ralentizado.",
+                "fila": 1
+              },
+              {
+                "id": "portador_del_polvo_abrasion_i2",
+                "titulo": "Patinaje grácil",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando usas Patinar y su acción gratuita de Movimiento, no estás obligado a moverte en línea recta.",
+                "fila": 2
+              },
+              {
+                "id": "portador_del_polvo_abrasion_i3",
+                "titulo": "Objetivo resbaladizo",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Mientras estés infuso con Abrasión, los ataques no pueden hacerte un rasguño y las Acometidas reactivas contra ti sufren una desventaja.",
+                "fila": 3
+              },
+              {
+                "id": "portador_del_polvo_abrasion_i4",
+                "titulo": "Combatiente escurridizo",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Mientras estés infuso con Abrasión, puedes interrumpir una acción de Moverse con otras acciones. Infliges daño adicional si atacas cuando te estás moviendo.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "portador_del_polvo_abrasion_d1",
+                "titulo": "Abrasión inversa",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Puedes aumentar la fricción de un objeto o zona, cancelando el terreno difícil y otorgando una ventaja para interactuar con él.",
+                "fila": 1
+              },
+              {
+                "id": "portador_del_polvo_abrasion_d2",
+                "titulo": "Reclamación de luz tormentosa",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": null,
+                "texto": "Al inicio de tu turno, puedes poner fin a cualquier número de infusiones para recuperar su Investidura restante.",
+                "fila": 2
+              },
+              {
+                "id": "portador_del_polvo_abrasion_d3",
+                "titulo": "Potenciación distante",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Usas tus potencias y sus talentos como si tu cercanía fuera de 6 metros.",
+                "fila": 3
+              },
+              {
+                "id": "portador_del_polvo_abrasion_d4",
+                "titulo": "Patinaje fluido",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Mientras tienes Investidura, estás infuso con Abrasión y Patinar te cuesta 1 punto menos de concentración.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "portador_del_polvo_division",
+          "nombre": "División",
+          "tipo": "potencia",
+          "foto": "20261221_223408.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "portador_del_polvo_division_i1",
+                "titulo": "Deterioro corporal",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Cuando impactas con un ataque de División, puedes gastar [Oportunidad] para hacer que un objetivo de ese ataque sufra una lesión.",
+                "fila": 1
+              },
+              {
+                "id": "portador_del_polvo_division_i2",
+                "titulo": "División inflamable",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando usas División, gasta 1 o más puntos de Investidura para prender fuego al espacio del objetivo, infligiendo una cantidad daño permanente igual a tu modificador de División.",
+                "fila": 2
+              },
+              {
+                "id": "portador_del_polvo_division_i3",
+                "titulo": "Ráfaga de llamas",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": null,
+                "texto": "Gastas 3 puntos de Investidura para realizar un ataque de División contra Física que afecta a todos los objetivos situados en una zona de hasta un tamaño mayor del normal.",
+                "fila": 3
+              },
+              {
+                "id": "portador_del_polvo_division_i4",
+                "titulo": "División devastadora",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando tiras por daño con División, tira un dado de daño adicional.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "portador_del_polvo_division_d1",
+                "titulo": "Fuga erosionada",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gasta 1 o más puntos de Investidura para poner fin a la misma cantidad de efectos que estén provocando los estados Retenido o Inmovilizado.",
+                "fila": 1
+              },
+              {
+                "id": "portador_del_polvo_division_d2",
+                "titulo": "Mandar chispas",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando hay una superficie sólida entre tu objetivo y tú, usa División como si tu cercanía fuera de 6 metros.",
+                "fila": 2
+              },
+              {
+                "id": "portador_del_polvo_division_d3",
+                "titulo": "Chispa ineludible",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "El alcance de Mandar chispas aumenta al de tu vínculo spren. No necesitas línea de efecto cuando puedes sentir a tu objetivo y este no puede usar Prevenirse contra tu División.",
+                "fila": 3
+              },
+              {
+                "id": "portador_del_polvo_division_d4",
+                "titulo": "Entropía desatada",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Usar la habilidad División te cuesta una > menos. La CD de División bajo presión se reduce en 5.",
+                "fila": 4
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [
+        {
+          "id": "portador_del_polvo_vinculo_union",
+          "especialidad": "portador_del_polvo_vinculo",
+          "entreColumnas": true,
+          "fila": 4
+        }
+      ],
+      "conexiones": [
+        [
+          "portador_del_polvo_principal",
+          "portador_del_polvo_vinculo"
+        ],
+        [
+          "portador_del_polvo_vinculo",
+          "portador_del_polvo_vinculo_i1"
+        ],
+        [
+          "portador_del_polvo_vinculo",
+          "portador_del_polvo_vinculo_d1"
+        ],
+        [
+          "portador_del_polvo_vinculo_i1",
+          "portador_del_polvo_vinculo_i2"
+        ],
+        [
+          "portador_del_polvo_vinculo_i2",
+          "portador_del_polvo_vinculo_i3"
+        ],
+        [
+          "portador_del_polvo_vinculo_i2",
+          "portador_del_polvo_vinculo_union"
+        ],
+        [
+          "portador_del_polvo_vinculo_union",
+          "portador_del_polvo_vinculo_i4"
+        ],
+        [
+          "portador_del_polvo_vinculo_union",
+          "portador_del_polvo_vinculo_d4"
+        ],
+        [
+          "portador_del_polvo_vinculo_d1",
+          "portador_del_polvo_vinculo_d2"
+        ],
+        [
+          "portador_del_polvo_vinculo_d2",
+          "portador_del_polvo_vinculo_d3"
+        ],
+        [
+          "portador_del_polvo_principal",
+          "portador_del_polvo_abrasion"
+        ],
+        [
+          "portador_del_polvo_abrasion",
+          "portador_del_polvo_abrasion_i1"
+        ],
+        [
+          "portador_del_polvo_abrasion",
+          "portador_del_polvo_abrasion_d1"
+        ],
+        [
+          "portador_del_polvo_abrasion_i1",
+          "portador_del_polvo_abrasion_i2"
+        ],
+        [
+          "portador_del_polvo_abrasion_i2",
+          "portador_del_polvo_abrasion_i3"
+        ],
+        [
+          "portador_del_polvo_abrasion_i3",
+          "portador_del_polvo_abrasion_i4"
+        ],
+        [
+          "portador_del_polvo_abrasion_i3",
+          "portador_del_polvo_abrasion_d4"
+        ],
+        [
+          "portador_del_polvo_abrasion_d1",
+          "portador_del_polvo_abrasion_d2"
+        ],
+        [
+          "portador_del_polvo_abrasion_d1",
+          "portador_del_polvo_abrasion_d3"
+        ],
+        [
+          "portador_del_polvo_abrasion_d3",
+          "portador_del_polvo_abrasion_d4"
+        ],
+        [
+          "portador_del_polvo_principal",
+          "portador_del_polvo_division"
+        ],
+        [
+          "portador_del_polvo_division",
+          "portador_del_polvo_division_i1"
+        ],
+        [
+          "portador_del_polvo_division",
+          "portador_del_polvo_division_d1"
+        ],
+        [
+          "portador_del_polvo_division_i1",
+          "portador_del_polvo_division_i2"
+        ],
+        [
+          "portador_del_polvo_division_i2",
+          "portador_del_polvo_division_i3"
+        ],
+        [
+          "portador_del_polvo_division_i3",
+          "portador_del_polvo_division_i4"
+        ],
+        [
+          "portador_del_polvo_division_i1",
+          "portador_del_polvo_division_d2"
+        ],
+        [
+          "portador_del_polvo_division_i3",
+          "portador_del_polvo_division_d4"
+        ],
+        [
+          "portador_del_polvo_division_d1",
+          "portador_del_polvo_division_d2"
+        ],
+        [
+          "portador_del_polvo_division_d2",
+          "portador_del_polvo_division_d3"
+        ],
+        [
+          "portador_del_polvo_division_d3",
+          "portador_del_polvo_division_d4"
+        ]
+      ]
+    },
+    {
+      "id": "rompedor_del_cielo",
+      "nombre": "Rompedor del Cielo",
+      "tipo": "Camino Radiante",
+      "imagen": "Banners/rompedor_del_cielo.png",
+      "fotos": [
+        "20261221_223440.jpg",
+        "20261221_223456.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "rompedor_del_cielo_principal",
+        "titulo": "Primer Ideal (principal de Rompedor del Cielo)",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": "nivel 2 o más",
+        "texto": "Obtienes valor de Investidura y las acciones Absorber luz tormentosa, Aumentar y Revitalizar. Cuando completas la meta “Pronunciar el Primer Ideal” obtienes las habilidades División y Gravitación."
+      },
+      "especialidades": [
+        {
+          "id": "rompedor_del_cielo_vinculo",
+          "nombre": "Vínculo con altospren",
+          "tipo": "vínculo",
+          "foto": "20261221_223440.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "rompedor_del_cielo_vinculo_i1",
+                "titulo": "Segundo Ideal (Rompedor del Cielo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 4 o más; pronunciar el Primer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Segundo Ideal” quedas Empoderado y puedes usar Aumentar como ▷ sin gastar Investidura.",
+                "fila": 1
+              },
+              {
+                "id": "rompedor_del_cielo_vinculo_i2",
+                "titulo": "Tercer Ideal (Rompedor del Cielo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 8 o más; pronunciar el Segundo Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Tercer Ideal” quedas Empoderado y puedes manifestar tu spren como una hoja esquirlada Radiante.",
+                "fila": 2
+              },
+              {
+                "id": "rompedor_del_cielo_vinculo_i3",
+                "titulo": "Cuarto Ideal (Rompedor del Cielo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 13 o más; pronunciar el Tercer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Cuarto Ideal” quedas Empoderado y puedes manifestar una armadura esquirlada Radiante.",
+                "fila": 3
+              },
+              {
+                "id": "rompedor_del_cielo_vinculo_i4",
+                "titulo": "Vínculo estrechado",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "El alcance de tu vínculo spren aumenta a 30 metros, y asignar una tarea a tu spren te cuesta 1 punto de concentración menos.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "rompedor_del_cielo_vinculo_d1",
+                "titulo": "Destrucción desorbitada",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Después de usar Moverse con un Enlace básico, gastas 1 punto de concentración para obtener una > para División o sus talentos.",
+                "fila": 1
+              },
+              {
+                "id": "rompedor_del_cielo_vinculo_d2",
+                "titulo": "Investido",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu Investidura máxima aumenta en tu rango.",
+                "fila": 2
+              },
+              {
+                "id": "rompedor_del_cielo_vinculo_d3",
+                "titulo": "Regeneración de heridas",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando usas Revitalizar, gasta 2 puntos de Investidura para recuperarte de una lesión temporal, o 3 puntos para recuperarte de una permanente.",
+                "fila": 3
+              },
+              {
+                "id": "rompedor_del_cielo_vinculo_d4",
+                "titulo": "Adoptar escudero (Rompedor del Cielo)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "Puedes elegir un escudero, otorgándole una de tus potencias o ambas. También puede Absorber luz tormentosa, Aumentar y Revitalizar. Puedes tener tantos escuderos como tu número de Ideal actual.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "rompedor_del_cielo_division",
+          "nombre": "División",
+          "tipo": "potencia",
+          "foto": "20261221_223456.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "rompedor_del_cielo_division_i1",
+                "titulo": "Deterioro corporal",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Cuando impactas con un ataque de División, puedes gastar [Oportunidad] para hacer que un objetivo de ese ataque sufra una lesión.",
+                "fila": 1
+              },
+              {
+                "id": "rompedor_del_cielo_division_i2",
+                "titulo": "División inflamable",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando usas División, gasta 1 o más puntos de Investidura para prender fuego al espacio del objetivo, infligiendo una cantidad daño permanente igual a tu modificador de División.",
+                "fila": 2
+              },
+              {
+                "id": "rompedor_del_cielo_division_i3",
+                "titulo": "Ráfaga de llamas",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": null,
+                "texto": "Gastas 3 puntos de Investidura para realizar un ataque de División contra Física que afecta a todos los objetivos situados en una zona de hasta un tamaño mayor del normal.",
+                "fila": 3
+              },
+              {
+                "id": "rompedor_del_cielo_division_i4",
+                "titulo": "División devastadora",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando tiras por daño con División, tira un dado de daño adicional.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "rompedor_del_cielo_division_d1",
+                "titulo": "Fuga erosionada",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gasta 1 o más puntos de Investidura para poner fin a la misma cantidad de efectos que estén provocando los estados Retenido o Inmovilizado.",
+                "fila": 1
+              },
+              {
+                "id": "rompedor_del_cielo_division_d2",
+                "titulo": "Mandar chispas",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando hay una superficie sólida entre tu objetivo y tú, usa División como si tu cercanía fuera de 6 metros.",
+                "fila": 2
+              },
+              {
+                "id": "rompedor_del_cielo_division_d3",
+                "titulo": "Chispa ineludible",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "El alcance de Mandar chispas aumenta al de tu vínculo spren. No necesitas línea de efecto cuando puedes sentir a tu objetivo y este no puede usar Prevenirse contra tu División.",
+                "fila": 3
+              },
+              {
+                "id": "rompedor_del_cielo_division_d4",
+                "titulo": "Entropía desatada",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Usar la habilidad División te cuesta una > menos. La CD de División bajo presión se reduce en 5.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "rompedor_del_cielo_gravitacion",
+          "nombre": "Gravitación",
+          "tipo": "potencia",
+          "foto": "20261221_223456.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "rompedor_del_cielo_gravitacion_i1",
+                "titulo": "As del vuelo",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Vuelas hasta tu valor de gravitación, que se incrementa de manera permanente a 12 metros. Puedes gastar 1 punto de concentración para realizar un ataque con arma cuerpo a cuerpo durante este vuelo.",
+                "fila": 1
+              },
+              {
+                "id": "rompedor_del_cielo_gravitacion_i2",
+                "titulo": "Vuelo estable",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Mientras mantienes un Enlace básico sobre ti mismo, tus ataques a distancia no sufren una desventaja por estar volando ni por tener un punto de apoyo inestable.",
+                "fila": 2
+              },
+              {
+                "id": "rompedor_del_cielo_gravitacion_i3",
+                "titulo": "Vuelo en grupo",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando usas un Enlace básico fuera del combate, puedes infundir a tantos personajes adicionales como tus grados en Gravitación sin gastar Investidura adicional.",
+                "fila": 3
+              },
+              {
+                "id": "rompedor_del_cielo_gravitacion_i4",
+                "titulo": "Escuadrón aéreo",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Gravitación 3 o más",
+                "texto": "Puedes usar Vuelo en grupo en combate.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "rompedor_del_cielo_gravitacion_d1",
+                "titulo": "Impacto gravitacional",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Usas un Enlace básico para hacer que un objetivo golpee una superficie sólida, infligiendo 1d4 de daño por golpe por cada 3 metros que se ha movido. El objetivo puede Evitar peligro para reducir el daño a la mitad.",
+                "fila": 1
+              },
+              {
+                "id": "rompedor_del_cielo_gravitacion_d2",
+                "titulo": "Enlaces múltiples",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando desplazas a un personaje no dispuesto con Gravitación, puedes infundir Investidura hasta tus grados en Gravitación para prolongar el efecto.",
+                "fila": 2
+              },
+              {
+                "id": "rompedor_del_cielo_gravitacion_d3",
+                "titulo": "Disparo con Enlace",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": null,
+                "texto": "Propulsas un objeto hacia un objetivo, gastando una cantidad de Investidura igual a la distancia dividida por el valor de gravitación. Realiza un ataque de Gravitación a distancia contra Física y tira 2d4 de daño por golpe.",
+                "fila": 3
+              },
+              {
+                "id": "rompedor_del_cielo_gravitacion_d4",
+                "titulo": "Maestro de los cielos",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Mientras tengas Investidura, siempre estarás infuso con Gravitación.",
+                "fila": 4
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [
+        {
+          "id": "rompedor_del_cielo_vinculo_union",
+          "especialidad": "rompedor_del_cielo_vinculo",
+          "entreColumnas": true,
+          "fila": 4
+        }
+      ],
+      "conexiones": [
+        [
+          "rompedor_del_cielo_principal",
+          "rompedor_del_cielo_vinculo"
+        ],
+        [
+          "rompedor_del_cielo_vinculo",
+          "rompedor_del_cielo_vinculo_i1"
+        ],
+        [
+          "rompedor_del_cielo_vinculo",
+          "rompedor_del_cielo_vinculo_d1"
+        ],
+        [
+          "rompedor_del_cielo_vinculo_i1",
+          "rompedor_del_cielo_vinculo_i2"
+        ],
+        [
+          "rompedor_del_cielo_vinculo_i2",
+          "rompedor_del_cielo_vinculo_i3"
+        ],
+        [
+          "rompedor_del_cielo_vinculo_i2",
+          "rompedor_del_cielo_vinculo_union"
+        ],
+        [
+          "rompedor_del_cielo_vinculo_union",
+          "rompedor_del_cielo_vinculo_i4"
+        ],
+        [
+          "rompedor_del_cielo_vinculo_union",
+          "rompedor_del_cielo_vinculo_d4"
+        ],
+        [
+          "rompedor_del_cielo_vinculo_d1",
+          "rompedor_del_cielo_vinculo_d2"
+        ],
+        [
+          "rompedor_del_cielo_vinculo_d2",
+          "rompedor_del_cielo_vinculo_d3"
+        ],
+        [
+          "rompedor_del_cielo_principal",
+          "rompedor_del_cielo_division"
+        ],
+        [
+          "rompedor_del_cielo_division",
+          "rompedor_del_cielo_division_i1"
+        ],
+        [
+          "rompedor_del_cielo_division",
+          "rompedor_del_cielo_division_d1"
+        ],
+        [
+          "rompedor_del_cielo_division_i1",
+          "rompedor_del_cielo_division_i2"
+        ],
+        [
+          "rompedor_del_cielo_division_i2",
+          "rompedor_del_cielo_division_i3"
+        ],
+        [
+          "rompedor_del_cielo_division_i3",
+          "rompedor_del_cielo_division_i4"
+        ],
+        [
+          "rompedor_del_cielo_division_i1",
+          "rompedor_del_cielo_division_d2"
+        ],
+        [
+          "rompedor_del_cielo_division_i3",
+          "rompedor_del_cielo_division_d4"
+        ],
+        [
+          "rompedor_del_cielo_division_d1",
+          "rompedor_del_cielo_division_d2"
+        ],
+        [
+          "rompedor_del_cielo_division_d2",
+          "rompedor_del_cielo_division_d3"
+        ],
+        [
+          "rompedor_del_cielo_division_d3",
+          "rompedor_del_cielo_division_d4"
+        ],
+        [
+          "rompedor_del_cielo_principal",
+          "rompedor_del_cielo_gravitacion"
+        ],
+        [
+          "rompedor_del_cielo_gravitacion",
+          "rompedor_del_cielo_gravitacion_i1"
+        ],
+        [
+          "rompedor_del_cielo_gravitacion",
+          "rompedor_del_cielo_gravitacion_d1"
+        ],
+        [
+          "rompedor_del_cielo_gravitacion_i1",
+          "rompedor_del_cielo_gravitacion_i2"
+        ],
+        [
+          "rompedor_del_cielo_gravitacion_i2",
+          "rompedor_del_cielo_gravitacion_i3"
+        ],
+        [
+          "rompedor_del_cielo_gravitacion_i3",
+          "rompedor_del_cielo_gravitacion_i4"
+        ],
+        [
+          "rompedor_del_cielo_gravitacion_i3",
+          "rompedor_del_cielo_gravitacion_d4"
+        ],
+        [
+          "rompedor_del_cielo_gravitacion_d1",
+          "rompedor_del_cielo_gravitacion_d2"
+        ],
+        [
+          "rompedor_del_cielo_gravitacion_d1",
+          "rompedor_del_cielo_gravitacion_d3"
+        ],
+        [
+          "rompedor_del_cielo_gravitacion_d3",
+          "rompedor_del_cielo_gravitacion_d4"
+        ]
+      ]
+    },
+    {
+      "id": "tejedor_de_luz",
+      "nombre": "Tejedor de Luz",
+      "tipo": "Camino Radiante",
+      "imagen": "Banners/tejedor_de_luz.png",
+      "fotos": [
+        "20261221_223534.jpg",
+        "20261221_223550.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "tejedor_de_luz_principal",
+        "titulo": "Primer Ideal (principal de Tejedor de Luz)",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": "nivel 2 o más",
+        "texto": "Obtienes valor de Investidura y las acciones Absorber luz tormentosa, Aumentar y Revitalizar. Cuando completas la meta “Pronunciar el Primer Ideal” obtienes las habilidades Iluminación y Transformación."
+      },
+      "especialidades": [
+        {
+          "id": "tejedor_de_luz_vinculo",
+          "nombre": "Vínculo con críptico",
+          "tipo": "vínculo",
+          "foto": "20261221_223534.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "tejedor_de_luz_vinculo_i1",
+                "titulo": "Segundo Ideal (Tejedor de Luz)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 4 o más; pronunciar el Primer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Segundo Ideal” quedas Empoderado y puedes usar Aumentar como ▷ sin gastar Investidura.",
+                "fila": 1
+              },
+              {
+                "id": "tejedor_de_luz_vinculo_i2",
+                "titulo": "Tercer Ideal (Tejedor de Luz)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 8 o más; pronunciar el Segundo Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Tercer Ideal” quedas Empoderado y puedes manifestar tu spren como una hoja esquirlada Radiante.",
+                "fila": 2
+              },
+              {
+                "id": "tejedor_de_luz_vinculo_i3",
+                "titulo": "Cuarto Ideal (Tejedor de Luz)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 13 o más; pronunciar el Tercer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Cuarto Ideal” quedas Empoderado y puedes manifestar una armadura esquirlada Radiante.",
+                "fila": 3
+              },
+              {
+                "id": "tejedor_de_luz_vinculo_i4",
+                "titulo": "Vínculo estrechado",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "El alcance de tu vínculo spren aumenta a 30 metros, y asignar una tarea a tu spren te cuesta 1 punto de concentración menos.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "tejedor_de_luz_vinculo_d1",
+                "titulo": "Investido",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu Investidura máxima aumenta en tu rango.",
+                "fila": 1
+              },
+              {
+                "id": "tejedor_de_luz_vinculo_d2",
+                "titulo": "Regeneración de heridas",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando usas Revitalizar, gasta 2 puntos de Investidura para recuperarte de una lesión temporal, o 3 puntos para recuperarte de una permanente.",
+                "fila": 2
+              },
+              {
+                "id": "tejedor_de_luz_vinculo_d3",
+                "titulo": "Ilusión física",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Cuarto Ideal",
+                "texto": "Gastas Investidura para crear una ilusión física con defensas y vida. La controlas mediante > y puede realizar pruebas y atacar usando tu Iluminación.",
+                "fila": 3
+              },
+              {
+                "id": "tejedor_de_luz_vinculo_d4",
+                "titulo": "Adoptar escudero (Tejedor de Luz)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "Puedes elegir un escudero, otorgándole una de tus potencias o ambas. También puede Absorber luz tormentosa, Aumentar y Revitalizar. Puedes tener tantos escuderos como tu número de Ideal actual.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "tejedor_de_luz_iluminacion",
+          "nombre": "Iluminación",
+          "tipo": "potencia",
+          "foto": "20261221_223550.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "tejedor_de_luz_iluminacion_i1",
+                "titulo": "Ilusión distractiva",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gastas 1 punto de Investidura para tejer con luz una ilusión de ti mismo o un aliado. Hasta que un ataque falle contra su objetivo, los ataques contra dicho objetivo sufren una desventaja y no pueden hacer un rasguño.",
+                "fila": 1
+              },
+              {
+                "id": "tejedor_de_luz_iluminacion_i2",
+                "titulo": "Destello desorientador",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": null,
+                "texto": "Gasta 1 punto de Investidura para proyectar luz sobre una zona y realizar una prueba de Iluminación contra Cognitiva de cada personaje que se encuentra en dicha zona para dejarle Desorientado.",
+                "fila": 2
+              },
+              {
+                "id": "tejedor_de_luz_iluminacion_i3",
+                "titulo": "Iluminación espiritual",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Gasta 2 puntos de Investidura para hacer que un aliado esté Resuelto y Concentrado.",
+                "fila": 3
+              },
+              {
+                "id": "tejedor_de_luz_iluminacion_i4",
+                "titulo": "Verdad dolorosa",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Gasta 2 puntos de Investidura y haz una prueba de Iluminación contra Espiritual de un objetivo. Si la superas, queda Ralentizado y debe Moverse, alejándose de ti en su siguiente turno, o gastar concentración para no tener que hacerlo.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "tejedor_de_luz_iluminacion_d1",
+                "titulo": "Tejidos de luz persistentes",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Puedes infundir una ilusión en una esfera. Dicha ilusión se mueve con la esfera, gastando 1 punto de Investidura por una cantidad de rondas igual a tus grados en Iluminación.",
+                "fila": 1
+              },
+              {
+                "id": "tejedor_de_luz_iluminacion_d2",
+                "titulo": "Reclamación de luz tormentosa",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": null,
+                "texto": "Finalizas las infusiones de Iluminación dentro del alcance de tu vínculo spren y recuperas su Investidura restante.",
+                "fila": 2
+              },
+              {
+                "id": "tejedor_de_luz_iluminacion_d3",
+                "titulo": "Tejido de luz multiplicador",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Puedes tejer con luz una cantidad de ilusiones adicionales igual a tus grados en Iluminación sin gastar más Investidura.",
+                "fila": 3
+              },
+              {
+                "id": "tejedor_de_luz_iluminacion_d4",
+                "titulo": "Ilusiones infinitas",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Puedes mantener las ilusiones de manera indefinida. Mientras te quede Investidura, las infusiones de Iluminación dentro del alcance de tu vínculo spren no gastarán Investidura.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "tejedor_de_luz_transformacion",
+          "nombre": "Transformación",
+          "tipo": "potencia",
+          "foto": "20261221_223550.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "tejedor_de_luz_transformacion_i1",
+                "titulo": "Defensa moldeadora de almas",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Antes de que tú o un aliado sufra el impacto de un proyectil, gasta 1 punto de Investidura para realizar una prueba de Transformación (CD igual al ataque). Si fracasas, el proyectil hace un rasguño. Si la superas, el proyectil falla y se convierte en una Esencia.",
+                "fila": 1
+              },
+              {
+                "id": "tejedor_de_luz_transformacion_i2",
+                "titulo": "Parada moldeadora de almas",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Puedes usar la Defensa Moldeadora de almas contra ataques cuerpo a cuerpo.",
+                "fila": 2
+              },
+              {
+                "id": "tejedor_de_luz_transformacion_i3",
+                "titulo": "Potenciación distante",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Usas tus potencias y sus talentos como si tu cercanía fuera de 6 metros.",
+                "fila": 3
+              },
+              {
+                "id": "tejedor_de_luz_transformacion_i4",
+                "titulo": "Transformación persistente",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Transformación 2 o más",
+                "texto": "Cuando transformas objetos inanimados, tu CD máxima es 15. Además, puedes volver a intentar moldear almas, pero, si tienes éxito, debes gastar 1 punto de Investidura adicional por cada fracaso reciente al moldear almas.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "tejedor_de_luz_transformacion_d1",
+                "titulo": "Moldeado de almas viviente",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gastas 1 punto de Investidura y realizas un ataque cuerpo a cuerpo de Transformación contra Espiritual de un organismo vivo tirando 3d4 de daño espiritual. Si queda a 0 puntos de salud, el objetivo muere.",
+                "fila": 1
+              },
+              {
+                "id": "tejedor_de_luz_transformacion_d2",
+                "titulo": "Moldeado de sangre",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": null,
+                "texto": "Gastas 1 punto de Investidura y haces una prueba de Transformación (CD 15) para limpiar todo el veneno del objetivo y reducir el tiempo de recuperación de una lesión en 5 días.",
+                "fila": 2
+              },
+              {
+                "id": "tejedor_de_luz_transformacion_d3",
+                "titulo": "Moldeado de llamas",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Obtienes “Llama” como sexta categoría después de “Limpiar aire” (CD 30 para transformar la piedra en llama). Cuando moldees llamas, atacarás a los personajes situados a 1,5 metros o menos usando Transformación contra Física, tirando 2d4 de daño por energía.",
+                "fila": 3
+              },
+              {
+                "id": "tejedor_de_luz_transformacion_d4",
+                "titulo": "Transmutación expansiva",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Moldear materiales no orgánicos cuesta 2 puntos menos de Investidura.",
+                "fila": 4
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [
+        {
+          "id": "tejedor_de_luz_vinculo_union",
+          "especialidad": "tejedor_de_luz_vinculo",
+          "entreColumnas": true,
+          "fila": 4
+        }
+      ],
+      "conexiones": [
+        [
+          "tejedor_de_luz_principal",
+          "tejedor_de_luz_vinculo"
+        ],
+        [
+          "tejedor_de_luz_vinculo",
+          "tejedor_de_luz_vinculo_i1"
+        ],
+        [
+          "tejedor_de_luz_vinculo",
+          "tejedor_de_luz_vinculo_d1"
+        ],
+        [
+          "tejedor_de_luz_vinculo_i1",
+          "tejedor_de_luz_vinculo_i2"
+        ],
+        [
+          "tejedor_de_luz_vinculo_i2",
+          "tejedor_de_luz_vinculo_i3"
+        ],
+        [
+          "tejedor_de_luz_vinculo_i2",
+          "tejedor_de_luz_vinculo_union"
+        ],
+        [
+          "tejedor_de_luz_vinculo_union",
+          "tejedor_de_luz_vinculo_i4"
+        ],
+        [
+          "tejedor_de_luz_vinculo_union",
+          "tejedor_de_luz_vinculo_d4"
+        ],
+        [
+          "tejedor_de_luz_vinculo_d1",
+          "tejedor_de_luz_vinculo_d2"
+        ],
+        [
+          "tejedor_de_luz_vinculo_d2",
+          "tejedor_de_luz_vinculo_d3"
+        ],
+        [
+          "tejedor_de_luz_principal",
+          "tejedor_de_luz_iluminacion"
+        ],
+        [
+          "tejedor_de_luz_iluminacion",
+          "tejedor_de_luz_iluminacion_i1"
+        ],
+        [
+          "tejedor_de_luz_iluminacion",
+          "tejedor_de_luz_iluminacion_d1"
+        ],
+        [
+          "tejedor_de_luz_iluminacion_i1",
+          "tejedor_de_luz_iluminacion_i2"
+        ],
+        [
+          "tejedor_de_luz_iluminacion_i2",
+          "tejedor_de_luz_iluminacion_i3"
+        ],
+        [
+          "tejedor_de_luz_iluminacion_i3",
+          "tejedor_de_luz_iluminacion_i4"
+        ],
+        [
+          "tejedor_de_luz_iluminacion_i1",
+          "tejedor_de_luz_iluminacion_d2"
+        ],
+        [
+          "tejedor_de_luz_iluminacion_i3",
+          "tejedor_de_luz_iluminacion_d4"
+        ],
+        [
+          "tejedor_de_luz_iluminacion_d2",
+          "tejedor_de_luz_iluminacion_d3"
+        ],
+        [
+          "tejedor_de_luz_iluminacion_d3",
+          "tejedor_de_luz_iluminacion_d4"
+        ],
+        [
+          "tejedor_de_luz_principal",
+          "tejedor_de_luz_transformacion"
+        ],
+        [
+          "tejedor_de_luz_transformacion",
+          "tejedor_de_luz_transformacion_i1"
+        ],
+        [
+          "tejedor_de_luz_transformacion",
+          "tejedor_de_luz_transformacion_d1"
+        ],
+        [
+          "tejedor_de_luz_transformacion_i1",
+          "tejedor_de_luz_transformacion_i2"
+        ],
+        [
+          "tejedor_de_luz_transformacion_i2",
+          "tejedor_de_luz_transformacion_i3"
+        ],
+        [
+          "tejedor_de_luz_transformacion_i3",
+          "tejedor_de_luz_transformacion_i4"
+        ],
+        [
+          "tejedor_de_luz_transformacion_i2",
+          "tejedor_de_luz_transformacion_d3"
+        ],
+        [
+          "tejedor_de_luz_transformacion_d1",
+          "tejedor_de_luz_transformacion_d2"
+        ],
+        [
+          "tejedor_de_luz_transformacion_d3",
+          "tejedor_de_luz_transformacion_d4"
+        ]
+      ]
+    },
+    {
+      "id": "vigilante_de_la_verdad",
+      "nombre": "Vigilante de la Verdad",
+      "tipo": "Camino Radiante",
+      "imagen": "Banners/vigilante_de_la_verdad.png",
+      "fotos": [
+        "20261221_223633.jpg",
+        "20261221_223647.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "vigilante_de_la_verdad_principal",
+        "titulo": "Primer Ideal (principal de Vigilante de la Verdad)",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": "nivel 2 o más",
+        "texto": "Obtienes valor de Investidura y las acciones Absorber luz tormentosa, Aumentar y Revitalizar. Cuando completas la meta “Pronunciar el Primer Ideal” obtienes las habilidades Iluminación y Progresión."
+      },
+      "especialidades": [
+        {
+          "id": "vigilante_de_la_verdad_vinculo",
+          "nombre": "Vínculo con brumaspren",
+          "tipo": "vínculo",
+          "foto": "20261221_223633.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "vigilante_de_la_verdad_vinculo_i1",
+                "titulo": "Segundo Ideal (Vigilante de la Verdad)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 4 o más; pronunciar el Primer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Segundo Ideal” quedas Empoderado y puedes usar Aumentar como ▷ sin gastar Investidura.",
+                "fila": 1
+              },
+              {
+                "id": "vigilante_de_la_verdad_vinculo_i2",
+                "titulo": "Tercer Ideal (Vigilante de la Verdad)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 8 o más; pronunciar el Segundo Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Tercer Ideal” quedas Empoderado y puedes manifestar tu spren como una hoja esquirlada Radiante.",
+                "fila": 2
+              },
+              {
+                "id": "vigilante_de_la_verdad_vinculo_i3",
+                "titulo": "Cuarto Ideal (Vigilante de la Verdad)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "nivel 13 o más; pronunciar el Tercer Ideal",
+                "texto": "Cuando completas la meta “Pronunciar el Cuarto Ideal” quedas Empoderado y puedes manifestar una armadura esquirlada Radiante.",
+                "fila": 3
+              },
+              {
+                "id": "vigilante_de_la_verdad_vinculo_i4",
+                "titulo": "Vínculo estrechado",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "El alcance de tu vínculo spren aumenta a 30 metros, y asignar una tarea a tu spren te cuesta 1 punto de concentración menos.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "vigilante_de_la_verdad_vinculo_d1",
+                "titulo": "Sanación espiritual",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Iluminación 2 o más; Progresión 2 o más; pronunciar el Primer Ideal",
+                "texto": "En lugar de curarte a ti mismo o a un aliado, gasta 2 puntos de Investidura para que el objetivo recupere la mitad de concentración de los puntos de salud que habría recuperado.",
+                "fila": 1
+              },
+              {
+                "id": "vigilante_de_la_verdad_vinculo_d2",
+                "titulo": "Investido",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu Investidura máxima aumenta en tu rango.",
+                "fila": 2
+              },
+              {
+                "id": "vigilante_de_la_verdad_vinculo_d3",
+                "titulo": "Regeneración de heridas",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Cuando usas Revitalizar, gasta 2 puntos de Investidura para recuperarte de una lesión temporal, o 3 puntos para recuperarte de una permanente.",
+                "fila": 3
+              },
+              {
+                "id": "vigilante_de_la_verdad_vinculo_d4",
+                "titulo": "Adoptar escudero (Vigilante de la Verdad)",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Tercer Ideal",
+                "texto": "Puedes elegir un escudero, otorgándole una de tus potencias o ambas. También puede Absorber luz tormentosa, Aumentar y Revitalizar. Puedes tener tantos escuderos como tu número de Ideal actual.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "vigilante_de_la_verdad_iluminacion",
+          "nombre": "Iluminación",
+          "tipo": "potencia",
+          "foto": "20261221_223647.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "vigilante_de_la_verdad_iluminacion_i1",
+                "titulo": "Ilusión distractiva",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gastas 1 punto de Investidura para tejer con luz una ilusión de ti mismo o un aliado. Hasta que un ataque falla contra su objetivo, los ataques contra dicho objetivo sufren una desventaja y no pueden hacer un rasguño.",
+                "fila": 1
+              },
+              {
+                "id": "vigilante_de_la_verdad_iluminacion_i2",
+                "titulo": "Destello desorientador",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": null,
+                "texto": "Gasta 1 punto de Investidura para proyectar luz sobre una zona y realizar una prueba de Iluminación contra Cognitiva de los personajes que se encuentren en dicha zona para dejarles Desorientados.",
+                "fila": 2
+              },
+              {
+                "id": "vigilante_de_la_verdad_iluminacion_i3",
+                "titulo": "Iluminación espiritual",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Gasta 2 puntos de Investidura para hacer que un aliado esté Resuelto y Concentrado.",
+                "fila": 3
+              },
+              {
+                "id": "vigilante_de_la_verdad_iluminacion_i4",
+                "titulo": "Verdad dolorosa",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Gasta 2 puntos de Investidura y haz una prueba de Iluminación contra Espiritual de un objetivo. Si la superas, queda Ralentizado y debe Moverse, alejándose de ti en su siguiente turno, o gastar concentración para no tener que hacerlo.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "vigilante_de_la_verdad_iluminacion_d1",
+                "titulo": "Tejidos de luz persistentes",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Puedes infundir una ilusión en una esfera. Dicha ilusión se mueve con la esfera, gastando 1 punto de Investidura por una cantidad de rondas igual a tus grados en Iluminación.",
+                "fila": 1
+              },
+              {
+                "id": "vigilante_de_la_verdad_iluminacion_d2",
+                "titulo": "Reclamación de luz tormentosa",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": null,
+                "texto": "Finalizas las infusiones de Iluminación dentro del alcance de tu vínculo spren y recuperas su Investidura restante.",
+                "fila": 2
+              },
+              {
+                "id": "vigilante_de_la_verdad_iluminacion_d3",
+                "titulo": "Tejido de luz multiplicador",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Puedes tejer con luz una cantidad de ilusiones adicionales igual a tus grados en Iluminación sin gastar más Investidura.",
+                "fila": 3
+              },
+              {
+                "id": "vigilante_de_la_verdad_iluminacion_d4",
+                "titulo": "Ilusiones infinitas",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Puedes mantener las ilusiones de manera indefinida. Mientras te quede Investidura, las infusiones de Iluminación dentro del alcance de tu vínculo spren no gastarán Investidura.",
+                "fila": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "vigilante_de_la_verdad_progresion",
+          "nombre": "Progresión",
+          "tipo": "potencia",
+          "foto": "20261221_223647.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "vigilante_de_la_verdad_progresion_i1",
+                "titulo": "Regeneración de lesión",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gasta 2 puntos de Investidura para hacer que un objetivo se recupere de una lesión temporal, o 3 puntos para que se recupere de una permanente.",
+                "fila": 1
+              },
+              {
+                "id": "vigilante_de_la_verdad_progresion_i2",
+                "titulo": "Revitalización rápida",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Progresión 2 o más",
+                "texto": "Cuando usas Revitalizar, recuperas una cantidad de salud igual a 1d6 + tu modificador de Progresión. Mientras tengas Investidura, tú y los objetivos de Regeneración podréis añadir tu modificador de Progresión a las tiradas de lesión.",
+                "fila": 2
+              },
+              {
+                "id": "vigilante_de_la_verdad_progresion_i3",
+                "titulo": "Regeneración extendida",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tus infusiones de Regeneración solo gastan 1 punto de Investidura durante un número de rondas igual a tus grados en Progresión.",
+                "fila": 3
+              },
+              {
+                "id": "vigilante_de_la_verdad_progresion_i4",
+                "titulo": "Desde el abismo",
+                "accion": ">>>",
+                "tipoAccion": "3 acciones",
+                "prerrequisito": "Progresión 3 o más",
+                "texto": "Gasta 3 puntos de Investidura para devolver a la vida a un personaje dispuesto, que haya muerto durante el último minuto.",
+                "fila": 4
+              }
+            ],
+            "derecha": [
+              {
+                "id": "vigilante_de_la_verdad_progresion_d1",
+                "titulo": "Crecimiento explosivo",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "pronunciar el Primer Ideal",
+                "texto": "Gasta 1 punto de Investidura para hacer que en una zona crezcan plantas de manera inmediata. Haz un ataque de Progresión contra Física de los personajes que elijas y tira 2d4 de daño por golpe o laceración.",
+                "fila": 1
+              },
+              {
+                "id": "vigilante_de_la_verdad_progresion_d2",
+                "titulo": "Crecimiento desmesurado",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando infundes Crecimiento en una planta, haz una prueba de Progresión (CD 15) para hacer que crezca muy por encima de los límites de tamaño y fortaleza de su especie.",
+                "fila": 2
+              },
+              {
+                "id": "vigilante_de_la_verdad_progresion_d3",
+                "titulo": "Progresión fiable",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Progresión 2 o más",
+                "texto": "Cuando realices una tirada de Progresión, puedes hacer que el resultado sea igual a tus grados en Progresión.",
+                "fila": 3
+              },
+              {
+                "id": "vigilante_de_la_verdad_progresion_d4",
+                "titulo": "Fuente de vida",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Te cuesta una > menos usar la Progresión y sus talentos.",
+                "fila": 4
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [
+        {
+          "id": "vigilante_de_la_verdad_vinculo_union",
+          "especialidad": "vigilante_de_la_verdad_vinculo",
+          "entreColumnas": true,
+          "fila": 4
+        }
+      ],
+      "conexiones": [
+        [
+          "vigilante_de_la_verdad_principal",
+          "vigilante_de_la_verdad_vinculo"
+        ],
+        [
+          "vigilante_de_la_verdad_vinculo",
+          "vigilante_de_la_verdad_vinculo_i1"
+        ],
+        [
+          "vigilante_de_la_verdad_vinculo",
+          "vigilante_de_la_verdad_vinculo_d1"
+        ],
+        [
+          "vigilante_de_la_verdad_vinculo_i1",
+          "vigilante_de_la_verdad_vinculo_i2"
+        ],
+        [
+          "vigilante_de_la_verdad_vinculo_i2",
+          "vigilante_de_la_verdad_vinculo_i3"
+        ],
+        [
+          "vigilante_de_la_verdad_vinculo_i2",
+          "vigilante_de_la_verdad_vinculo_union"
+        ],
+        [
+          "vigilante_de_la_verdad_vinculo_union",
+          "vigilante_de_la_verdad_vinculo_i4"
+        ],
+        [
+          "vigilante_de_la_verdad_vinculo_union",
+          "vigilante_de_la_verdad_vinculo_d4"
+        ],
+        [
+          "vigilante_de_la_verdad_vinculo_d1",
+          "vigilante_de_la_verdad_vinculo_d2"
+        ],
+        [
+          "vigilante_de_la_verdad_vinculo_d2",
+          "vigilante_de_la_verdad_vinculo_d3"
+        ],
+        [
+          "vigilante_de_la_verdad_principal",
+          "vigilante_de_la_verdad_iluminacion"
+        ],
+        [
+          "vigilante_de_la_verdad_iluminacion",
+          "vigilante_de_la_verdad_iluminacion_i1"
+        ],
+        [
+          "vigilante_de_la_verdad_iluminacion",
+          "vigilante_de_la_verdad_iluminacion_d1"
+        ],
+        [
+          "vigilante_de_la_verdad_iluminacion_i1",
+          "vigilante_de_la_verdad_iluminacion_i2"
+        ],
+        [
+          "vigilante_de_la_verdad_iluminacion_i2",
+          "vigilante_de_la_verdad_iluminacion_i3"
+        ],
+        [
+          "vigilante_de_la_verdad_iluminacion_i3",
+          "vigilante_de_la_verdad_iluminacion_i4"
+        ],
+        [
+          "vigilante_de_la_verdad_iluminacion_i1",
+          "vigilante_de_la_verdad_iluminacion_d2"
+        ],
+        [
+          "vigilante_de_la_verdad_iluminacion_i3",
+          "vigilante_de_la_verdad_iluminacion_d4"
+        ],
+        [
+          "vigilante_de_la_verdad_iluminacion_d2",
+          "vigilante_de_la_verdad_iluminacion_d3"
+        ],
+        [
+          "vigilante_de_la_verdad_iluminacion_d3",
+          "vigilante_de_la_verdad_iluminacion_d4"
+        ],
+        [
+          "vigilante_de_la_verdad_principal",
+          "vigilante_de_la_verdad_progresion"
+        ],
+        [
+          "vigilante_de_la_verdad_progresion",
+          "vigilante_de_la_verdad_progresion_i1"
+        ],
+        [
+          "vigilante_de_la_verdad_progresion",
+          "vigilante_de_la_verdad_progresion_d1"
+        ],
+        [
+          "vigilante_de_la_verdad_progresion_i1",
+          "vigilante_de_la_verdad_progresion_i2"
+        ],
+        [
+          "vigilante_de_la_verdad_progresion_i2",
+          "vigilante_de_la_verdad_progresion_i3"
+        ],
+        [
+          "vigilante_de_la_verdad_progresion_i3",
+          "vigilante_de_la_verdad_progresion_i4"
+        ],
+        [
+          "vigilante_de_la_verdad_progresion_i3",
+          "vigilante_de_la_verdad_progresion_d4"
+        ],
+        [
+          "vigilante_de_la_verdad_progresion_d1",
+          "vigilante_de_la_verdad_progresion_d2"
+        ],
+        [
+          "vigilante_de_la_verdad_progresion_d2",
+          "vigilante_de_la_verdad_progresion_d3"
+        ],
+        [
+          "vigilante_de_la_verdad_progresion_d3",
+          "vigilante_de_la_verdad_progresion_d4"
+        ]
+      ]
+    }
+  ]
+}
