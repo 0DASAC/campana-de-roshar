@@ -1,14 +1,16 @@
 // Organiza los talentos por posición y dibuja sus conexiones dentro de la especialidad.
 import { useLayoutEffect, useRef, useState } from 'react';
 import estilos from './caminos.module.css';
-export type Conexion = { talentoAId: string; talentoBId: string };
-export type Talento = { id: string; nombre: string; texto: string; tipoAccion: string; prerrequisito: string | null; especialidadId: string | null; fila: number | null; columna: number | null; conexionesA: Conexion[]; conexionesB: Conexion[] };
+import type { Talento } from '@roshar/contracts';
 const simbolos: Record<string, string> = { '1 acción': '▶', '2 acciones': '▶▶', '3 acciones': '▶▶▶', 'Acción gratuita': '▷', 'Reacción': '↩', 'Activación especial': '★', 'Siempre activo': '∞' };
-export function TarjetaTalento({ talento, principal = false }: { talento: Talento; principal?: boolean }) {
+export function TarjetaTalento({ talento, talentos, principal = false }: { talento: Talento; talentos: Talento[]; principal?: boolean }) {
   return <article className={`${estilos.talento} ${principal ? estilos.principal : ''}`} data-talento={talento.id}>
     <h3><span aria-label={talento.tipoAccion}>{simbolos[talento.tipoAccion] ?? talento.tipoAccion}</span> {talento.nombre}</h3>
     {talento.prerrequisito && <p className={estilos.prerrequisito}>Prerrequisito: {talento.prerrequisito}</p>}
     <p>{talento.texto}</p>
+    <span className={estilos.soloLectura}>Conectado con: {[...talento.conexionesA, ...talento.conexionesB]
+      .map(c => talentos.find(otro => otro.id === (c.talentoAId === talento.id ? c.talentoBId : c.talentoAId))?.nombre)
+      .filter(Boolean).join(', ') || 'ningún talento'}</span>
   </article>;
 }
 type Linea = { id: string; trazado: string };
@@ -28,7 +30,7 @@ function trazarConexion(a: DOMRect, b: DOMRect, base: DOMRect, saltaFilas: boole
   return `${inicio} H ${paso} V ${y2} H ${x2}`;
 }
 
-export function GrafoEspecialidad({ nombre, id, talentos }: { nombre: string; id: string; talentos: Talento[] }) {
+export function GrafoEspecialidad({ nombre, id, talentos, todosLosTalentos }: { nombre: string; id: string; talentos: Talento[]; todosLosTalentos: Talento[] }) {
   const contenedor = useRef<HTMLDivElement>(null);
   const [lineas, cambiarLineas] = useState<Linea[]>([]);
   useLayoutEffect(() => {
@@ -56,6 +58,6 @@ export function GrafoEspecialidad({ nombre, id, talentos }: { nombre: string; id
   }, [talentos]);
   return <section className={estilos.especialidad}><h2 data-especialidad={id}>{nombre}</h2><div className={estilos.grafo} ref={contenedor}>
     <svg className={estilos.lineas} aria-hidden="true">{lineas.map(l => <path key={l.id} d={l.trazado} />)}</svg>
-    {talentos.map(t => <div key={t.id} className={estilos.celda} style={{ gridColumn: t.columna ?? 1, gridRow: t.fila ?? 1 }}><TarjetaTalento talento={t} /><span className={estilos.soloLectura}>Conectado con: {[...t.conexionesA, ...t.conexionesB].map(c => talentos.find(o => o.id === (c.talentoAId === t.id ? c.talentoBId : c.talentoAId))?.nombre).filter(Boolean).join(', ') || 'ningún talento de esta especialidad'}</span></div>)}
+    {talentos.map(t => <div key={t.id} className={estilos.celda} style={{ gridColumn: t.columna ?? 1, gridRow: t.fila ?? 1 }}><TarjetaTalento talento={t} talentos={todosLosTalentos} /></div>)}
   </div></section>;
 }
