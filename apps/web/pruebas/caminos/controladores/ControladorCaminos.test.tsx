@@ -1,15 +1,23 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Route, Routes } from 'react-router';
 import type { Camino } from '@roshar/contracts';
 import { ControladorCaminos } from '../../../src/caminos/controladores/ControladorCaminos';
 
 const cargar = vi.hoisted(() => vi.fn());
 vi.mock('../../../src/caminos/servicios/caminos', () => ({ cargarCaminos: cargar }));
-beforeEach(() => { cargar.mockReset(); });
-afterEach(cleanup);
-function montar() { return render(<MemoryRouter><ControladorCaminos /></MemoryRouter>); }
+beforeEach(() => {
+  cargar.mockReset();
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+function montar(ruta = '/caminos') {
+  return render(<MemoryRouter initialEntries={[ruta]}><Routes>
+    <Route path="/caminos" element={<ControladorCaminos />} />
+    <Route path="/caminos/:id" element={<ControladorCaminos />} />
+  </Routes></MemoryRouter>);
+}
 
 test('muestra la carga y después los caminos confirmados', async () => {
   let resolver!: (datos: Camino[]) => void;
@@ -33,4 +41,13 @@ test('cancela la consulta y descarta una respuesta tardía al salir', async () =
   expect(signal.aborted).toBe(true);
   await act(async () => resolver([]));
   expect(screen.queryByText('Agente')).toBeNull();
+});
+
+test('distingue un catálogo vacío de un camino inexistente', async () => {
+  cargar.mockResolvedValue([]);
+  const vista = montar();
+  expect(await screen.findByText('El catálogo está vacío.')).toBeTruthy();
+  vista.unmount();
+  montar('/caminos/inexistente');
+  expect(await screen.findByText('No se encontró el camino.')).toBeTruthy();
 });

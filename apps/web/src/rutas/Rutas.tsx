@@ -27,6 +27,7 @@ export function Rutas() {
     <Route path={rutaInicio} element={<Inicio />} />
     <Route path="/enciclopedia/objetos" element={<Navigate replace to={rutaObjetos} />} />
     <Route path={rutaCaminos} element={<ControladorCaminos />} />
+    <Route path={`${rutaCaminos}/:id`} element={<ControladorCaminos key="detalle-camino" />} />
     <Route path={rutaEstados} element={<ControladorEstados />} />
     <Route path={rutaCartasEvento} element={<ControladorCartasEvento />} />
     <Route path={rutaEjemplo} element={<ControladorFichaEjemplo />} />
