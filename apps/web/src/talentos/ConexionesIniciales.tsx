@@ -1,7 +1,7 @@
 // Une el talento inicial con las especialidades de caminos y órdenes radiantes.
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { Talento } from './GrafoEspecialidad';
-import estilos from './caminos.module.css';
+import estilos from './arbolTalentos.module.css';
 type ArbolTalentos = { talentos: Talento[]; especialidades: { id: string; nombre: string }[] };
 
 export function ConexionesIniciales({ principal: arbol }: { principal: ArbolTalentos }) {

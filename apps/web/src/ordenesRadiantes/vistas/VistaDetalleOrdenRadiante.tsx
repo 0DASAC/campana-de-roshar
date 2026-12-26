@@ -1,9 +1,9 @@
 import type { OrdenRadiante } from '@roshar/contracts';
 import { Link } from 'react-router';
 import { Aviso, CabeceraPagina } from '../../componentes/Controles';
-import { ConexionesIniciales } from '../../caminos/ConexionesIniciales';
-import { GrafoEspecialidad, TarjetaTalento } from '../../caminos/GrafoEspecialidad';
-import estilos from '../../caminos/caminos.module.css';
+import estilos from '../../talentos/arbolTalentos.module.css';
+import { ConexionesIniciales } from '../../talentos/ConexionesIniciales';
+import { GrafoEspecialidad, TarjetaTalento } from '../../talentos/GrafoEspecialidad';
 import { rutaOrdenesRadiantes } from '../../rutas/rutas';
 
 export function VistaDetalleOrdenRadiante({ orden, cargando, error }: { orden: OrdenRadiante | undefined; cargando: boolean; error: boolean }) {

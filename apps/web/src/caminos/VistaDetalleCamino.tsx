@@ -2,10 +2,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { Aviso, CabeceraPagina } from '../componentes/Controles';
+import { useImagenBanner } from '../componentes/useImagenBanner';
 import { rutaCaminos } from '../rutas/rutas';
-import estilos from './caminos.module.css';
-import { ConexionesIniciales } from './ConexionesIniciales';
-import { GrafoEspecialidad, TarjetaTalento } from './GrafoEspecialidad';
+import estilos from '../talentos/arbolTalentos.module.css';
+import { ConexionesIniciales } from '../talentos/ConexionesIniciales';
+import { GrafoEspecialidad, TarjetaTalento } from '../talentos/GrafoEspecialidad';
 import { cargarCaminos, type Camino } from './servicios/caminos';
 
 export function VistaDetalleCamino() {
@@ -14,15 +15,7 @@ export function VistaDetalleCamino() {
   const [error, cambiarError] = useState(false);
   useEffect(() => { const control = new AbortController(); cargarCaminos(control.signal).then(cambiar).catch(() => { if (!control.signal.aborted) cambiarError(true); }); return () => control.abort(); }, []);
   const camino = caminos?.find(c => c.id === id);
-  useEffect(() => {
-    if (!camino) return;
-    const anterior = document.body.style.getPropertyValue('--imagen-banner');
-    document.body.style.setProperty('--imagen-banner', `url(${JSON.stringify(camino.imagen)})`);
-    return () => {
-      if (anterior) document.body.style.setProperty('--imagen-banner', anterior);
-      else document.body.style.removeProperty('--imagen-banner');
-    };
-  }, [camino]);
+  useImagenBanner(camino?.imagen);
   return <>
     <CabeceraPagina antetitulo="Caminos heroicos" acciones={
       <Link className={estilos.volver} to={rutaCaminos}>Volver a caminos</Link>

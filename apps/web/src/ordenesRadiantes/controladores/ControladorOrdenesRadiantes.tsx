@@ -1,6 +1,7 @@
 // Coordina la carga, la selección y el banner de las órdenes radiantes.
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
+import { useImagenBanner } from '../../componentes/useImagenBanner';
 import { VistaDetalleOrdenRadiante } from '../vistas/VistaDetalleOrdenRadiante';
 import type { OrdenRadiante } from '@roshar/contracts';
 import { cargarOrdenesRadiantes } from '../servicios/ordenesRadiantes';
@@ -16,15 +17,7 @@ export function ControladorOrdenesRadiantes() {
     return () => control.abort();
   }, []);
   const orden = ordenes?.find(entrada => entrada.id === id);
-  useEffect(() => {
-    if (!orden) return;
-    const anterior = document.body.style.getPropertyValue('--imagen-banner');
-    document.body.style.setProperty('--imagen-banner', `url(${JSON.stringify(orden.imagen)})`);
-    return () => {
-      if (anterior) document.body.style.setProperty('--imagen-banner', anterior);
-      else document.body.style.removeProperty('--imagen-banner');
-    };
-  }, [orden]);
+  useImagenBanner(orden?.imagen);
   if (id) return <VistaDetalleOrdenRadiante orden={orden} cargando={!ordenes} error={error} />;
   return <VistaOrdenesRadiantes ordenes={ordenes} error={error} />;
 }

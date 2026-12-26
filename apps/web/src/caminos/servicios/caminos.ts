@@ -1,5 +1,5 @@
 // Consulta los caminos y sus árboles de talentos en la API.
-import type { Talento } from '../GrafoEspecialidad';
+import type { Talento } from '../../talentos/GrafoEspecialidad';
 
 export type Camino = {
   id: string;

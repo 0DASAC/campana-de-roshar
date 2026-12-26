@@ -1,6 +1,6 @@
 // Organiza los talentos por posición y dibuja sus conexiones dentro de la especialidad.
 import { useLayoutEffect, useRef, useState } from 'react';
-import estilos from './caminos.module.css';
+import estilos from './arbolTalentos.module.css';
 export type Conexion = { talentoAId: string; talentoBId: string };
 export type Talento = { id: string; nombre: string; texto: string; tipoAccion: string; prerrequisito: string | null; especialidadId: string | null; fila: number | null; columna: number | null; conexionesA: Conexion[]; conexionesB: Conexion[] };
 const simbolos: Record<string, string> = { '1 acción': '▶', '2 acciones': '▶▶', '3 acciones': '▶▶▶', 'Acción gratuita': '▷', 'Reacción': '↩', 'Activación especial': '★', 'Siempre activo': '∞' };
