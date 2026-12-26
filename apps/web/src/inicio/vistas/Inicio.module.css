@@ -41,21 +41,27 @@
   gap: var(--espacio-6);
 }
 .entradas a:hover { text-decoration: none; border-color: var(--oro); }
-.entradas img, .iconoCartas { width: 32%; border-radius: var(--radio-boton); }
-.iconoCartas {
+.entradas img, .iconoCartas, .iconoEstados { width: 32%; border-radius: var(--radio-boton); }
+.iconoCartas, .iconoEstados {
   flex-shrink: 0;
   aspect-ratio: 1;
-  background:
-    url("../../componentes/iconos/complicacion.svg") top left / 56% no-repeat,
-    url("../../componentes/iconos/oportunidad.svg") bottom right / 56% no-repeat;
+  background-position: top left, bottom right;
+  background-size: 56%;
+  background-repeat: no-repeat;
+}
+.iconoCartas {
+  background-image: url("../../componentes/iconos/complicacion.svg"), url("../../componentes/iconos/oportunidad.svg");
+}
+.iconoEstados {
+  background-image: url("../../componentes/iconos/ventaja.svg"), url("../../componentes/iconos/desventaja.svg");
 }
 .entradas h3 { font: 1.55rem var(--serif); margin: 0 0 var(--espacio-2); }
 .entradas strong { font-size: .92rem; color: var(--oro); }
 @media (max-width: 940px) {
   .entradas { grid-template-columns: 1fr; }
-  .entradas img, .iconoCartas { max-width: 10rem; }
+  .entradas img, .iconoCartas, .iconoEstados { max-width: 10rem; }
 }
 @media (max-width: 540px) {
   .entradas a { flex-direction: column; gap: var(--espacio-3); }
-  .entradas img, .iconoCartas { width: 8rem; }
+  .entradas img, .iconoCartas, .iconoEstados { width: 8rem; }
 }
