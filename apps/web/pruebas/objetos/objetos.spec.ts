@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('navega entre índices y abre una carta larga desde el teclado', async ({ page }) => {
-  await page.goto('/personajes');
-  await page.getByRole('link', { name: 'Objetos' }).click();
+test('accede desde el inicio y abre una carta larga desde el teclado', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: /Catálogo de objetos/ }).click();
   await expect(page).toHaveURL('/objetos');
   await page.reload();
-  await expect(page.getByRole('link', { name: 'Objetos' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('navigation', { name: 'Registros de campaña' })).toHaveCount(0);
   const tabla = page.getByRole('table', { name: 'Catálogo de objetos' });
   await expect(tabla.getByRole('button')).toHaveCount(52);
   await expect(tabla.getByRole('button').first()).toHaveText('Alabarda');
@@ -31,7 +31,9 @@ test('navega entre índices y abre una carta larga desde el teclado', async ({ p
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.goBack();
+  await page.getByRole('link', { name: 'Ver personajes' }).click();
   await expect(page.getByRole('button', { name: 'Nuevo personaje' })).toBeVisible();
+  await expect(page.getByRole('table', { name: 'Catálogo de objetos' })).toHaveCount(0);
 });
 
 test('reintenta el catálogo y mantiene los datos si falta una ilustración', async ({ page }) => {

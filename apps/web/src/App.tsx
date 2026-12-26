@@ -1,13 +1,11 @@
-import { BrowserRouter, Link, NavLink, useMatch } from 'react-router';
+// Monta la cabecera general y las rutas de la aplicación.
+import { BrowserRouter, Link } from 'react-router';
 import { Boton } from './componentes/Controles';
 import { Rutas } from './rutas/Rutas';
-import { rutaInicio, rutaObjetos, rutaPersonajes } from './rutas/rutas';
+import { rutaInicio } from './rutas/rutas';
 import estilos from './App.module.css';
-import estilosIndices from './rutas/Indices.module.css';
 
 function Contenido() {
-  const personajes = useMatch(rutaPersonajes);
-  const objetos = useMatch(rutaObjetos);
   return <>
     <div className={estilos.cabecera}>
     <header className={estilos.barra}>
@@ -21,12 +19,6 @@ function Contenido() {
         </nav>
       </div>
     </header>
-    {(personajes || objetos) && <div className={estilos.navegacion}><div className={estilos.ancho}>
-      <nav className={estilosIndices.indices} aria-label="Registros de campaña">
-        <NavLink to={rutaPersonajes}>Personajes</NavLink>
-        <NavLink to={rutaObjetos}>Objetos</NavLink>
-      </nav>
-    </div></div>}
     </div>
     <main className={estilos.ancho}><Rutas /></main>
   </>;
