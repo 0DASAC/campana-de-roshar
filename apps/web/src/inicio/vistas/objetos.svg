@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" color="#314374" fill="currentColor">
+  <title>Objetos</title>
+  <g fill="none" stroke="currentColor" stroke-width="4">
+    <circle cx="120" cy="120" r="94" pathLength="360" stroke-dasharray="36 9" transform="rotate(4.5 120 120)"/>
+  </g>
+  <g id="remate">
+    <path d="M120 3 125 10 120 17 115 10ZM120 19 123 29 120 44 117 29ZM46 40 66 66 40 46ZM36 32 40 36 36 40 32 36Z"/>
+  </g>
+  <use href="#remate" transform="rotate(90 120 120)"/>
+  <use href="#remate" transform="rotate(180 120 120)"/>
+  <use href="#remate" transform="rotate(270 120 120)"/>
+  <path d="M120 46 124 56 134 60 124 64 120 74 116 64 106 60 116 56Z"/>
+  <g id="flanco">
+    <path d="M50 113V99Q50 86 65 77L73 73H108L114 80H76Q59 90 59 101V106H102L97 113Z
+      M64 101Q64 92 77 85H83L78 101Z M83 101 88 85H120V97H110L106 101Z
+      M53 118H97L100 125H61V158H71L77 165H107L113 173H80L76 179H60V171H53Z
+      M66 130H78V154H66Z M83 130H101L103 143 115 156V160H83Z
+      M52 160H67L76 169H52Z"/>
+    <circle cx="72" cy="120" r="3"/>
+  </g>
+  <use href="#flanco" transform="translate(240 0) scale(-1 1)"/>
+  <path fill-rule="evenodd" d="M102 116 111 102H129L138 116 132 141 120 154 108 141Z M109 117 120 143 131 117 125 109H115Z"/>
+  <path d="M114 118 120 111 126 118 120 133Z M120 161 127 172 120 188 113 172Z"/>
+</svg>
