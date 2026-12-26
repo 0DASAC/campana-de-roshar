@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { MemoryRouter } from 'react-router';
 import type { FichaPersonaje } from '@roshar/contracts';
 import { Rutas } from '../../../src/rutas/Rutas';
+vi.mock('../../../src/autenticacion/cliente', () => ({ cliente: { useSession: () => ({ data: { user: { id: 'sol' } } }) } }));
 
 const ficha: FichaPersonaje = {
   id: 'lira', nombre: 'Lira', nivel: 1, nombreJugador: null, ascendencia: null, caminos: ['Erudito, médico'],

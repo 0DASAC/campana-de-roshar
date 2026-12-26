@@ -11,3 +11,7 @@ export const rutaFicha = (id: string) => rutaPersonajes + '/' + encodeURICompone
 export const rutaCaminos = '/enciclopedia/caminos';
 
 export const rutaOrdenesRadiantes = '/enciclopedia/ordenes-radiantes';
+
+export const rutaAcceso = '/iniciar-sesion';
+export const rutaRegistro = '/registro';
+export const rutaCuenta = '/mi-cuenta';

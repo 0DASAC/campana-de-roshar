@@ -2,7 +2,7 @@
 
 Aplicación no oficial para nuestra campaña de rol en *El Archivo de las Tormentas*. La tabla de personajes permite crear, abrir y eliminar fichas. Cada ficha permite editar los datos generales, los atributos, los recursos actuales y los puntos de habilidad.
 
-La API de personajes aún no tiene autenticación. Usa un entorno privado con datos de prueba hasta que se definan los permisos.
+Cada cuenta puede tener varios personajes. Solo su propietario puede consultar, editar o borrar las fichas. La enciclopedia y la ficha de ejemplo son públicas. Consulta la [configuración de las sesiones](docs/referencia/entorno.md#cuentas-y-sesiones).
 
 ## Requisitos
 

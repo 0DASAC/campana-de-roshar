@@ -1,6 +1,6 @@
 // Monta la cabecera general y las rutas de la aplicación.
 import { BrowserRouter, Link } from 'react-router';
-import { Boton } from './componentes/Controles';
+import { Accesos } from './autenticacion/Accesos';
 import { Rutas } from './rutas/Rutas';
 import { rutaInicio } from './rutas/rutas';
 import estilos from './App.module.css';
@@ -14,8 +14,7 @@ function Contenido() {
           <img src="/brujula.svg" alt="" />Campaña de Roshar
         </Link>
         <nav className={estilos.accesos} aria-label="Cuenta">
-          <Boton disabled>Iniciar sesión</Boton>
-          <Boton disabled variante="secundario">Registrarse</Boton>
+          <Accesos />
         </nav>
       </div>
     </header>

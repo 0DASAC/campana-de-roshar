@@ -15,7 +15,6 @@
 .iconoCuenta { color: var(--oro); display: inline-flex; }
 .cuenta h2 { margin: 0; font-size: 1.75rem; }
 .cuenta p { margin: 0; }
-.cuenta .notaCuenta { color: #5e696e; font-size: .9rem; }
 .accionesCuenta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--espacio-2); }
 .personajes, .entradas strong {
   display: inline-flex;

@@ -30,7 +30,7 @@ El primer comando espera a que PostgreSQL acepte conexiones. El segundo aplica l
 
 ## 3. Comprobar el resultado
 
-Abre [la web local](http://127.0.0.1:5173) y pulsa **Ver personajes** en la pantalla de inicio. Comprueba que se carga la tabla de personajes, aunque esté vacía. En otra terminal, comprueba por HTTP que responden la API y PostgreSQL por separado.
+Abre [la web local](http://127.0.0.1:5173) y pulsa **Registrarse**. Crea una cuenta con nombre, correo y contraseña. Si ya tienes cuenta, pulsa **Iniciar sesión** e introduce tu nombre y contraseña. Comprueba que se carga la tabla de personajes, aunque esté vacía. En otra terminal, comprueba por HTTP que responden la API y PostgreSQL por separado.
 
 ```bash
 curl -i http://127.0.0.1:5173/api/health

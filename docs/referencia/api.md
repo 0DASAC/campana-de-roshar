@@ -78,3 +78,9 @@ El detalle de `/enciclopedia/caminos/<id>` muestra el banner, el talento princip
 La API y la web validan los datos con el [contrato compartido](../../packages/contracts/src/ordenesRadiantes.ts), que reutiliza la estructura de talentos y especialidades de caminos. La consulta no exige autenticación y devuelve 503 si la base no está disponible o 500 ante un fallo inesperado. Ejecuta `pnpm db:seed` con las migraciones al día antes de publicar la API y después la web; las órdenes no requieren una migración adicional. El listado está en `/enciclopedia/ordenes-radiantes` y admite recarga en Vercel.
 
 El detalle de `/enciclopedia/ordenes-radiantes/<id>` presenta el banner, los ideales, las especialidades y las conexiones de talentos, también disponibles como texto para lectores de pantalla. Una orden inexistente muestra un aviso. El detalle admite acceso directo y recarga en Vercel.
+
+## Autenticación
+
+La web usa el cliente de Better Auth con el mismo origen. El servidor admite `POST /api/auth/sign-up/email` con `username`, `email` y `password`, `POST /api/auth/sign-in/username` con `username` y `password`, `GET /api/auth/get-session` y `POST /api/auth/sign-out`. Las escrituras requieren el encabezado `Origin` de la web. Los límites de registro e inicio de sesión devuelven 429 al agotarse.
+
+Las rutas privadas redirigen a `/iniciar-sesion` y recuperan la ficha solicitada tras el acceso. En `/mi-cuenta` se muestran el nombre y el correo. Consulta la [configuración del servidor](entorno.md#cuentas-y-sesiones).

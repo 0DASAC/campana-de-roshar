@@ -16,7 +16,7 @@ Importa el mismo repositorio en dos proyectos. En ambos habilita el acceso a arc
 
 | Orden | Directorio raíz | Configuración | Variable de producción |
 | --- | --- | --- | --- |
-| 1. API | `apps/api` | [Next.js y generación de Prisma](../../apps/api/vercel.json) | `DATABASE_URL` de Neon con conexiones agrupadas |
+| 1. API | `apps/api` | [Next.js y generación de Prisma](../../apps/api/vercel.json) | `DATABASE_URL` de Neon con conexiones agrupadas y [variables de sesión](../referencia/entorno.md#cuentas-y-sesiones) `BETTER_AUTH_URL` y `BETTER_AUTH_SECRET` |
 | 2. Web | `apps/web` | [Vite y reenvío de rutas](../../apps/web/vercel.ts) | `API_ORIGIN` con el dominio HTTPS estable de la API, sin `/api` |
 
 Para las vistas previas configura otra base o rama de Neon, aplica allí las migraciones y ejecuta `pnpm db:seed` y usa una API de pruebas como destino de la web. El proceso de producción solo migra la base asociada a su secreto.
