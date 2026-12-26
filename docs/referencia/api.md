@@ -60,3 +60,19 @@ Para los datos que consume React, define el esquema Zod en `@roshar/contracts` y
 ## Estados
 
 `GET /api/cartas-estado` devuelve las cartas ordenadas por nombre e identificador, con id, nombre, tipo y texto. Después de aplicar la migración ejecuta `pnpm db:seed` para cargar los 14 estados.
+
+## Caminos heroicos
+
+`GET /api/caminos` devuelve 200 con los seis caminos ordenados por nombre. Cada entrada incluye `id`, `nombre`, `tipo: "camino"`, `imagen`, `icono`, `especialidades` ordenadas por `orden` y `talentos`. Los talentos conservan texto, tipo de acción, prerrequisito, posición (`fila`, `columna`), `especialidadId` y las conexiones no dirigidas (`conexionesA`, `conexionesB`) con extremos `talentoAId` y `talentoBId`.
+
+La API y la web validan el catálogo con el [contrato compartido](../../packages/contracts/src/caminos.ts). La consulta no exige autenticación y devuelve 503 si la base no está disponible o 500 ante un fallo inesperado. Aplica las migraciones y ejecuta `pnpm db:seed` antes de publicar la API y después la web. El listado está en `/enciclopedia/caminos` y admite acceso directo y recarga en Vercel.
+
+El detalle de `/enciclopedia/caminos/<id>` muestra el banner, el talento principal y las especialidades con sus conexiones. Las conexiones también se presentan como texto para lectores de pantalla. Una URL con un identificador inexistente muestra un aviso; el detalle admite recarga directa en Vercel.
+
+## Órdenes radiantes
+
+`GET /api/ordenes-radiantes` devuelve 200 con las nueve órdenes del catálogo, ordenadas por nombre, y excluye los caminos heroicos. Cada entrada tiene `tipo: "ordenRadiante"` y los mismos campos de identificación, banner, glifo, especialidades y talentos descritos para los caminos. Los textos incluyen ideales, acciones y prerrequisitos; las conexiones se expresan mediante los identificadores de ambos talentos.
+
+La API y la web validan los datos con el [contrato compartido](../../packages/contracts/src/ordenesRadiantes.ts), que reutiliza la estructura de talentos y especialidades de caminos. La consulta no exige autenticación y devuelve 503 si la base no está disponible o 500 ante un fallo inesperado. Ejecuta `pnpm db:seed` con las migraciones al día antes de publicar la API y después la web; las órdenes no requieren una migración adicional. El listado está en `/enciclopedia/ordenes-radiantes` y admite recarga en Vercel.
+
+El detalle de `/enciclopedia/ordenes-radiantes/<id>` presenta el banner, los ideales, las especialidades y las conexiones de talentos, también disponibles como texto para lectores de pantalla. Una orden inexistente muestra un aviso. El detalle admite acceso directo y recarga en Vercel.

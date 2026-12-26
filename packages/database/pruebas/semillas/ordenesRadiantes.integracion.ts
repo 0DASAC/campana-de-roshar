@@ -5,6 +5,8 @@ import { PrismaClient } from '../../src/generated/prisma/client';
 import { cargarOrdenesRadiantes } from '../../src/semillas/ordenesRadiantes';
 import type { PrincipalJson } from '../../src/semillas/principales';
 
+const conexionesEsperadas = JSON.parse(readFileSync(new URL('./datos/conexionesOrdenesRadiantes.json', import.meta.url), 'utf8')) as Record<string, string[]>;
+
 const datos = JSON.parse(readFileSync(new URL('../../prisma/semillas/ordenesRadiantes.json', import.meta.url), 'utf8')) as { ordenesRadiantes: PrincipalJson[] };
 
 it('carga las nueve órdenes, conserva sus textos y repite la semilla sin duplicar talentos ni conexiones', async () => {
@@ -26,11 +28,8 @@ it('carga las nueve órdenes, conserva sus textos y repite la semilla sin duplic
       expect(guardada.talentos).toHaveLength(entradas.length);
       for (const entrada of entradas) expect(guardada.talentos.find(t => t.id === entrada.id)).toMatchObject({ nombre: entrada.titulo, texto: entrada.texto, tipoAccion: entrada.tipoAccion, prerrequisito: entrada.prerrequisito });
       const conexionesOrden = await cliente.conexion.findMany({ where: { principalId: orden.id } });
-      expect(conexionesOrden.length).toBeGreaterThan(0);
-      for (const conexion of conexionesOrden) {
-        expect(entradas.some(t => t.id === conexion.talentoAId)).toBe(true);
-        expect(entradas.some(t => t.id === conexion.talentoBId)).toBe(true);
-      }
+      const aristas = conexionesOrden.map(c => [c.talentoAId, c.talentoBId].sort().join('|')).sort();
+      expect(aristas).toEqual(conexionesEsperadas[orden.id]);
     }
     const inicial = datos.ordenesRadiantes[0].habilidadInicial;
     await cliente.talento.update({ where: { id: inicial.id }, data: { texto: 'Temporal' } });

@@ -14,6 +14,8 @@ Las pruebas de navegador usan `.spec.ts` y se agrupan por funcionalidad porque c
 | `pnpm test:integracion` | Vitest comprueba la reversión de la transacción de guardado y la repetición del seed del catálogo. | Docker. |
 | `pnpm test:navegador` | Ejecuta la prueba de integración y Playwright comprueba la creación, la consulta, la edición, la recarga y el borrado de personajes en escritorio y móvil a través de la web y la API compiladas. | Ejecuta antes `pnpm build`. Usa Docker, Google Chrome y los puertos locales 3111 y 4173 libres. |
 
+Las pruebas de semillas comprueban las tres conexiones del punto de unión de Asesino y el Paso firme aislado del Duelista. Para las nueve órdenes radiantes comparan todas las aristas con una [lista esperada independiente](../../packages/database/pruebas/semillas/datos/conexionesOrdenesRadiantes.json), además de verificar los textos y la repetición de la carga. Si se corrige el grafo del catálogo, revisa y actualiza también las aristas esperadas; no las regeneres a partir de la base persistida.
+
 El [script de integración](../../scripts/probar-integracion.mjs) crea un contenedor temporal de PostgreSQL en un puerto local libre, aplica las migraciones, ejecuta `pnpm db:seed` y lo elimina al terminar. Sustituye las dos conexiones de la base para que las pruebas sean independientes del archivo `.env`.
 
 [GitHub Actions](../../.github/workflows/ci.yaml) ejecuta las comprobaciones estáticas, las pruebas y la compilación. Comprueba la conexión por HTTP y reutiliza el PostgreSQL temporal del trabajo para [las pruebas con Chromium](../../apps/web/pruebas/personajes/personajes.spec.ts).

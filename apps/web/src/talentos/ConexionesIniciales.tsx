@@ -1,6 +1,6 @@
 // Une el talento inicial con las especialidades de caminos y órdenes radiantes.
 import { useLayoutEffect, useRef, useState } from 'react';
-import type { Talento } from './GrafoEspecialidad';
+import type { Talento } from '@roshar/contracts';
 import estilos from './arbolTalentos.module.css';
 type ArbolTalentos = { talentos: Talento[]; especialidades: { id: string; nombre: string }[] };
 
