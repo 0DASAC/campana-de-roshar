@@ -4,8 +4,8 @@ import { Link, useParams } from 'react-router';
 import { Aviso, CabeceraPagina } from '../componentes/Controles';
 import { rutaCaminos } from '../rutas/rutas';
 import estilos from './caminos.module.css';
-import { GrafoEspecialidad, TarjetaTalento, type Talento } from './GrafoEspecialidad';
-type Camino = { id: string; nombre: string; imagen: string; especialidades: { id: string; nombre: string }[]; talentos: Talento[] };
+import { GrafoEspecialidad, TarjetaTalento } from './GrafoEspecialidad';
+import { cargarCaminos, type Camino } from './servicios/caminos';
 
 function ConexionesIniciales({ camino }: { camino: Camino }) {
   const referencia = useRef<SVGSVGElement>(null);
@@ -67,7 +67,7 @@ export function VistaDetalleCamino() {
   const { id } = useParams();
   const [caminos, cambiar] = useState<Camino[] | null>(null);
   const [error, cambiarError] = useState(false);
-  useEffect(() => { const control = new AbortController(); fetch('/api/caminos', { signal: control.signal }).then(r => { if (!r.ok) throw new Error(); return r.json() as Promise<Camino[]>; }).then(cambiar).catch(() => { if (!control.signal.aborted) cambiarError(true); }); return () => control.abort(); }, []);
+  useEffect(() => { const control = new AbortController(); cargarCaminos(control.signal).then(cambiar).catch(() => { if (!control.signal.aborted) cambiarError(true); }); return () => control.abort(); }, []);
   const camino = caminos?.find(c => c.id === id);
   useEffect(() => {
     if (!camino) return;
