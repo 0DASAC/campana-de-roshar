@@ -1,0 +1,7 @@
+.icono { flex: 0 0 auto; object-fit: contain; }
+.lista { width: 8rem; height: 8rem; }
+.detalle { width: 7rem; height: 7rem; margin-right: var(--espacio-3); vertical-align: middle; }
+@media (max-width: 760px) {
+  .lista { width: 6.5rem; height: 6.5rem; }
+  .detalle { width: 5.5rem; height: 5.5rem; }
+}

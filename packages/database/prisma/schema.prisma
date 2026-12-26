@@ -222,6 +222,7 @@ model Principal {
   nombre String
   tipo TipoPrincipal
   imagen String
+  icono String?
   especialidades Especialidad[]
   talentos Talento[]
 }

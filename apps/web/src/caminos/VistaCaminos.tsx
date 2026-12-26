@@ -5,6 +5,7 @@ import { Aviso, CabeceraPagina, Panel } from '../componentes/Controles';
 import estilos from '../componentes/Catalogo.module.css';
 import { Icono } from '../componentes/Icono';
 import { rutaCaminos, rutaInicio } from '../rutas/rutas';
+import { IconoPrincipal } from '../componentes/IconoPrincipal';
 import { cargarCaminos, type Camino } from './servicios/caminos';
 export function VistaCaminos() {
   const [caminos, cambiar] = useState<Camino[] | null>(null);
@@ -20,7 +21,9 @@ export function VistaCaminos() {
         <table aria-label="Catálogo de caminos">
           <thead><tr><th>Camino</th><th>Especialidades</th></tr></thead>
           <tbody>{caminos.map(camino => <tr key={camino.id}>
-            <td><Link to={`${rutaCaminos}/${camino.id}`}>{camino.nombre}</Link></td>
+            <td><Link to={`${rutaCaminos}/${camino.id}`}>
+              <IconoPrincipal icono={camino.icono} tamano="lista" />{camino.nombre}
+            </Link></td>
             <td>{camino.especialidades.map(e => e.nombre).join(', ')} <Icono nombre="abrir" /></td>
           </tr>)}</tbody>
         </table>}
