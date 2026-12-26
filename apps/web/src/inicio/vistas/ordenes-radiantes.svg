@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 31 444 444" color="#314374">
+  <title>Emblema de los Caballeros Radiantes</title>
+  <defs>
+    <g id="cuadrante">
+      <circle cx="197" cy="192" r="12.5" fill="none" stroke="currentColor" stroke-width="5"/>
+      <circle cx="161" cy="224" r="12.5" fill="none" stroke="currentColor" stroke-width="5"/>
+      <path d="M168 212 184 197 187 201 172 215ZM208 189 252 207V212L207 194Z"/>
+      <path d="M171 218 189 202Q199 209 205 201L226 226 207 221 219 231 200 225 174 230Z
+               M173 231 194 235 182 245H164V236Z
+               M212 204 244 219 239 230Z
+               M207 197 252 216V220L243 224Z
+               M223 222 235 233 232 238 214 234Z
+               M214 239 231 243V245H212Z"/>
+    </g>
+    <g id="lado">
+      <path fill="none" stroke="currentColor" stroke-width="7" d="
+        M243 101A145 145 0 0 0 156 137
+        M145 148Q123 173 113 204
+        M109 220Q105 244 108 267
+        M114 292Q124 320 142 341
+        M156 355Q192 385 237 389"/>
+      <path d="M120 112H130V122H120Z M132 120 170 158 165 163 127 125H132Z
+               M53 199 62 194 67 203 58 208Z M67 199 117 210 115 217 66 205 70 203Z
+               M144 262Q142 266 144 270L71 287Z M144 274 148 281 72 291Z
+               M184 303 188 310 131 366 158 327Z M190 313 194 316 169 340 133 367Z"/>
+      <path d="M152 189Q160 176 166 172Q166 161 178 160Q188 151 198 145L200 150Q190 154 183 161Q179 164 185 176L171 173Q163 180 158 192Z
+               M185 162 197 172 188 175Z M172 177 184 180 181 188Z
+               M136 185 141 188Q135 197 133 207L142 219 127 224Q124 234 126 247L120 248Q119 235 121 224Q117 214 128 207Q130 196 136 185Z
+               M135 209 147 211 143 218Z M130 227 142 222 144 232Z
+               M155 236H159V254H155Z"/>
+      <use href="#cuadrante"/>
+      <use href="#cuadrante" transform="translate(0 490) scale(1 -1)"/>
+      <path d="M241 291 250 287V468L241 441Z
+               M252 135Q246 138 238 129Q240 138 228 136Q222 137 218 142C219 134 208 137 211 145Q213 153 225 143Q227 140 230 141L229 147C236 136 248 145 241 153Q250 159 252 169Z
+               M251 170Q247 159 238 154Q244 147 236 145Q238 151 232 153Q242 161 235 168Q244 171 238 183Q245 188 238 200L251 205Z"/>
+    </g>
+    <path id="vuelta" d="M247.5 0 256.5 -1 255.5 2 257 4 248 5 249 2Z"/>
+    <g id="empuniadura">
+      <use href="#vuelta"/><use href="#vuelta" y="5"/><use href="#vuelta" y="10"/>
+      <use href="#vuelta" y="15"/><use href="#vuelta" y="20"/>
+    </g>
+  </defs>
+  <g fill="currentColor">
+    <use href="#lado"/>
+    <use href="#lado" transform="translate(504 0) scale(-1 1)"/>
+    <path d="M244 43 246 39 252 38 259 39 261 43Z M246 46H258L256 49V53H248V49Z
+             M245 56H259L256 61H248Z M245 129H259L256 136H248Z"/>
+    <use href="#empuniadura" y="60"/>
+    <use href="#empuniadura" y="85"/>
+    <use href="#vuelta" y="110"/><use href="#vuelta" y="115"/><use href="#vuelta" y="120"/>
+    <path d="M249 60H255V127H249Z"/>
+    <g fill="none" stroke="currentColor" stroke-width="5">
+      <circle cx="252" cy="231" r="12.5"/>
+      <circle cx="252" cy="259" r="12.5"/>
+    </g>
+  </g>
+</svg>

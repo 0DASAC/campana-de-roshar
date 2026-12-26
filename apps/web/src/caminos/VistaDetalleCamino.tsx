@@ -7,6 +7,7 @@ import { rutaCaminos } from '../rutas/rutas';
 import estilos from '../talentos/arbolTalentos.module.css';
 import { ConexionesIniciales } from '../talentos/ConexionesIniciales';
 import { GrafoEspecialidad, TarjetaTalento } from '../talentos/GrafoEspecialidad';
+import { IconoPrincipal } from '../componentes/IconoPrincipal';
 import { cargarCaminos, type Camino } from './servicios/caminos';
 
 export function VistaDetalleCamino() {
@@ -20,7 +21,7 @@ export function VistaDetalleCamino() {
     <CabeceraPagina antetitulo="Caminos heroicos" acciones={
       <Link className={estilos.volver} to={rutaCaminos}>Volver a caminos</Link>
     }>
-      <h1>{camino?.nombre ?? 'Camino heroico'}</h1>
+      <h1><IconoPrincipal icono={camino?.icono} tamano="detalle" />{camino?.nombre ?? 'Camino heroico'}</h1>
     </CabeceraPagina>
     {error ? <Aviso error>No se pudo cargar el camino.</Aviso> :
       !caminos ? <Aviso>Cargando camino…</Aviso> :

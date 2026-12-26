@@ -8,7 +8,7 @@ import { ControladorOrdenesRadiantes } from '../../../src/ordenesRadiantes/contr
 const cargar = vi.hoisted(() => vi.fn());
 vi.mock('../../../src/ordenesRadiantes/servicios/ordenesRadiantes', () => ({ cargarOrdenesRadiantes: cargar }));
 const orden: OrdenRadiante = {
-  id: 'corredor_del_viento', nombre: 'Corredor del Viento', tipo: 'ordenRadiante', imagen: '/ordenes-radiantes/corredor_del_viento.png',
+  id: 'corredor_del_viento', nombre: 'Corredor del Viento', tipo: 'ordenRadiante', imagen: '/ordenes-radiantes/corredor_del_viento.png', icono: '/ordenes-radiantes/iconos/corredor_del_viento.svg',
   especialidades: [{ id: 'vinculo', nombre: 'Vínculo con honorspren', orden: 0 }],
   talentos: [
     { id: 'principal', nombre: 'Primer Ideal', texto: 'Obtienes valor de Investidura.', tipoAccion: 'Activación especial', prerrequisito: 'nivel 2 o más', especialidadId: null, fila: null, columna: null, conexionesA: [{ talentoAId: 'principal', talentoBId: 'segundo' }], conexionesB: [] },

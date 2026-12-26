@@ -70,3 +70,17 @@ test('conecta el principal con cada especialidad y sus dos talentos iniciales', 
   const filas = await cabeceras.evaluateAll(nodos => new Set(nodos.map(n => n.getBoundingClientRect().top)).size);
   await expect(trazos.and(page.locator('[d*="H -"]'))).toHaveCount(filas - 1);
 });
+
+test('carga los seis glifos del catálogo y conserva el del guerrero al abrir su detalle', async ({ page }) => {
+  await page.goto('/enciclopedia/caminos');
+  const tabla = page.getByRole('table', { name: 'Catálogo de caminos' });
+  for (const nombre of ['Agente', 'Cazador', 'Enviado', 'Erudito', 'Guerrero', 'Líder']) {
+    const icono = tabla.getByRole('link', { name: nombre }).locator('img');
+    const id = nombre.toLowerCase().replace('í', 'i');
+    await expect(icono).toHaveAttribute('src', `/caminos/iconos/${id}.svg`);
+    await expect.poll(() => icono.evaluate(imagen => (imagen as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  await tabla.getByRole('link', { name: 'Guerrero' }).click();
+  const titulo = page.getByRole('heading', { name: 'Guerrero', level: 1 });
+  await expect(titulo.locator('img')).toHaveAttribute('src', '/caminos/iconos/guerrero.svg');
+});
