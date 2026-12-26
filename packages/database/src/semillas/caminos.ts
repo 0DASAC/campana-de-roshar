@@ -9,7 +9,7 @@ const datos = JSON.parse(readFileSync(new URL('../../prisma/semillas/caminos.jso
 export async function cargarCaminos(cliente: PrismaClient): Promise<void> {
   await cliente.$transaction(async tx => {
     for (const camino of datos.caminos) {
-      const principal = { id: camino.id, nombre: camino.nombre, tipo: 'camino' as const, imagen: `/caminos/${camino.id}.png` };
+      const principal = { id: camino.id, nombre: camino.nombre, tipo: 'camino' as const, imagen: `/caminos/${camino.id}.png`, icono: `/caminos/iconos/${camino.id}.svg` };
       await tx.principal.upsert({ where: { id: camino.id }, create: principal, update: principal });
       const talentos = new Set<string>();
       async function guardar(entrada: Entrada, especialidadId: string | null, columna: number | null) {
