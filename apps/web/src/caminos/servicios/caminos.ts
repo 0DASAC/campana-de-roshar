@@ -5,6 +5,7 @@ export type Camino = {
   id: string;
   nombre: string;
   imagen: string;
+  icono: string | null;
   especialidades: { id: string; nombre: string }[];
   talentos: Talento[];
 };

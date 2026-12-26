@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="#613b86">
+  <title>Agente · Capucha y antifaz</title>
+  <g transform="translate(80 0)">
+    <path fill-rule="evenodd" d="M0 6 22 31 0 25 -22 31Z M0 31 9 45 0 56 -9 45Z M0 81 10 78 0 113 -10 78Z M0 119 7 110 0 154 -7 110Z"/>
+    <g id="ala">
+      <path fill-rule="evenodd" d="M0 21Q39 31 50 65L67 101 44 95 59 111 13 137 27 120 44 109 30 96 45 83Q34 46 0 27Z"/>
+      <path fill-rule="evenodd" d="M12 136 35 104 25 107 15 98 11 113 19 111Z M49 56 65 68 74 98 61 78Z"/>
+      <path fill-rule="evenodd" d="M0 72 33 56 40 78 24 95 11 91 16 78 0 84Z M10 75 34 65Q29 84 10 75Z"/>
+      <path fill-rule="evenodd" d="M11 48 26 54 6 64Z"/>
+    </g>
+    <use href="#ala" transform="scale(-1 1)"/>
+  </g>
+</svg>
