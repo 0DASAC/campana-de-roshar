@@ -10,19 +10,22 @@
     "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
+    "@better-auth/prisma-adapter": "^1.7.32",
+    "@node-rs/argon2": "^2.2.2",
+    "@roshar/contracts": "workspace:*",
+    "@roshar/database": "workspace:*",
+    "better-auth": "^1.7.32",
     "next": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "@roshar/contracts": "workspace:*",
-    "@roshar/database": "workspace:*"
+    "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@roshar/typescript-config": "workspace:*",
     "@roshar/eslint-config": "workspace:*",
-    "typescript": "catalog:",
-    "eslint": "catalog:",
+    "@roshar/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
-    "@types/react-dom": "catalog:"
+    "@types/react-dom": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
   }
 }

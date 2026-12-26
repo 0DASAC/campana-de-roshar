@@ -264,3 +264,73 @@ model Conexion {
   @@id([talentoAId, talentoBId])
   @@index([talentoBId])
 }
+
+model Usuario {
+  id               String    @id
+  nombre           String
+  nombreUsuario    String    @unique
+  correo           String    @unique
+  correoVerificado Boolean   @default(false)
+  imagen           String?
+  rol              String    @default("jugador")
+  bloqueado        Boolean   @default(false)
+  motivoBloqueo    String?
+  bloqueoHasta     DateTime?
+  creadoEn         DateTime  @default(now())
+  actualizadoEn    DateTime  @updatedAt
+  sesiones         Sesion[]
+  cuentas          Cuenta[]
+}
+
+model Sesion {
+  id             String   @id
+  usuarioId      String
+  usuario        Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  token          String   @unique
+  expiraEn       DateTime
+  direccionIp    String?
+  agenteUsuario  String?
+  suplantadaPor  String?
+  creadoEn       DateTime @default(now())
+  actualizadoEn  DateTime @updatedAt
+
+  @@index([usuarioId])
+}
+
+model Cuenta {
+  id                     String    @id
+  usuarioId              String
+  usuario                Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  cuentaId               String
+  proveedorId            String
+  contrasenia            String?
+  tokenAcceso            String?
+  tokenRenovacion        String?
+  tokenIdentidad         String?
+  accesoExpiraEn         DateTime?
+  renovacionExpiraEn     DateTime?
+  alcance                String?
+  creadoEn               DateTime  @default(now())
+  actualizadoEn          DateTime  @updatedAt
+
+  @@unique([proveedorId, cuentaId])
+  @@index([usuarioId])
+}
+
+model Verificacion {
+  id            String   @id
+  identificador String
+  valor         String
+  expiraEn      DateTime
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  @@index([identificador])
+}
+
+model LimiteSolicitud {
+  id           String @id
+  clave        String @unique
+  cantidad     Int
+  ultimaPeticion BigInt
+}
