@@ -10,6 +10,7 @@ CREATE TABLE "Principal" (
     "nombre" TEXT NOT NULL,
     "tipo" "TipoPrincipal" NOT NULL,
     "imagen" TEXT NOT NULL,
+    "icono" TEXT,
 
     CONSTRAINT "Principal_pkey" PRIMARY KEY ("id")
 );

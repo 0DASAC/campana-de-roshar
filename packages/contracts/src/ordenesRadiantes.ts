@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 const conexionSchema = z.object({ talentoAId: z.string(), talentoBId: z.string() });
 export const ordenRadianteSchema = z.object({
-  id: z.string(), nombre: z.string(), imagen: z.string(), tipo: z.literal('ordenRadiante'),
+  id: z.string(), nombre: z.string(), imagen: z.string(), icono: z.string().nullable(), tipo: z.literal('ordenRadiante'),
   especialidades: z.array(z.object({ id: z.string(), nombre: z.string(), orden: z.number().int() })),
   talentos: z.array(z.object({
     id: z.string(), nombre: z.string(), texto: z.string(), tipoAccion: z.string(),

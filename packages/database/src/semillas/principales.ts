@@ -7,7 +7,10 @@ export type PrincipalJson = { id: string; nombre: string; habilidadInicial: Entr
 export async function cargarPrincipales(cliente: PrismaClient, principales: PrincipalJson[], tipo: 'camino' | 'ordenRadiante', carpeta: string): Promise<void> {
   await cliente.$transaction(async tx => {
     for (const camino of principales) {
-      const principal = { id: camino.id, nombre: camino.nombre, tipo, imagen: `/${carpeta}/${camino.id}.png` };
+      const principal = {
+        id: camino.id, nombre: camino.nombre, tipo, imagen: `/${carpeta}/${camino.id}.png`,
+        icono: `/${carpeta}/iconos/${camino.id}.svg`,
+      };
       await tx.principal.upsert({ where: { id: camino.id }, create: principal, update: principal });
       const talentos = new Set<string>();
       async function guardar(entrada: Entrada, especialidadId: string | null, columna: number | null) {

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="#245ca3">
+  <title>Erudito · Libro y estrella</title>
+  <g transform="translate(80 0)">
+    <path fill-rule="evenodd" d="M0 4 8 39 30 48 8 56 0 84 -8 56 -30 48 -8 39Z M0 28 5 47 0 61 -5 47Z M0 92 5 102 4 139 0 154 -4 139 -5 102Z"/>
+    <g id="ala">
+      <path fill-rule="evenodd" d="M8 89Q25 59 59 55L50 114Q28 115 8 132Z M15 91 14 117Q26 108 43 107L49 66Q27 74 15 91Z"/>
+      <path fill-rule="evenodd" d="M65 64 74 56 60 126Q31 123 8 140L8 136Q27 119 55 119Z"/>
+      <path fill-rule="evenodd" d="M21 92Q31 81 43 78L40 86 20 98Z M19 103 38 92 37 99 19 109Z"/>
+      <path fill-rule="evenodd" d="M15 35 26 18 27 30 40 37Z M17 62 41 55 28 59 20 67Z"/>
+    </g>
+    <use href="#ala" transform="scale(-1 1)"/>
+  </g>
+</svg>

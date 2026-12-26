@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="#087e92">
+  <title>Enviado · Sello alado</title>
+  <g transform="translate(80 0)">
+    <path fill-rule="evenodd" d="M0 41 8 60 25 72 19 100 0 118 -19 100 -25 72 -8 60Z M0 58 15 76 0 105 -15 76Z M0 67 8 77 0 94 -8 77Z M0 123 9 119 0 153 -9 119Z M0 7 5 30 0 37 -5 30Z"/>
+    <g id="ala">
+      <path fill-rule="evenodd" d="M10 39Q31 49 75 18Q67 39 33 51L56 49 27 64Z"/>
+      <path fill-rule="evenodd" d="M30 69Q59 58 72 44Q66 66 29 81Z M28 86 62 69Q58 83 26 96Z"/>
+      <path fill-rule="evenodd" d="M24 101 50 89 41 104 23 110 29 124 13 113Z M16 114 20 129 33 141 10 132Z"/>
+      <path fill-rule="evenodd" d="M9 29 22 18 21 32 12 36Z"/>
+    </g>
+    <use href="#ala" transform="scale(-1 1)"/>
+  </g>
+</svg>
