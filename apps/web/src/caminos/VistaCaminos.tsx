@@ -1,16 +1,11 @@
-// Presenta los caminos y sus especialidades con acceso al árbol de talentos.
-import { useEffect, useState } from 'react';
+import type { Camino } from '@roshar/contracts';
 import { Link } from 'react-router';
 import { Aviso, CabeceraPagina, Panel } from '../componentes/Controles';
 import estilos from '../componentes/Catalogo.module.css';
 import { Icono } from '../componentes/Icono';
 import { rutaCaminos, rutaInicio } from '../rutas/rutas';
 import { IconoPrincipal } from '../componentes/IconoPrincipal';
-import { cargarCaminos, type Camino } from './servicios/caminos';
-export function VistaCaminos() {
-  const [caminos, cambiar] = useState<Camino[] | null>(null);
-  const [error, cambiarError] = useState(false);
-  useEffect(() => { const control = new AbortController(); cargarCaminos(control.signal).then(cambiar).catch(() => { if (!control.signal.aborted) cambiarError(true); }); return () => control.abort(); }, []);
+export function VistaCaminos({ caminos, error }: { caminos: Camino[] | null; error: boolean }) {
   return <>
     <CabeceraPagina antetitulo="El Archivo de las Tormentas"><h1>Caminos heroicos</h1></CabeceraPagina>
     <Panel className={estilos.registro}>

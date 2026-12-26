@@ -1,12 +1,12 @@
-// Muestra el banner y los talentos de un camino con sus conexiones.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
+// Mide las conexiones iniciales y presenta los talentos del camino seleccionado.
+import { useLayoutEffect, useRef, useState } from 'react';
+import type { Camino } from '@roshar/contracts';
+import { Link } from 'react-router';
 import { Aviso, CabeceraPagina } from '../componentes/Controles';
 import { rutaCaminos } from '../rutas/rutas';
 import estilos from './caminos.module.css';
 import { GrafoEspecialidad, TarjetaTalento } from './GrafoEspecialidad';
 import { IconoPrincipal } from '../componentes/IconoPrincipal';
-import { cargarCaminos, type Camino } from './servicios/caminos';
 
 function ConexionesIniciales({ camino }: { camino: Camino }) {
   const referencia = useRef<SVGSVGElement>(null);
@@ -64,21 +64,7 @@ function ConexionesIniciales({ camino }: { camino: Camino }) {
   return <svg ref={referencia} className={estilos.lineas} aria-hidden="true">{trazos.map((trazo, indice) => <path key={indice} d={trazo} />)}</svg>;
 }
 
-export function VistaDetalleCamino() {
-  const { id } = useParams();
-  const [caminos, cambiar] = useState<Camino[] | null>(null);
-  const [error, cambiarError] = useState(false);
-  useEffect(() => { const control = new AbortController(); cargarCaminos(control.signal).then(cambiar).catch(() => { if (!control.signal.aborted) cambiarError(true); }); return () => control.abort(); }, []);
-  const camino = caminos?.find(c => c.id === id);
-  useEffect(() => {
-    if (!camino) return;
-    const anterior = document.body.style.getPropertyValue('--imagen-banner');
-    document.body.style.setProperty('--imagen-banner', `url(${JSON.stringify(camino.imagen)})`);
-    return () => {
-      if (anterior) document.body.style.setProperty('--imagen-banner', anterior);
-      else document.body.style.removeProperty('--imagen-banner');
-    };
-  }, [camino]);
+export function VistaDetalleCamino({ camino, cargando, error }: { camino: Camino | undefined; cargando: boolean; error: boolean }) {
   return <>
     <CabeceraPagina antetitulo="Caminos heroicos" acciones={
       <Link className={estilos.volver} to={rutaCaminos}>Volver a caminos</Link>
@@ -86,14 +72,14 @@ export function VistaDetalleCamino() {
       <h1><IconoPrincipal icono={camino?.icono} tamano="detalle" />{camino?.nombre ?? 'Camino heroico'}</h1>
     </CabeceraPagina>
     {error ? <Aviso error>No se pudo cargar el camino.</Aviso> :
-      !caminos ? <Aviso>Cargando camino…</Aviso> :
+      cargando ? <Aviso>Cargando camino…</Aviso> :
       !camino ? <Aviso>No se encontró el camino.</Aviso> :
       <div className={estilos.camino}>
         <ConexionesIniciales camino={camino} />
         {camino.talentos.filter(t => !t.especialidadId).map(t =>
-          <TarjetaTalento key={t.id} talento={t} principal />)}
+          <TarjetaTalento key={t.id} talento={t} talentos={camino.talentos} principal />)}
         <div className={estilos.especialidades}>
-          {camino.especialidades.map(e => <GrafoEspecialidad key={e.id} id={e.id} nombre={e.nombre}
+          {camino.especialidades.map(e => <GrafoEspecialidad todosLosTalentos={camino.talentos} key={e.id} id={e.id} nombre={e.nombre}
             talentos={camino.talentos.filter(t => t.especialidadId === e.id)} />)}
         </div>
       </div>}

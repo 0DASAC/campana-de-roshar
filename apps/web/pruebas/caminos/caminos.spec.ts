@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 test('el catálogo abre el árbol completo y restaura el fondo al volver', async ({ page }) => {
-  const especialidades = ['Espía', 'Ladrón', 'Asesino'].map(nombre => ({ id: nombre, nombre }));
+  const especialidades = ['Espía', 'Ladrón', 'Asesino'].map((nombre, orden) => ({ id: nombre, nombre, orden }));
   await page.route('**/api/caminos', ruta => ruta.fulfill({ json: [{
-    id: 'agente', nombre: 'Agente', imagen: '/caminos/agente.png', especialidades,
+    id: 'agente', nombre: 'Agente', tipo: 'camino', icono: null, imagen: '/caminos/agente.png', especialidades,
     talentos: especialidades.flatMap(({ id }) => [1, 2].map(columna => ({
       id: id + columna, nombre: 'Talento de prueba', texto: 'Descripción del talento.',
-      especialidadId: id, fila: 1, columna, tipoAccion: 'Siempre activo', conexionesA: [], conexionesB: [],
+      especialidadId: id, fila: 1, columna, tipoAccion: 'Siempre activo', prerrequisito: null, conexionesA: [], conexionesB: [],
     }))),
   }] }));
   await page.goto('/enciclopedia/caminos');
@@ -29,12 +29,12 @@ test('los talentos son opacos, conservan su altura y se conectan sin diagonales'
   const talentos = [1, 2, 3, 4].map(numero => ({
     id: String(numero), nombre: 'Talento', texto: numero === 1 ? 'Texto largo. '.repeat(25) : 'Breve.',
     especialidadId: 'espia', fila: numero === 1 ? 1 : numero - 1, columna: numero === 2 ? 2 : 1,
-    tipoAccion: 'Siempre activo', conexionesB: [],
+    tipoAccion: 'Siempre activo', prerrequisito: null, conexionesB: [],
     conexionesA: numero === 1 ? ['2', '3', '4'].map(talentoBId => ({ talentoAId: '1', talentoBId })) : [],
   }));
   await page.route('**/api/caminos', ruta => ruta.fulfill({ json: [{
-    id: 'agente', nombre: 'Agente', imagen: '/caminos/agente.png',
-    especialidades: [{ id: 'espia', nombre: 'Espía' }], talentos,
+    id: 'agente', nombre: 'Agente', tipo: 'camino', icono: null, imagen: '/caminos/agente.png',
+    especialidades: [{ id: 'espia', nombre: 'Espía', orden: 0 }], talentos,
   }] }));
   await page.goto('/enciclopedia/caminos/agente');
   const tarjetas = page.getByRole('article');
@@ -51,8 +51,8 @@ test('los talentos son opacos, conservan su altura y se conectan sin diagonales'
 });
 
 test('conecta el principal con cada especialidad y sus dos talentos iniciales', async ({ page }) => {
-  const especialidades = ['Espía', 'Ladrón', 'Asesino'].map(nombre => ({ id: nombre, nombre }));
-  const comun = { texto: 'Texto', tipoAccion: 'Siempre activo', conexionesA: [], conexionesB: [] };
+  const especialidades = ['Espía', 'Ladrón', 'Asesino'].map((nombre, orden) => ({ id: nombre, nombre, orden }));
+  const comun = { texto: 'Texto', tipoAccion: 'Siempre activo', prerrequisito: null, conexionesA: [], conexionesB: [] };
   const iniciales = especialidades.flatMap(({ id }) => [1, 2].map(columna => ({
     ...comun, id: id + columna, nombre: 'Inicial', especialidadId: id, fila: 1, columna,
   })));
@@ -61,7 +61,7 @@ test('conecta el principal con cada especialidad y sus dos talentos iniciales', 
     conexionesB: iniciales.map(t => ({ talentoAId: t.id, talentoBId: 'principal' })),
   };
   await page.route('**/api/caminos', ruta => ruta.fulfill({ json: [{
-    id: 'agente', nombre: 'Agente', imagen: '/caminos/agente.png', especialidades, talentos: [principal, ...iniciales],
+    id: 'agente', nombre: 'Agente', tipo: 'camino', icono: null, imagen: '/caminos/agente.png', especialidades, talentos: [principal, ...iniciales],
   }] }));
   await page.goto('/enciclopedia/caminos/agente');
   const trazos = page.locator('div:has(> [data-talento="principal"]) > svg path');
