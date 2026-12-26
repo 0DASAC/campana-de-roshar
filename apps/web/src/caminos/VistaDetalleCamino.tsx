@@ -4,8 +4,7 @@ import { Link, useParams } from 'react-router';
 import { CabeceraPagina, Panel } from '../componentes/Controles';
 import { rutaCaminos } from '../rutas/rutas';
 import estilos from './caminos.module.css';
-type Conexion = { talentoAId: string; talentoBId: string };
-type Talento = { id: string; nombre: string; texto: string; tipoAccion: string; prerrequisito: string | null; especialidadId: string | null; fila: number | null; columna: number | null; conexionesA: Conexion[]; conexionesB: Conexion[] };
+import { GrafoEspecialidad, TarjetaTalento, type Talento } from './GrafoEspecialidad';
 type Camino = { id: string; nombre: string; imagen: string; especialidades: { id: string; nombre: string }[]; talentos: Talento[] };
 export function VistaDetalleCamino() {
   const { id } = useParams();
@@ -22,6 +21,5 @@ export function VistaDetalleCamino() {
       else document.body.style.removeProperty('--imagen-banner');
     };
   }, [camino]);
-  const talentoVista = (t: Talento) => <article className={estilos.talento} key={t.id}><h3>{t.nombre}</h3><p>{t.tipoAccion}</p><p>{t.texto}</p>{t.prerrequisito && <p>Prerrequisito: {t.prerrequisito}</p>}<p>Conectado con: {[...t.conexionesA, ...t.conexionesB].map(c => camino?.talentos.find(o => o.id === (c.talentoAId === t.id ? c.talentoBId : c.talentoAId))?.nombre).filter(Boolean).join(', ') || 'ningún talento'}</p></article>;
-  return <><CabeceraPagina antetitulo="Caminos heroicos"><h1>{camino?.nombre ?? 'Camino heroico'}</h1></CabeceraPagina><Panel><Link to={rutaCaminos}>Volver a caminos</Link>{error ? <p>No se pudo cargar el camino.</p> : !caminos ? <p>Cargando camino…</p> : !camino ? <p>No se encontró el camino.</p> : <>{camino.talentos.filter(t => !t.especialidadId).map(talentoVista)}{camino.especialidades.map(e => <section key={e.id}><h2>{e.nombre}</h2><div className={estilos.talentos}>{camino.talentos.filter(t => t.especialidadId === e.id).sort((a,b) => (a.fila ?? 0) - (b.fila ?? 0) || (a.columna ?? 0) - (b.columna ?? 0)).map(talentoVista)}</div></section>)}</>}</Panel></>;
+  return <><CabeceraPagina antetitulo="Caminos heroicos"><h1>{camino?.nombre ?? 'Camino heroico'}</h1></CabeceraPagina><Panel><Link to={rutaCaminos}>Volver a caminos</Link>{error ? <p>No se pudo cargar el camino.</p> : !caminos ? <p>Cargando camino…</p> : !camino ? <p>No se encontró el camino.</p> : <><div className={estilos.camino}>{camino.talentos.filter(t => !t.especialidadId).map(t => <TarjetaTalento key={t.id} talento={t} principal />)}<div className={estilos.especialidades}>{camino.especialidades.map(e => <GrafoEspecialidad key={e.id} nombre={e.nombre} talentos={camino.talentos.filter(t => t.especialidadId === e.id)} />)}</div></div></>}</Panel></>;
 }

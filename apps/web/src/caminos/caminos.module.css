@@ -1,2 +1,14 @@
-.talentos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
-.talento { padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; }
+.camino { margin-top: 2rem; }
+.principal { max-width: 42rem; margin: 0 auto 2rem; border: 2px solid var(--oro); }
+.especialidades { display: grid; grid-template-columns: repeat(3, minmax(28rem, 1fr)); gap: 1.5rem; overflow-x: auto; padding: 0 .25rem 1rem; }
+.especialidad h2 { margin: 0; padding: .6rem; text-align: center; background: var(--oro); color: var(--barra); text-transform: uppercase; }
+.grafo { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; padding: 2rem 0; align-items: stretch; }
+.lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.lineas line { stroke: var(--oro); stroke-width: 3; }
+.celda { position: relative; z-index: 1; }
+.talento { height: 100%; padding: 1rem; background: var(--papel); color: var(--tinta); border: 1px solid var(--borde); }
+.talento h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.talento p { margin: .4rem 0 0; white-space: pre-line; }
+.prerrequisito { font-style: italic; }
+
+.soloLectura { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
