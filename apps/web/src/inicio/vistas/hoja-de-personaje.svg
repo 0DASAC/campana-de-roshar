@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" color="#314374" fill="currentColor">
+  <title>Hoja de personaje</title>
+  <g fill="none" stroke="currentColor" stroke-width="4">
+    <circle cx="120" cy="120" r="94" pathLength="360" stroke-dasharray="36 9" transform="rotate(4.5 120 120)"/>
+  </g>
+  <g id="remate">
+    <path d="M120 3 125 10 120 17 115 10ZM120 19 123 29 120 44 117 29ZM46 40 66 66 40 46ZM36 32 40 36 36 40 32 36Z"/>
+  </g>
+  <use href="#remate" transform="rotate(90 120 120)"/>
+  <use href="#remate" transform="rotate(180 120 120)"/>
+  <use href="#remate" transform="rotate(270 120 120)"/>
+  <path fill-rule="evenodd" d="M55 59H151L169 77V85L162 91V81H147V66H62V154H55Z M151 65V77H163Z"/>
+  <path d="M47 159H116L112 166H55Q57 176 68 176H133Q127 172 127 162L134 151V161Q134 177 148 176Q161 175 161 161V137L169 126V161Q169 183 148 183H67Q47 183 47 159Z"/>
+  <circle cx="96" cy="101" r="24" fill="none" stroke="currentColor" stroke-width="4"/>
+  <path d="M78 115Q80 109 90 107V104Q82 99 87 89Q96 80 105 89Q110 99 102 104V107Q112 109 114 115L106 121H86Z
+    M129 91H149L144 96H129Z M129 103H140L135 108H129Z M72 133H119L116 138H72Z M72 145H111L108 150H72Z"/>
+  <path d="M114 176Q132 130 179 91Q144 126 126 164Z
+    M128 144Q133 120 147 107L148 116 153 100Q167 84 193 76L188 99 171 107 185 106 175 121 157 126 167 127 144 141 155 125 186 82Q152 110 128 144Z"/>
+</svg>

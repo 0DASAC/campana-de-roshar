@@ -3,8 +3,9 @@ import { rutaCaminos } from '../../rutas/rutas';
 import { Link } from 'react-router';
 import { Boton, CabeceraPagina } from '../../componentes/Controles';
 import { Icono } from '../../componentes/Icono';
-import escudo from '../../objetos/catalogo/ilustraciones/escudo.svg';
 import iconoCaminos from './caminos-heroicos.svg';
+import iconoHoja from './hoja-de-personaje.svg';
+import iconoObjetos from './objetos.svg';
 import glifoRadiante from './ordenes-radiantes.svg';
 import { rutaEstados, rutaCartasEvento, rutaEjemplo, rutaObjetos, rutaPersonajes } from '../../rutas/rutas';
 import estilos from './Inicio.module.css';
@@ -34,7 +35,7 @@ export function VistaInicio() {
         <Link className={estilos.entrada} to={rutaOrdenesRadiantes}><img src={glifoRadiante} alt="" /><div><h3>Órdenes radiantes</h3><p>Consulta las órdenes radiantes y sus especialidades.</p><strong>Ver órdenes <Icono nombre="abrir" /></strong></div></Link>
         <Link className={estilos.entrada} to={rutaCaminos}><img src={iconoCaminos} alt="" /><div><h3>Caminos heroicos</h3><p>Consulta los caminos y sus especialidades.</p><strong>Ver caminos <Icono nombre="abrir" /></strong></div></Link>
         <Link className={estilos.entrada} to={rutaEjemplo}>
-          <img src="/bitacora.svg" alt="" />
+          <img src={iconoHoja} alt="" />
           <div>
             <h3>Hoja de personaje</h3>
             <p>Descubre cómo se combinan los atributos y los puntos de habilidad en una ficha de ejemplo.</p>
@@ -42,7 +43,7 @@ export function VistaInicio() {
           </div>
         </Link>
         <Link className={estilos.entrada} to={rutaObjetos}>
-          <img src={escudo} alt="" />
+          <img src={iconoObjetos} alt="" />
           <div>
             <h3>Catálogo de objetos</h3>
             <p>Elige un objeto para abrir su carta y consultar sus propiedades y usos.</p>
