@@ -1,0 +1,2311 @@
+{
+  "leyenda": {
+    ">": "1 acción",
+    ">>": "2 acciones",
+    ">>>": "3 acciones",
+    "▷": "Acción gratuita",
+    "↩": "Reacción",
+    "★": "Activación especial",
+    "∞": "Siempre activo"
+  },
+  "simbolosEnTexto": {
+    "[Oportunidad]": "Rombo dentro de un círculo",
+    "[Complicación]": "Sol dentado"
+  },
+  "grafo": {
+    "dirigido": false,
+    "descripcion": "Cada conexión contiene los identificadores de los dos extremos de una línea. Las especialidades y los puntos de unión también son nodos. Las filas se cuentan desde arriba en cada subrama. Los prerrequisitos se transcriben por separado."
+  },
+  "caminos": [
+    {
+      "id": "agente",
+      "nombre": "Agente",
+      "tipo": "Camino heroico",
+      "fotos": [
+        "20261221_223923.jpg",
+        "20261221_223938.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "agente_principal",
+        "titulo": "Oportunista",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": null,
+        "texto": "Una vez por ronda, puedes volver a tirar tu dado de trama."
+      },
+      "especialidades": [
+        {
+          "id": "agente_investigador",
+          "nombre": "Investigador",
+          "foto": "20261221_223923.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "agente_investigador_i1",
+                "fila": 1,
+                "titulo": "Ojo avizor",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "Deducción 1 o más",
+                "texto": "Usa Oportunista sobre el dado de trama de un aliado dispuesto a que lo hagas y que se encuentre a 6 metros o menos de ti."
+              },
+              {
+                "id": "agente_investigador_i2",
+                "fila": 2,
+                "titulo": "Análisis rápido",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": null,
+                "texto": "Gasta 2 puntos de concentración para obtener >> para pruebas cognitivas con los talentos Usar una habilidad, Obtener ventaja o un talento de Agente."
+              },
+              {
+                "id": "agente_investigador_i3",
+                "fila": 3,
+                "titulo": "Recopilar pruebas",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Perspicacia 2 o más",
+                "texto": "Obtienes pericia en Códigos legales. Cuando superas una prueba cognitiva contra un objetivo, pasas a estar Concentrado."
+              },
+              {
+                "id": "agente_investigador_i4",
+                "fila": 4,
+                "titulo": "Instintos de sabueso",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Deducción 3 o más",
+                "texto": "Obtienes una ventaja en pruebas cognitivas contra personajes de los que conoces su motivación; sabes cuándo te están mintiendo."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "agente_investigador_d1",
+                "fila": 1,
+                "titulo": "Haz que hablen",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "Perspicacia 2 o más",
+                "texto": "Gasta 1 punto de concentración para realizar una prueba de Deducción contra Espiritual para averiguar las motivaciones del objetivo. Durante esta escena, puedes subir la apuesta en las pruebas para aprovecharte de esas motivaciones."
+              },
+              {
+                "id": "agente_investigador_d2",
+                "fila": 2,
+                "titulo": "Torvo",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Para resistirse a tu influencia, un personaje debe gastar tanta concentración adicional como tu rango."
+              },
+              {
+                "id": "agente_investigador_d3",
+                "fila": 3,
+                "titulo": "Robusto",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Obtienes +1 de salud máxima por nivel (incluyendo los niveles anteriores)."
+              },
+              {
+                "id": "agente_investigador_d4",
+                "fila": 4,
+                "titulo": "Cerrar el caso",
+                "accion": ">>>",
+                "tipoAccion": "3 acciones",
+                "prerrequisito": "Deducción 3 o más",
+                "texto": "Gasta 3 puntos de concentración para realizar una prueba de Deducción contra Cognitiva; obtienes una ventaja si conoces las motivaciones del objetivo. Si fracasas, el objetivo obtiene una ventaja contra ti. Si la superas, se echa atrás."
+              }
+            ]
+          }
+        },
+        {
+          "id": "agente_espia",
+          "nombre": "Espía",
+          "foto": "20261221_223938.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "agente_espia_i1",
+                "fila": 1,
+                "titulo": "Desenlace seguro",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Perspicacia 2 o más",
+                "texto": "Cuando uses Oportunista, gasta 2 puntos de concentración para cambiar [Oportunidad] a [Complicación]4, o cualquier [Complicación] a [Oportunidad]."
+              },
+              {
+                "id": "agente_espia_i2",
+                "fila": 2,
+                "titulo": "Serenidad",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Aumenta tus Defensas cognitiva y espiritual en 2."
+              },
+              {
+                "id": "agente_espia_i3",
+                "fila": 3,
+                "titulo": "Derribo sutil",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "Perspicacia 3 o más",
+                "texto": "Haz un ataque sin armas con Perspicacia contra Cognitiva de un objetivo que no se lo espera, subiendo la apuesta. Si impactas, no se puede comunicar."
+              },
+              {
+                "id": "agente_espia_i4",
+                "fila": 4,
+                "titulo": "Fachada volátil",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Engaño 3 o más",
+                "texto": "Disfrázate usando Engaño sin necesidad de suministros físicos. El primer personaje que te descubra, quedará Sorprendido."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "agente_espia_d1",
+                "fila": 1,
+                "titulo": "Excusa plausible",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "Engaño 1 o más",
+                "texto": "Obtienes pericia en Juegos de manos. Si te descubren merodeando de manera sospechosa, gasta 2 puntos de concentración para fingir inocencia."
+              },
+              {
+                "id": "agente_espia_d2",
+                "fila": 2,
+                "titulo": "Tapadera",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Obtienes una identidad falsa y una pericia cultural relevante."
+              },
+              {
+                "id": "agente_espia_d3",
+                "fila": 3,
+                "titulo": "Poderoso",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando impactas con un arma o un ataque sin armas, por cada > gastada, inflige daño adicional equivalente a 1 + tu rango."
+              },
+              {
+                "id": "agente_espia_d4",
+                "fila": 4,
+                "titulo": "Contactos en la alta sociedad",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Patrocinador de la alta sociedad",
+                "texto": "Obtienes pericia en Alta sociedad. Gasta 2 puntos de concentración para añadir [Oportunidad] a una prueba para interactuar con la alta sociedad."
+              }
+            ]
+          }
+        },
+        {
+          "id": "agente_ladron",
+          "nombre": "Ladrón",
+          "foto": "20261221_223938.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "agente_ladron_i1",
+                "fila": 1,
+                "titulo": "Comportamiento arriesgado",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Perspicacia 2 o más",
+                "texto": "Gasta 1 punto de concentración para subir la apuesta de tu prueba."
+              },
+              {
+                "id": "agente_ladron_i2",
+                "fila": 2,
+                "titulo": "Obstinarse",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Puedes volver a tirar con Oportunista, pero si sacas [Complicación], pierdes 2 puntos de concentración."
+              },
+              {
+                "id": "agente_ladron_i3",
+                "fila": 3,
+                "titulo": "Contactos en los bajos fondos",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Patrocinador o seguidor de los bajos fondos de la delincuencia",
+                "texto": "Obtienes pericia en Grupos delictivos. Gasta 2 puntos de concentración para añadir [Oportunidad] a una prueba social contra delincuentes."
+              },
+              {
+                "id": "agente_ladron_i4",
+                "fila": 4,
+                "titulo": "Charlatanería",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "Perspicacia 3 o más",
+                "texto": "Gasta 2 puntos de concentración para obtener >> para pruebas espirituales con los talentos Usar una habilidad, Obtener ventaja o un talento de Agente."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "agente_ladron_d1",
+                "fila": 1,
+                "titulo": "Golpe bajo",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Gasta 1 punto de concentración para hacer un ataque sin armas contra Cognitiva, subiendo la apuesta. Si impactas, el objetivo queda Aturdido."
+              },
+              {
+                "id": "agente_ladron_d2",
+                "fila": 2,
+                "titulo": "Paso firme",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu valor de movimiento se incrementa en 3. Reduce el daño por caídas y terreno peligroso en el doble de tu rango."
+              },
+              {
+                "id": "agente_ladron_d3",
+                "fila": 3,
+                "titulo": "Paso sombrío",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "Hurto 3 o más",
+                "texto": "Después de Destrabarte, gasta 2 puntos de concentración para realizar una prueba de Hurto contra Cognitiva de cada enemigo para ocultarte de ellos. Si estás a cubierto u oculto, obtienes una ventaja."
+              },
+              {
+                "id": "agente_ladron_d4",
+                "fila": 4,
+                "titulo": "Mano embaucadora",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "Hurto 3 o más",
+                "texto": "Gasta 2 puntos de concentración para obtener 2 para pruebas físicas con los talentos Usar una habilidad, Obtener ventaja o un talento de Agente."
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [],
+      "conexiones": [
+        [
+          "agente_principal",
+          "agente_investigador"
+        ],
+        [
+          "agente_investigador",
+          "agente_investigador_i1"
+        ],
+        [
+          "agente_investigador",
+          "agente_investigador_d1"
+        ],
+        [
+          "agente_investigador_i1",
+          "agente_investigador_i2"
+        ],
+        [
+          "agente_investigador_i2",
+          "agente_investigador_i3"
+        ],
+        [
+          "agente_investigador_d1",
+          "agente_investigador_d2"
+        ],
+        [
+          "agente_investigador_d2",
+          "agente_investigador_d3"
+        ],
+        [
+          "agente_investigador_d3",
+          "agente_investigador_i4"
+        ],
+        [
+          "agente_investigador_d3",
+          "agente_investigador_d4"
+        ],
+        [
+          "agente_principal",
+          "agente_espia"
+        ],
+        [
+          "agente_espia",
+          "agente_espia_i1"
+        ],
+        [
+          "agente_espia",
+          "agente_espia_d1"
+        ],
+        [
+          "agente_espia_i1",
+          "agente_espia_i2"
+        ],
+        [
+          "agente_espia_d1",
+          "agente_espia_d2"
+        ],
+        [
+          "agente_espia_d2",
+          "agente_espia_i3"
+        ],
+        [
+          "agente_espia_i3",
+          "agente_espia_i4"
+        ],
+        [
+          "agente_espia_d2",
+          "agente_espia_d3"
+        ],
+        [
+          "agente_espia_d2",
+          "agente_espia_d4"
+        ],
+        [
+          "agente_principal",
+          "agente_ladron"
+        ],
+        [
+          "agente_ladron",
+          "agente_ladron_i1"
+        ],
+        [
+          "agente_ladron",
+          "agente_ladron_d1"
+        ],
+        [
+          "agente_ladron_i1",
+          "agente_ladron_i2"
+        ],
+        [
+          "agente_ladron_i2",
+          "agente_ladron_i3"
+        ],
+        [
+          "agente_ladron_i2",
+          "agente_ladron_i4"
+        ],
+        [
+          "agente_ladron_d1",
+          "agente_ladron_d2"
+        ],
+        [
+          "agente_ladron_d2",
+          "agente_ladron_d3"
+        ],
+        [
+          "agente_ladron_d2",
+          "agente_ladron_d4"
+        ]
+      ]
+    },
+    {
+      "id": "cazador",
+      "nombre": "Cazador",
+      "tipo": "Camino heroico",
+      "fotos": [
+        "20261221_224052.jpg",
+        "20261221_224126.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "cazador_principal",
+        "titulo": "Buscar presa",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": null,
+        "texto": "Elige un personaje para que sea tu presa; obtienes una ventaja en todas las pruebas para encontrarla, atacarla y estudiarla."
+      },
+      "especialidades": [
+        {
+          "id": "cazador_arquero",
+          "nombre": "Arquero",
+          "foto": "20261221_224052.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "cazador_arquero_i1",
+                "fila": 1,
+                "titulo": "Disparo de seguimiento",
+                "accion": ">>>",
+                "tipoAccion": "3 acciones",
+                "prerrequisito": "Percepción 2 o más",
+                "texto": "Muévete 1,5 metros y haz un ataque a distancia. Si impactas o haces un rasguño, el objetivo se convierte en tu presa."
+              },
+              {
+                "id": "cazador_arquero_i2",
+                "fila": 2,
+                "titulo": "Ojo agudo",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Observa a un objetivo y luego realiza una prueba de Percepción contra Cognitiva para averiguar cuál es su defensa o atributo más bajo, o si su salud, concentración o Investidura están por debajo de la mitad."
+              },
+              {
+                "id": "cazador_arquero_i3",
+                "fila": 3,
+                "titulo": "Explotar debilidad",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "Percepción 3 o más",
+                "texto": "Obtienes ventaja sobre tu presa sin gastar >."
+              },
+              {
+                "id": "cazador_arquero_i4",
+                "fila": 4,
+                "titulo": "Salva implacable",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Agilidad 3 o más",
+                "texto": "Puedes usar Acometida contra tu presa más de una vez por turno con la misma arma a distancia."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "cazador_arquero_d1",
+                "fila": 1,
+                "titulo": "Entrenamiento de combate",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Obtienes pericia en un arma, en una armadura y en Vida militar. Una vez por ronda, haces un rasguño sin gastar concentración."
+              },
+              {
+                "id": "cazador_arquero_d2",
+                "fila": 2,
+                "titulo": "Puntería firme",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Agilidad 1 o más",
+                "texto": "Aumenta el alcance de tu arma en la mitad de su valor e inflige una cantidad de daño adicional igual a tus rangos en Percepción."
+              },
+              {
+                "id": "cazador_arquero_d3",
+                "fila": 3,
+                "titulo": "Paso atrás",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "Agilidad 2 o más",
+                "texto": "Después de hacer un ataque a distancia, gasta 2 puntos de concentración para usar Destrabarse sin gastar >, y usar Prevenirse si entras en una zona a cubierto o sin visión clara."
+              },
+              {
+                "id": "cazador_arquero_d4",
+                "fila": 4,
+                "titulo": "Robusto",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Obtienes +1 de salud máxima por nivel (incluyendo los niveles anteriores)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "cazador_asesino",
+          "nombre": "Asesino",
+          "foto": "20261221_224126.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "cazador_asesino_i1",
+                "fila": 1,
+                "titulo": "Golpe sorprendente",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Sigilo 1 o más",
+                "texto": "Haz un ataque sin armas o con un arma improvisada contra Cognitiva. Con un impacto o un rasguño, el objetivo queda Sorprendido."
+              },
+              {
+                "id": "cazador_asesino_i2",
+                "fila": 2,
+                "titulo": "Estocada fatal",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "Percepción 3 o más",
+                "texto": "Ataca a un objetivo desprevenido con un arma cuerpo a cuerpo contra Cognitiva. Añades 4d4 de daño y obtienes dos ventajas si el arma es Discreta. Las tiradas de daño máximo aplican una penalización a la tirada de lesión."
+              },
+              {
+                "id": "cazador_asesino_i3",
+                "fila": 3,
+                "titulo": "Poderoso",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando impactas con un arma o un ataque sin armas, por cada > gastada, inflige daño adicional equivalente a 1 o más tu rango."
+              },
+              {
+                "id": "cazador_asesino_i4",
+                "fila": 4,
+                "titulo": "Acometidas rápidas",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Gasta 1 punto de concentración para realizar una segunda Acometida con la misma arma."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "cazador_asesino_d1",
+                "fila": 1,
+                "titulo": "Filo asesino",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Percepción 2 o más",
+                "texto": "Obtienes pericia en Cuchillo y Honda. Estas armas obtienen los rasgos de experto Mortífera y Preparación rápida."
+              },
+              {
+                "id": "cazador_asesino_d2",
+                "fila": 2,
+                "titulo": "Seguimiento",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Sigilo 2 o más",
+                "texto": "Tu presa sufre una desventaja para sentirte y tú obtienes una ventaja para evitar que te detecte. Cuando tienes éxito contra Espiritual mientras estás a cubierto u oculto, gasta 3 puntos de concentración para designar a dicho objetivo como tu presa."
+              },
+              {
+                "id": "cazador_asesino_d3",
+                "fila": 3,
+                "titulo": "Mirada fría",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Después de derrotar a tu presa, recupera 1 punto de concentración y elige una nueva."
+              },
+              {
+                "id": "cazador_asesino_d4",
+                "fila": 4,
+                "titulo": "Eludir",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Sigilo 3 o más",
+                "texto": "Obtienes una ↩ adicional para Esquivar si no llevas puesta una armadura con valor de desvío 2 o superior."
+              }
+            ]
+          }
+        },
+        {
+          "id": "cazador_rastreador",
+          "nombre": "Rastreador",
+          "foto": "20261221_224126.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "cazador_rastreador_i1",
+                "fila": 1,
+                "titulo": "Trampa mortal",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "Supervivencia 1 o más",
+                "texto": "Ocultas una trampa de 1,5 metros para enredar o empalar.\nTrampa enredadora: prueba de Supervivencia contra Cognitiva, tira 2d4 de daño por golpe. El objetivo queda Inmovilizado y la zona se convierte en terreno difícil.\nTrampa de empalamiento: prueba de Supervivencia contra Física, tira 2d4 de daño por laceración. El objetivo queda Afligido [daño vital igual a 3 + tus grados en Supervivencia]."
+              },
+              {
+                "id": "cazador_rastreador_i2",
+                "fila": 2,
+                "titulo": "Trampero experimentado",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Percepción 2 o más",
+                "texto": "Consigues recursos fácilmente para una cantidad de personajes equivalente a tus grados en Supervivencia. Puedes crear herramientas naturales con Supervivencia. Tus Trampas mortales aumentan a 2d6 de daño y 2 rondas de duración."
+              },
+              {
+                "id": "cazador_rastreador_i3",
+                "fila": 3,
+                "titulo": "Paso firme",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu valor de movimiento se incrementa en 3. Reduce el daño por caídas y terreno peligroso en el doble de tu rango."
+              },
+              {
+                "id": "cazador_rastreador_i4",
+                "fila": 4,
+                "titulo": "Ventaja del cazador",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Supervivencia 3 o más",
+                "texto": "Tu compañero animal obtiene una ventaja contra tu presa. Tus Trampas mortales aumentan a 2d8 de daño y 3 rondas de duración."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "cazador_rastreador_d1",
+                "fila": 1,
+                "titulo": "Vínculo animal",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Compañero animal",
+                "texto": "Mientras tu compañero se encuentre a 3 metros o menos de ti, tus defensas aumentarán en 1. Usa ▷ para otorgar > o >> a tu compañero en tu turno. Puede usar Rastreo como >>: un objetivo al alcance de tu compañero se convierte en tu presa."
+              },
+              {
+                "id": "cazador_rastreador_d2",
+                "fila": 2,
+                "titulo": "Vínculo protector",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Tu compañero animal protege a un aliado que está a 9 metros o menos de ti, y dicho aliado obtiene tu bonificación de Vínculo animal en lugar de ti."
+              },
+              {
+                "id": "cazador_rastreador_d3",
+                "fila": 3,
+                "titulo": "Conexión salvaje",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Supervivencia 2 o más",
+                "texto": "Obtienes pericia en Cuidado de animales. La salud de tu compañero animal aumenta en 5 veces tu rango, sus defensas aumentan en 2 y sus pruebas obtienen una bonificación equivalente a tus grados en Supervivencia."
+              },
+              {
+                "id": "cazador_rastreador_d4",
+                "fila": 4,
+                "titulo": "Caza en manada",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "Percepción 3 o más",
+                "texto": "Gasta 1 punto de concentración para añadir tus grados en Supervivencia a un ataque o tirada de daño que tu aliado hace contra tu presa."
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [
+        {
+          "id": "cazador_asesino_union",
+          "especialidad": "cazador_asesino",
+          "entreColumnas": true,
+          "fila": 3
+        }
+      ],
+      "conexiones": [
+        [
+          "cazador_principal",
+          "cazador_arquero"
+        ],
+        [
+          "cazador_arquero",
+          "cazador_arquero_i1"
+        ],
+        [
+          "cazador_arquero",
+          "cazador_arquero_d1"
+        ],
+        [
+          "cazador_arquero_i1",
+          "cazador_arquero_i2"
+        ],
+        [
+          "cazador_arquero_i2",
+          "cazador_arquero_i3"
+        ],
+        [
+          "cazador_arquero_d1",
+          "cazador_arquero_d2"
+        ],
+        [
+          "cazador_arquero_d2",
+          "cazador_arquero_d3"
+        ],
+        [
+          "cazador_arquero_d2",
+          "cazador_arquero_d4"
+        ],
+        [
+          "cazador_arquero_d4",
+          "cazador_arquero_i4"
+        ],
+        [
+          "cazador_principal",
+          "cazador_asesino"
+        ],
+        [
+          "cazador_asesino",
+          "cazador_asesino_i1"
+        ],
+        [
+          "cazador_asesino",
+          "cazador_asesino_d1"
+        ],
+        [
+          "cazador_asesino_i1",
+          "cazador_asesino_i2"
+        ],
+        [
+          "cazador_asesino_d1",
+          "cazador_asesino_d2"
+        ],
+        [
+          "cazador_asesino_d2",
+          "cazador_asesino_d3"
+        ],
+        [
+          "cazador_asesino_d2",
+          "cazador_asesino_d4"
+        ],
+        [
+          "cazador_asesino_d3",
+          "cazador_asesino_union"
+        ],
+        [
+          "cazador_asesino_union",
+          "cazador_asesino_i3"
+        ],
+        [
+          "cazador_asesino_union",
+          "cazador_asesino_i4"
+        ],
+        [
+          "cazador_principal",
+          "cazador_rastreador"
+        ],
+        [
+          "cazador_rastreador",
+          "cazador_rastreador_i1"
+        ],
+        [
+          "cazador_rastreador",
+          "cazador_rastreador_d1"
+        ],
+        [
+          "cazador_rastreador_i1",
+          "cazador_rastreador_i2"
+        ],
+        [
+          "cazador_rastreador_i2",
+          "cazador_rastreador_i3"
+        ],
+        [
+          "cazador_rastreador_i2",
+          "cazador_rastreador_i4"
+        ],
+        [
+          "cazador_rastreador_d1",
+          "cazador_rastreador_d2"
+        ],
+        [
+          "cazador_rastreador_d2",
+          "cazador_rastreador_d3"
+        ],
+        [
+          "cazador_rastreador_d2",
+          "cazador_rastreador_d4"
+        ]
+      ]
+    },
+    {
+      "id": "enviado",
+      "nombre": "Enviado",
+      "tipo": "Camino heroico",
+      "fotos": [
+        "20261221_224324.jpg",
+        "20261221_224342.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "enviado_principal",
+        "titulo": "Presencia imponente",
+        "accion": ">",
+        "tipoAccion": "1 acción",
+        "prerrequisito": null,
+        "texto": "Un aliado está Resuelto hasta el final de la escena."
+      },
+      "especialidades": [
+        {
+          "id": "enviado_diplomatico",
+          "nombre": "Diplomático",
+          "foto": "20261221_224324.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "enviado_diplomatico_i1",
+                "fila": 1,
+                "titulo": "Desafío inalterable",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Disciplina 1 o más",
+                "texto": "Gasta 1 punto de concentración para realizar una prueba de Disciplina contra Espiritual de un enemigo. Si tienes éxito, queda Desorientado y sufre una desventaja en pruebas contra ti."
+              },
+              {
+                "id": "enviado_diplomatico_i2",
+                "fila": 2,
+                "titulo": "Réplica fulminante",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "Disciplina 2 o más",
+                "texto": "Usa tu Desafío inalterable antes de un ataque e incrementa tu desvío en un valor equivalente a tus grados en Disciplina para ese ataque."
+              },
+              {
+                "id": "enviado_diplomatico_i3",
+                "fila": 3,
+                "titulo": "Llamamiento a la calma",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Disciplina 2 o más",
+                "texto": "Cuando tu Desafío inalterable haga que un objetivo quede Desorientado, gasta 1 punto de concentración para hacer que se calme. Resistirse a tu Desafío inalterable cuesta una concentración adicional equivalente a tus grados en Disciplina."
+              },
+              {
+                "id": "enviado_diplomatico_i4",
+                "fila": 4,
+                "titulo": "Solución sosegada",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "Disciplina 3 o más",
+                "texto": "Si todos los enemigos no subordinados están calmados, rebajas las tensiones y haces que termine el combate."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "enviado_diplomatico_d1",
+                "fila": 1,
+                "titulo": "Serenidad",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Aumenta tus Defensas cognitiva y espiritual en 2."
+              },
+              {
+                "id": "enviado_diplomatico_d2",
+                "fila": 2,
+                "titulo": "Elegante",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Obtienes pericia en Moda. Mientras lleves puesta una armadura Presentable o ropa a la moda, obtendrás una ventaja en tu primera prueba de Engaño, Liderazgo o Persuasión."
+              },
+              {
+                "id": "enviado_diplomatico_d3",
+                "fila": 3,
+                "titulo": "Contactos en la alta sociedad",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Patrocinador de la alta sociedad",
+                "texto": "Obtienes pericia en Alta sociedad. Gasta 2 puntos de concentración para añadir [Oportunidad] a una prueba para interactuar con la alta sociedad."
+              },
+              {
+                "id": "enviado_diplomatico_d4",
+                "fila": 4,
+                "titulo": "Oratoria ensayada",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Persuasión 3 o más",
+                "texto": "Cuando uses tu Presencia imponente o tu Desafío inalterable, gasta concentración hasta tus grados en Persuasión para añadir esa misma cantidad de objetivos."
+              }
+            ]
+          }
+        },
+        {
+          "id": "enviado_fiel",
+          "nombre": "Fiel",
+          "foto": "20261221_224342.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "enviado_fiel_i1",
+                "fila": 1,
+                "titulo": "Vestimenta tradicional",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Mientras lleves puesta una armadura Presentable o ropa apropiada, aumentarás tus Defensas espiritual y física en 2."
+              },
+              {
+                "id": "enviado_fiel_i2",
+                "fila": 2,
+                "titulo": "Presencia devota",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Saber 1 o más",
+                "texto": "Cuando uses Presencia imponente, gasta 1 punto de concentración para eliminar los estados Aturdido, Ralentizado, Sorprendido y Tumbado de tu objetivo."
+              },
+              {
+                "id": "enviado_fiel_i3",
+                "fila": 3,
+                "titulo": "Presencia incondicional",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Disciplina 2 o más",
+                "texto": "Cuando uses Presencia imponente, gasta 1 punto de concentración para aumentar una de las defensas de tu objetivo en 2."
+              },
+              {
+                "id": "enviado_fiel_i4",
+                "fila": 4,
+                "titulo": "Consejo sabio",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Saber 3 o más",
+                "texto": "Cuando Ayudas a un personaje, gasta 1 punto de concentración para otorgarle Presencia imponente."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "enviado_fiel_d1",
+                "fila": 1,
+                "titulo": "Galvanizar",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": null,
+                "texto": "Un aliado tira su dado de recuperación y recupera esa misma cantidad de concentración"
+              },
+              {
+                "id": "enviado_fiel_d2",
+                "fila": 2,
+                "titulo": "Compostura",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Aumenta tu concentración máxima y actual en una cantidad equivalente a tu rango."
+              },
+              {
+                "id": "enviado_fiel_d3",
+                "fila": 3,
+                "titulo": "Motivación aplicada",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Disciplina 2 o más",
+                "texto": "Cuando haces que un personaje recupere concentración, recupera una cantidad adicional equivalente a la mitad de tus grados en Saber."
+              },
+              {
+                "id": "enviado_fiel_d4",
+                "fila": 4,
+                "titulo": "Fervor inspirado",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Disciplina 3 o más",
+                "texto": "Cuando un aliado use Resuelto, elige otros aliados para que recuperen 1 punto de concentración hasta un máximo equivalente a tus grados en Disciplina."
+              }
+            ]
+          }
+        },
+        {
+          "id": "enviado_mentor",
+          "nombre": "Mentor",
+          "foto": "20261221_224342.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "enviado_mentor_i1",
+                "fila": 1,
+                "titulo": "Buen consejo",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": null,
+                "texto": "Gasta 1 punto de concentración para usar Presencia imponente sobre un aliado que haya fallado una prueba de habilidad."
+              },
+              {
+                "id": "enviado_mentor_i2",
+                "fila": 2,
+                "titulo": "Lecciones de paciencia",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Disciplina 2 o más",
+                "texto": "Obtienes pericia en Discurso motivador. Cuando usas Presencia imponente, tu objetivo recupera 1 punto de concentración."
+              },
+              {
+                "id": "enviado_mentor_i3",
+                "fila": 3,
+                "titulo": "Infundir confianza",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "un compañero",
+                "texto": "Presencia imponente puede hacer que un aliado esté Concentrado en lugar de Resuelto."
+              },
+              {
+                "id": "enviado_mentor_i4",
+                "fila": 4,
+                "titulo": "Presciencia",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Disciplina 3 o más",
+                "texto": "Obtienes una ↩ adicional cada turno."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "enviado_mentor_d1",
+                "fila": 1,
+                "titulo": "Demostración práctica",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "Liderazgo 1 o más",
+                "texto": "Cuando uses Obtener ventaja o impactes con un ataque, usa tu Presencia imponente como una ▷."
+              },
+              {
+                "id": "enviado_mentor_d2",
+                "fila": 2,
+                "titulo": "Poderoso",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando impactas con un arma o un ataque sin armas, por cada > gastada, inflige daño adicional equivalente a 1 o más tu rango."
+              },
+              {
+                "id": "enviado_mentor_d3",
+                "fila": 3,
+                "titulo": "Alocución orientadora",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Liderazgo 2 o más",
+                "texto": "Después de que uses Obtener ventaja, un aliado a 3 metros o menos de tu objetivo obtendrá una ventaja en su siguiente prueba contra tu objetivo."
+              },
+              {
+                "id": "enviado_mentor_d4",
+                "fila": 4,
+                "titulo": "Grito de guerra",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Liderazgo 3 o más",
+                "texto": "Presencia imponente puede reanimar a un aliado Inconsciente y, si tiene 0 puntos de salud, recupera una cantidad equivalente a su dado de recuperación + tus grados en Liderazgo."
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [],
+      "conexiones": [
+        [
+          "enviado_principal",
+          "enviado_diplomatico"
+        ],
+        [
+          "enviado_diplomatico",
+          "enviado_diplomatico_i1"
+        ],
+        [
+          "enviado_diplomatico",
+          "enviado_diplomatico_d1"
+        ],
+        [
+          "enviado_diplomatico_i1",
+          "enviado_diplomatico_i2"
+        ],
+        [
+          "enviado_diplomatico_i2",
+          "enviado_diplomatico_i3"
+        ],
+        [
+          "enviado_diplomatico_i3",
+          "enviado_diplomatico_i4"
+        ],
+        [
+          "enviado_diplomatico_i1",
+          "enviado_diplomatico_d2"
+        ],
+        [
+          "enviado_diplomatico_d2",
+          "enviado_diplomatico_d3"
+        ],
+        [
+          "enviado_diplomatico_d3",
+          "enviado_diplomatico_d4"
+        ],
+        [
+          "enviado_principal",
+          "enviado_fiel"
+        ],
+        [
+          "enviado_fiel",
+          "enviado_fiel_i1"
+        ],
+        [
+          "enviado_fiel",
+          "enviado_fiel_d1"
+        ],
+        [
+          "enviado_fiel_i1",
+          "enviado_fiel_i2"
+        ],
+        [
+          "enviado_fiel_i2",
+          "enviado_fiel_i3"
+        ],
+        [
+          "enviado_fiel_i3",
+          "enviado_fiel_i4"
+        ],
+        [
+          "enviado_fiel_i3",
+          "enviado_fiel_d4"
+        ],
+        [
+          "enviado_fiel_d1",
+          "enviado_fiel_d2"
+        ],
+        [
+          "enviado_fiel_d1",
+          "enviado_fiel_d3"
+        ],
+        [
+          "enviado_fiel_d3",
+          "enviado_fiel_d4"
+        ],
+        [
+          "enviado_principal",
+          "enviado_mentor"
+        ],
+        [
+          "enviado_mentor",
+          "enviado_mentor_i1"
+        ],
+        [
+          "enviado_mentor",
+          "enviado_mentor_d1"
+        ],
+        [
+          "enviado_mentor_i1",
+          "enviado_mentor_i2"
+        ],
+        [
+          "enviado_mentor_i2",
+          "enviado_mentor_i3"
+        ],
+        [
+          "enviado_mentor_i3",
+          "enviado_mentor_i4"
+        ],
+        [
+          "enviado_mentor_d1",
+          "enviado_mentor_d2"
+        ],
+        [
+          "enviado_mentor_d2",
+          "enviado_mentor_d3"
+        ],
+        [
+          "enviado_mentor_d3",
+          "enviado_mentor_d4"
+        ]
+      ]
+    },
+    {
+      "id": "erudito",
+      "nombre": "Erudito",
+      "tipo": "Camino heroico",
+      "fotos": [
+        "20261221_224428.jpg",
+        "20261221_224437.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "erudito_principal",
+        "titulo": "Ilustración",
+        "accion": "★",
+        "tipoAccion": "Activación especial",
+        "prerrequisito": null,
+        "texto": "Obtienes, temporalmente, una pericia cultural o de utilidad y un grado en dos habilidades cognitivas que no son de potencia. Reasígnalos todos tras un descanso largo con acceso a una biblioteca."
+      },
+      "especialidades": [
+        {
+          "id": "erudito_artifabriano",
+          "nombre": "Artifabriano",
+          "foto": "20261221_224428.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "erudito_artifabriano_i1",
+                "fila": 1,
+                "titulo": "Ingeniería eficiente",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Manufactura 1 o más",
+                "texto": "Obtienes pericia en Fabricación de armaduras, Fabricación de equipo o Fabricación de armas y obtienes un fabrial. Al fabricar, el rango de Oportunidad se amplía en 2 y el coste de materiales se reduce a la mitad."
+              },
+              {
+                "id": "erudito_artifabriano_i2",
+                "fila": 2,
+                "titulo": "Estudio profundo",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Ilustración te otorga una pericia cultural o de utilidad adicional y dos habilidades cognitivas que no son de potencia adicionales."
+              },
+              {
+                "id": "erudito_artifabriano_i3",
+                "fila": 3,
+                "titulo": "Destreza refinada",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Al fabricar, las características avanzadas solo cuestan una mejora, en lugar de dos."
+              },
+              {
+                "id": "erudito_artifabriano_i4",
+                "fila": 4,
+                "titulo": "Trasteo experimental",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Al fabricar, el rango de Oportunidad se amplía en 1 y el tiempo de fabricación se reduce a la mitad. Durante un descanso largo, puedes reconfigurar tu fabrial de Adquisición preciada a otro distinto."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "erudito_artifabriano_d1",
+                "fila": 1,
+                "titulo": "Adquisición preciada",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Obtienes pericia en Fabricación de fabriales. Obtienes una gema especial que puedes usar inmediatamente para fabricar un fabrial de tu rango. Puedes reutilizar esta gema para otros fabriales."
+              },
+              {
+                "id": "erudito_artifabriano_d2",
+                "fila": 2,
+                "titulo": "Diseño inventivo",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Manufactura 2 o más",
+                "texto": "El fabrial de tu Adquisición preciada puede tener un efecto 1 rango por encima del rango que estás fabricando en este momento."
+              },
+              {
+                "id": "erudito_artifabriano_d3",
+                "fila": 3,
+                "titulo": "Sobrecargar",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Manufactura 3 o más",
+                "texto": "Una vez por turno, puedes subir la apuesta en un ataque con fabrial y luego gastar [Oportunidad] para usar Acometida con dicho fabrial como una ▷."
+              },
+              {
+                "id": "erudito_artifabriano_d4",
+                "fila": 4,
+                "titulo": "Abrumar con detalles",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Saber 3 o más",
+                "texto": "Gasta 2 puntos de concentración para usar tu modificador de Saber para otra prueba cognitiva o espiritual."
+              }
+            ]
+          }
+        },
+        {
+          "id": "erudito_estratega",
+          "nombre": "Estratega",
+          "foto": "20261221_224437.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "erudito_estratega_i1",
+                "fila": 1,
+                "titulo": "Planificar",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Deducción 1 o más",
+                "texto": "Después de Obtener ventaja usando una habilidad de Ilustración, otorga esa ventaja a un aliado. También puedes gastar 2 puntos de concentración para prevenir que el objetivo use reacciones contra dicho aliado."
+              },
+              {
+                "id": "erudito_estratega_i2",
+                "fila": 2,
+                "titulo": "Compostura",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Aumenta tu concentración máxima y actual en una cantidad equivalente a tu rango."
+              },
+              {
+                "id": "erudito_estratega_i3",
+                "fila": 3,
+                "titulo": "Contemplación profunda",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "Saber 2 o más",
+                "texto": "Reasigna hasta 2 habilidades y pericias de Ilustración."
+              },
+              {
+                "id": "erudito_estratega_i4",
+                "fila": 4,
+                "titulo": "Contingencia",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "Saber 3 o más",
+                "texto": "Gasta 2 puntos de concentración para retirar [Complicación] de la prueba de un aliado situado a 6 metros o menos."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "erudito_estratega_d1",
+                "fila": 1,
+                "titulo": "Cuerpo y mente",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Obtienes una pericia en arma. Obtienes una habilidad adicional de Ilustración. Ahora puedes elegir habilidades físicas con Ilustración."
+              },
+              {
+                "id": "erudito_estratega_d2",
+                "fila": 2,
+                "titulo": "Conoce tu momento",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Deducción 2 o más",
+                "texto": "Tus defensas aumentan en 2 desde el inicio de cada ronda hasta que es tu turno."
+              },
+              {
+                "id": "erudito_estratega_d3",
+                "fila": 3,
+                "titulo": "Conocimientos aplicados",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Después de que Obtengas ventaja, el objetivo deberá resistirse a tu influencia o sufrir una desventaja en su próxima prueba."
+              },
+              {
+                "id": "erudito_estratega_d4",
+                "fila": 4,
+                "titulo": "Punto de inflexión",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "Deducción 3 o más",
+                "texto": "Gasta 2 puntos de concentración para realizar una prueba de Deducción contra Cognitiva del líder enemigo; obtienes una ventaja si estás en un turno lento. Si la superas, tus aliados y tú obtenéis > en vuestro siguiente turno."
+              }
+            ]
+          }
+        },
+        {
+          "id": "erudito_cirujano",
+          "nombre": "Cirujano",
+          "foto": "20261221_224437.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "erudito_cirujano_i1",
+                "fila": 1,
+                "titulo": "Medicina de campo",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Medicina +1",
+                "texto": "Gasta 1 punto de concentración y hace una prueba de Medicina (CD 15) para curar a un personaje consciente. Si la superas, añade tus grados en Medicina a su dado de recuperación."
+              },
+              {
+                "id": "erudito_cirujano_i2",
+                "fila": 2,
+                "titulo": "Conocimientos de anatomía",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Al impactar con un ataque sin armas, gasta 1 punto de concentración u [Oportunidad] para que el objetivo quede Agotado [− la mitad de tus grados en Medicina]."
+              },
+              {
+                "id": "erudito_cirujano_i3",
+                "fila": 3,
+                "titulo": "Sanación ágil",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "Medicina 2 o más",
+                "texto": "Usa Medicina de campo como ▷. Tus capacidades sanadoras devuelven una cantidad de salud adicional igual a tus grados en Medicina."
+              },
+              {
+                "id": "erudito_cirujano_i4",
+                "fila": 4,
+                "titulo": "Cuidados continuos",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Saber 3 o más",
+                "texto": "Obtienes pericia en Cuidados en salud mental. Durante un descanso, haz una prueba de Medicina (CD 10) para tratar a un aliado, eliminando un estado provocado por su lesión."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "erudito_cirujano_d1",
+                "fila": 1,
+                "titulo": "Inteligencia emocional",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Obtienes pericia en Diagnóstico. Obtienes una habilidad adicional de Ilustración. Ahora puedes elegir habilidades espirituales con Ilustración."
+              },
+              {
+                "id": "erudito_cirujano_d2",
+                "fila": 2,
+                "titulo": "Serenidad",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Aumenta tus Defensas cognitiva y espiritual en 2."
+              },
+              {
+                "id": "erudito_cirujano_d3",
+                "fila": 3,
+                "titulo": "Medicina aplicada",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Saber 2 o más",
+                "texto": "Tus capacidades sanadoras devuelven una cantidad de salud adicional igual a tus grados en Saber."
+              },
+              {
+                "id": "erudito_cirujano_d4",
+                "fila": 4,
+                "titulo": "Resucitación",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Medicina 3 o más",
+                "texto": "Gasta 3 puntos de concentración al usar Medicina de campo para revivir a un personaje Inconsciente o a uno que ha muerto recientemente."
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [],
+      "conexiones": [
+        [
+          "erudito_principal",
+          "erudito_artifabriano"
+        ],
+        [
+          "erudito_artifabriano",
+          "erudito_artifabriano_i1"
+        ],
+        [
+          "erudito_artifabriano",
+          "erudito_artifabriano_d1"
+        ],
+        [
+          "erudito_artifabriano_i1",
+          "erudito_artifabriano_i2"
+        ],
+        [
+          "erudito_artifabriano_i1",
+          "erudito_artifabriano_i3"
+        ],
+        [
+          "erudito_artifabriano_i3",
+          "erudito_artifabriano_i4"
+        ],
+        [
+          "erudito_artifabriano_i4",
+          "erudito_artifabriano_d4"
+        ],
+        [
+          "erudito_artifabriano_d1",
+          "erudito_artifabriano_d2"
+        ],
+        [
+          "erudito_artifabriano_d1",
+          "erudito_artifabriano_d3"
+        ],
+        [
+          "erudito_principal",
+          "erudito_estratega"
+        ],
+        [
+          "erudito_estratega",
+          "erudito_estratega_i1"
+        ],
+        [
+          "erudito_estratega",
+          "erudito_estratega_d1"
+        ],
+        [
+          "erudito_estratega_i1",
+          "erudito_estratega_i2"
+        ],
+        [
+          "erudito_estratega_i2",
+          "erudito_estratega_i3"
+        ],
+        [
+          "erudito_estratega_i2",
+          "erudito_estratega_i4"
+        ],
+        [
+          "erudito_estratega_i3",
+          "erudito_estratega_d3"
+        ],
+        [
+          "erudito_estratega_i4",
+          "erudito_estratega_d4"
+        ],
+        [
+          "erudito_estratega_d1",
+          "erudito_estratega_d2"
+        ],
+        [
+          "erudito_principal",
+          "erudito_cirujano"
+        ],
+        [
+          "erudito_cirujano",
+          "erudito_cirujano_i1"
+        ],
+        [
+          "erudito_cirujano",
+          "erudito_cirujano_d1"
+        ],
+        [
+          "erudito_cirujano_i1",
+          "erudito_cirujano_i2"
+        ],
+        [
+          "erudito_cirujano_i1",
+          "erudito_cirujano_i3"
+        ],
+        [
+          "erudito_cirujano_i3",
+          "erudito_cirujano_i4"
+        ],
+        [
+          "erudito_cirujano_i3",
+          "erudito_cirujano_d4"
+        ],
+        [
+          "erudito_cirujano_d1",
+          "erudito_cirujano_d2"
+        ],
+        [
+          "erudito_cirujano_d2",
+          "erudito_cirujano_d3"
+        ]
+      ]
+    },
+    {
+      "id": "guerrero",
+      "nombre": "Guerrero",
+      "tipo": "Camino heroico",
+      "fotos": [
+        "20261221_224506.jpg",
+        "20261221_224515.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "guerrero_principal",
+        "titulo": "Posición vigilante",
+        "accion": ">",
+        "tipoAccion": "1 acción",
+        "prerrequisito": null,
+        "texto": "Puedes adoptar la Posición vigilante: reduces el coste en concentración de Esquivar y Acometida reactiva en 1, y puedes adoptar otras posiciones con ▷."
+      },
+      "especialidades": [
+        {
+          "id": "guerrero_duelista",
+          "nombre": "Duelista",
+          "foto": "20261221_224506.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "guerrero_duelista_i1",
+                "fila": 1,
+                "titulo": "Kata entrenada",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Ahora podrás usar posiciones en conversaciones y empeños y, a menos que estés Sorprendido, podrás empezar todas las escenas en Posición vigilante. Gasta 1 punto de concentración para adoptar una posición en mitad de una conversación o empeño."
+              },
+              {
+                "id": "guerrero_duelista_i2",
+                "fila": 2,
+                "titulo": "Posición de hierro",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Atletismo 2 o más",
+                "texto": "Puedes adoptar la Posición de hierro: obtienes una ventaja en Perspicacia y, cuando alguien te hace un rasguño o falla en un ataque contra ti, puedes hacer una Acometida reactiva en su contra."
+              },
+              {
+                "id": "guerrero_duelista_i3",
+                "fila": 3,
+                "titulo": "Paso firme",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Tu valor de movimiento se incrementa en 3. Reduce el daño por caída y terreno peligroso en el doble de tu rango.",
+                "observacion": "No se distingue ninguna línea que toque este cuadro en la fotografía."
+              },
+              {
+                "id": "guerrero_duelista_i4",
+                "fila": 4,
+                "titulo": "Posición de la enredadera",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Atletismo 3 o más",
+                "texto": "Puedes adoptar la Posición de la enredadera: tus Defensas física y cognitiva aumentan en 1. Después de que alguien te haga un rasguño o impacte en un ataque contra ti, habrás de gastar ↩ para realizar una prueba de Atletismo contra Cognitiva a fin de hacer que el atacante pierda 1d4 puntos de concentración y empujarlo."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "guerrero_duelista_d1",
+                "fila": 1,
+                "titulo": "Posición de fuego",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Intimidación 1 o más",
+                "texto": "Puedes adoptar la Posición de fuego: obtienes una ventaja en Intimidación y, cuando solo tienes un enemigo y ningún aliado en tu cercanía, obtienes > para atacar u Obtener ventaja."
+              },
+              {
+                "id": "guerrero_duelista_d2",
+                "fila": 2,
+                "titulo": "Arma distintiva",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Obtienes una pericia en arma. Elige una de tus pericias en arma y amplía su rango de Oportunidad en 1."
+              },
+              {
+                "id": "guerrero_duelista_d3",
+                "fila": 3,
+                "titulo": "Acometida con finta",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Intimidación 2 o más",
+                "texto": "Gasta 2 puntos de concentración para hacer un ataque con arma cuerpo a cuerpo contra Cognitiva. Si impactas, el objetivo pierde ↩ y tantos puntos de concentración como tus grados en Intimidación. Si le haces un rasguño, pierde la mitad de concentración."
+              },
+              {
+                "id": "guerrero_duelista_d4",
+                "fila": 4,
+                "titulo": "A la desesperada",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "Intimidación 3 o más",
+                "texto": "Gasta 1 punto de concentración para desplazarte la mitad de tu valor de movimiento y luego hacer un ataque con arma cuerpo a cuerpo contra Cognitiva de un objetivo que tiene 0 puntos de concentración. Este ataque ignora desvío, inflige 4d6 de daño adicional y no puede hacer un rasguño."
+              }
+            ]
+          }
+        },
+        {
+          "id": "guerrero_portador_de_esquirlada",
+          "nombre": "Portador de esquirlada",
+          "foto": "20261221_224515.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "guerrero_portador_de_esquirlada_i1",
+                "fila": 1,
+                "titulo": "Entrenamiento de esquirlada",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "acceso a una hoja o armadura esquirlada",
+                "texto": "Obtienes pericia en Armadura esquirlada y eliges entre obtener pericia en Gran arco, Hoja esquirlada o Martillo de guerra. Tu armadura esquirlada tiene 2 cargas adicionales. Tus Acometidas con hoja esquirlada hacen un rasguño a la misma cantidad de objetivos que los grados en la habilidad que usas."
+              },
+              {
+                "id": "guerrero_portador_de_esquirlada_i2",
+                "fila": 2,
+                "titulo": "Posición de viento",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Percepción 1 o más",
+                "texto": "Puedes adoptar la Posición de viento: obtienes una ventaja en Agilidad. Mientras tengas a varios enemigos en tu cercanía, usarás ▷ para obtener > con la que usar Destrabarse o atacar."
+              },
+              {
+                "id": "guerrero_portador_de_esquirlada_i3",
+                "fila": 3,
+                "titulo": "Golpe demoledor",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Percepción 2 o más",
+                "texto": "Cuando impactas en un ataque cuerpo a cuerpo, gasta 2 puntos de concentración para quitar 1 carga de la armadura de tu objetivo, y empujar 1,5 metros a todos los objetivos que sufren daño."
+              },
+              {
+                "id": "guerrero_portador_de_esquirlada_i4",
+                "fila": 4,
+                "titulo": "Parada precisa",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "Percepción 3 o más",
+                "texto": "Antes de sufrir un impacto cuerpo a cuerpo, gasta 1 punto de concentración para intentar que pase a ser un rasguño. Si no vas armado, haz una prueba de Atletismo contra el ataque con desventaja, si no te atacan con una hoja esquirlada. Si vas armado, haz una prueba de Armamento ligero/pesado contra el ataque."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "guerrero_portador_de_esquirlada_d1",
+                "fila": 1,
+                "titulo": "Posición de la piedra",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Puedes adoptar la Posición de la piedra: tu desvío aumenta en 1 y los enemigos en tu cercanía deben gastar una > adicional para atacar a tus aliados que no están en la Posición de la piedra."
+              },
+              {
+                "id": "guerrero_portador_de_esquirlada_d2",
+                "fila": 2,
+                "titulo": "Poderoso",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando impactas con un arma o un ataque sin armas, por cada > gastada, inflige un daño adicional equivalente a 1 o más tu rango."
+              },
+              {
+                "id": "guerrero_portador_de_esquirlada_d3",
+                "fila": 3,
+                "titulo": "Posición de la sangre",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Percepción 2 o más",
+                "texto": "Puedes adoptar la Posición de la sangre: tu rango de Oportunidad para ataques y pruebas físicas se amplía en 2, pero tus Defensas cognitiva, espiritual y física disminuyen en 2."
+              },
+              {
+                "id": "guerrero_portador_de_esquirlada_d4",
+                "fila": 4,
+                "titulo": "Salto meteórico",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "Atletismo 3 o más",
+                "texto": "Gasta 2 puntos de concentración para saltar un cuarto de tu valor de movimiento y hacer un ataque sin armas contra Física de varios objetivos, duplicando el daño y haciendo que los más débiles queden Tumbados. Obtienes una ventaja si vistes armadura esquirlada."
+              }
+            ]
+          }
+        },
+        {
+          "id": "guerrero_soldado",
+          "nombre": "Soldado",
+          "foto": "20261221_224515.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "guerrero_soldado_i1",
+                "fila": 1,
+                "titulo": "Avance cauteloso",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "Disciplina 1 o más",
+                "texto": "Puedes desplazarte hasta la mitad de tu valor de movimiento ignorando el terreno difícil, luego obtienes >> para usar Prevenirse u Obtener ventaja."
+              },
+              {
+                "id": "guerrero_soldado_i2",
+                "fila": 2,
+                "titulo": "Posición defensiva",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Atletismo 2 o más",
+                "texto": "La acción Prevenirse añade dos desventajas a los ataques contra ti, en lugar de una, y los aliados pueden usar Prevenirse tras tu escudo."
+              },
+              {
+                "id": "guerrero_soldado_i3",
+                "fila": 3,
+                "titulo": "Ejercicios de formación",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Disciplina 2 o más",
+                "texto": "Los aliados situados a 3 metros o menos que usan Prevenirse obtienen los beneficios de tu Posición defensiva."
+              },
+              {
+                "id": "guerrero_soldado_i4",
+                "fila": 4,
+                "titulo": "Precaución",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Disciplina 3 o más",
+                "texto": "No puedes quedar Sorprendido si te queda concentración. Cuando pierdes concentración de manera involuntaria, reduce la cantidad perdida en tus grados en Disciplina."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "guerrero_soldado_d1",
+                "fila": 1,
+                "titulo": "Entrenamiento de combate",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Obtienes pericia en un arma, en una armadura y en Vida militar. Una vez por ronda, rasguñas sin gastar concentración."
+              },
+              {
+                "id": "guerrero_soldado_d2",
+                "fila": 2,
+                "titulo": "Golpe devastador",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "Atletismo 3 o más",
+                "texto": "Realiza un ataque con arma cuerpo a cuerpo contra Física, tirando 2d8 de daño adicional."
+              },
+              {
+                "id": "guerrero_soldado_d3",
+                "fila": 3,
+                "titulo": "Robusto",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Obtienes +1 de salud máxima por nivel (incluyendo los niveles anteriores)."
+              },
+              {
+                "id": "guerrero_soldado_d4",
+                "fila": 4,
+                "titulo": "Acometidas veloces",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Gasta 1 punto de concentración para hacer una segunda Acometida con la misma arma."
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [],
+      "conexiones": [
+        [
+          "guerrero_principal",
+          "guerrero_duelista"
+        ],
+        [
+          "guerrero_duelista",
+          "guerrero_duelista_i1"
+        ],
+        [
+          "guerrero_duelista",
+          "guerrero_duelista_d1"
+        ],
+        [
+          "guerrero_duelista_i1",
+          "guerrero_duelista_i2"
+        ],
+        [
+          "guerrero_duelista_d1",
+          "guerrero_duelista_d2"
+        ],
+        [
+          "guerrero_duelista_d1",
+          "guerrero_duelista_d3"
+        ],
+        [
+          "guerrero_duelista_d3",
+          "guerrero_duelista_i4"
+        ],
+        [
+          "guerrero_duelista_d3",
+          "guerrero_duelista_d4"
+        ],
+        [
+          "guerrero_principal",
+          "guerrero_portador_de_esquirlada"
+        ],
+        [
+          "guerrero_portador_de_esquirlada",
+          "guerrero_portador_de_esquirlada_i1"
+        ],
+        [
+          "guerrero_portador_de_esquirlada",
+          "guerrero_portador_de_esquirlada_d1"
+        ],
+        [
+          "guerrero_portador_de_esquirlada_i1",
+          "guerrero_portador_de_esquirlada_i2"
+        ],
+        [
+          "guerrero_portador_de_esquirlada_i2",
+          "guerrero_portador_de_esquirlada_i3"
+        ],
+        [
+          "guerrero_portador_de_esquirlada_i3",
+          "guerrero_portador_de_esquirlada_i4"
+        ],
+        [
+          "guerrero_portador_de_esquirlada_i1",
+          "guerrero_portador_de_esquirlada_d3"
+        ],
+        [
+          "guerrero_portador_de_esquirlada_d1",
+          "guerrero_portador_de_esquirlada_d2"
+        ],
+        [
+          "guerrero_portador_de_esquirlada_d2",
+          "guerrero_portador_de_esquirlada_d3"
+        ],
+        [
+          "guerrero_portador_de_esquirlada_d3",
+          "guerrero_portador_de_esquirlada_d4"
+        ],
+        [
+          "guerrero_principal",
+          "guerrero_soldado"
+        ],
+        [
+          "guerrero_soldado",
+          "guerrero_soldado_i1"
+        ],
+        [
+          "guerrero_soldado",
+          "guerrero_soldado_d1"
+        ],
+        [
+          "guerrero_soldado_i1",
+          "guerrero_soldado_i2"
+        ],
+        [
+          "guerrero_soldado_i2",
+          "guerrero_soldado_i3"
+        ],
+        [
+          "guerrero_soldado_i2",
+          "guerrero_soldado_i4"
+        ],
+        [
+          "guerrero_soldado_d1",
+          "guerrero_soldado_d2"
+        ],
+        [
+          "guerrero_soldado_d1",
+          "guerrero_soldado_d3"
+        ],
+        [
+          "guerrero_soldado_d3",
+          "guerrero_soldado_d4"
+        ]
+      ]
+    },
+    {
+      "id": "lider",
+      "nombre": "Líder",
+      "tipo": "Camino heroico",
+      "fotos": [
+        "20261221_224627.jpg",
+        "20261221_224652.jpg"
+      ],
+      "habilidadInicial": {
+        "id": "lider_principal",
+        "titulo": "Mando decisivo",
+        "accion": ">",
+        "tipoAccion": "1 acción",
+        "prerrequisito": null,
+        "texto": "Gasta 1 punto de concentración para otorgar a un aliado situado a 6 metros o menos un dado de mando d4. Puede añadirlo al resultado de uno de sus dados de su próxima prueba."
+      },
+      "especialidades": [
+        {
+          "id": "lider_campeon",
+          "nombre": "Campeón",
+          "foto": "20261221_224627.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "lider_campeon_i1",
+                "fila": 1,
+                "titulo": "Coordinación en combate",
+                "accion": "▷",
+                "tipoAccion": "Acción gratuita",
+                "prerrequisito": "Liderazgo 2 o más",
+                "texto": "Después de una de tus Acometidas, usa Mando decisivo sin gastar >. Si tu Acometida impacta, tampoco gastas concentración."
+              },
+              {
+                "id": "lider_campeon_i2",
+                "fila": 2,
+                "titulo": "Posición formidable",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Atletismo 2 o más",
+                "texto": "Después de que un enemigo se resista a tu influencia mientras está en la cercanía de tu arma, quedará Desorientado."
+              },
+              {
+                "id": "lider_campeon_i3",
+                "fila": 3,
+                "titulo": "Poderoso",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Cuando impactas con un arma o un ataque sin armas, por cada > gastada, inflige un daño adicional equivalente a 1 o más tu rango."
+              },
+              {
+                "id": "lider_campeon_i4",
+                "fila": 4,
+                "titulo": "Resiliencia heroica",
+                "accion": "↩",
+                "tipoAccion": "Reacción",
+                "prerrequisito": "Atletismo 3 o más",
+                "texto": "Antes de que tu salud baje a 0, pasarás a tener tantos puntos de salud como tu modificador en Atletismo."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "lider_campeon_d1",
+                "fila": 1,
+                "titulo": "Intervención valiente",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Atletismo 1 o más",
+                "texto": "Gasta 1 punto de concentración para moverte 3 metros, y luego haz una prueba de Atletismo contra Espiritual para imponer una desventaja a un objetivo en sus pruebas contra tus aliados."
+              },
+              {
+                "id": "lider_campeon_d2",
+                "fila": 2,
+                "titulo": "Robusto",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Obtienes +1 de salud máxima por nivel (incluyendo los niveles anteriores)."
+              },
+              {
+                "id": "lider_campeon_d3",
+                "fila": 3,
+                "titulo": "Postura resuelta",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Atletismo 1 o más",
+                "texto": "Intervención valiente previene las Acometidas reactivas. Gasta una cantidad de concentración igual a tus grados en Liderazgo para añadir la misma cantidad de objetivos para Intervención valiente."
+              },
+              {
+                "id": "lider_campeon_d4",
+                "fila": 4,
+                "titulo": "Mando demostrativo",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Liderazgo 2 o más",
+                "texto": "Incrementa la magnitud de tu dado de mando. Gasta 1 punto de concentración para añadir su resultado a las tiradas de d20 de Agilidad, Atletismo o Liderazgo."
+              }
+            ]
+          }
+        },
+        {
+          "id": "lider_oficial",
+          "nombre": "Oficial",
+          "foto": "20261221_224652.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "lider_oficial_i1",
+                "fila": 1,
+                "titulo": "Compostura",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Aumenta tu concentración máxima y actual en una cantidad equivalente a tu rango."
+              },
+              {
+                "id": "lider_oficial_i2",
+                "fila": 2,
+                "titulo": "Abastecimiento adecuado",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Persuasión 2 o más",
+                "texto": "Obtienes pericia en Logística militar. Gasta 2 puntos de concentración para añadir [Oportunidad] a tu prueba para un requerimiento de recursos."
+              },
+              {
+                "id": "lider_oficial_i3",
+                "fila": 3,
+                "titulo": "Marcha implacable",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "Persuasión 3 o más",
+                "texto": "Mando decisivo incrementa el movimiento de tu objetivo en 3 metros y hace que ignore los estados Agotado, Ralentizado y Sorprendido."
+              },
+              {
+                "id": "lider_oficial_i4",
+                "fila": 4,
+                "titulo": "Asalto sincronizado",
+                "accion": ">>>",
+                "tipoAccion": "3 acciones",
+                "prerrequisito": "Liderazgo 3 o más",
+                "texto": "Gasta 2 puntos de concentración para realizar una prueba de Liderazgo contra Cognitiva del enemigo. Si la superas, una cantidad de aliados hasta tus grados en Liderazgo obtienen > para una Acometida adicional contra dicho objetivo. Si fracasas, solo uno de esos aliados obtiene >."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "lider_oficial_d1",
+                "fila": 1,
+                "titulo": "A través de la refriega",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": "Persuasión 1 o más",
+                "texto": "Un aliado situado a 6 metros o menos puede usar Destrabarse u Obtener ventaja como ↩."
+              },
+              {
+                "id": "lider_oficial_d2",
+                "fila": 2,
+                "titulo": "Vestimenta tradicional",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Si llevas puesta una armadura Presentable o ropa apropiada, aumenta tus Defensas espiritual y física en 2."
+              },
+              {
+                "id": "lider_oficial_d3",
+                "fila": 3,
+                "titulo": "Mando confiado",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Liderazgo 2 o más",
+                "texto": "Incrementa la magnitud de tu dado de mando. Gasta 1 punto de concentración para añadir su resultado a las tiradas de d20 de Intimidación, Liderazgo o Persuasión."
+              },
+              {
+                "id": "lider_oficial_d4",
+                "fila": 4,
+                "titulo": "Autoridad",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": "un título que te ponga al mando de 5 o más personas",
+                "texto": "Duplica el alcance de los talentos de Líder que afectan a aliados y duplica el número de aliados que se ven afectados por dichos talentos."
+              }
+            ]
+          }
+        },
+        {
+          "id": "lider_politico",
+          "nombre": "Político",
+          "foto": "20261221_224652.jpg",
+          "subramas": {
+            "izquierda": [
+              {
+                "id": "lider_politico_i1",
+                "fila": 1,
+                "titulo": "Tácticas despiadadas",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Engaño 1 o más",
+                "texto": "Tu aliado puede subir la apuesta en lugar de tirar tu dado de mando; si sufre [Complicación], recuperas 1 punto de concentración."
+              },
+              {
+                "id": "lider_politico_i2",
+                "fila": 2,
+                "titulo": "Difundir rumores",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "un patrocinador",
+                "texto": "Obtienes pericia en Escándalos. Gasta 2 puntos de concentración para añadir [Oportunidad] a tus pruebas para difundir desinformación o enterarte de rumores."
+              },
+              {
+                "id": "lider_politico_i3",
+                "fila": 3,
+                "titulo": "Torvo",
+                "accion": "∞",
+                "tipoAccion": "Siempre activo",
+                "prerrequisito": null,
+                "texto": "Para resistirse a tu influencia, un personaje debe gastar tanta concentración adicional como tu rango."
+              },
+              {
+                "id": "lider_politico_i4",
+                "fila": 4,
+                "titulo": "Mando astuto",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": "Liderazgo 2 o más",
+                "texto": "Incrementa la magnitud de tu dado de mando. Gasta 1 punto de concentración para añadir su resultado a las tiradas de d20 de Engaño, Liderazgo o Perspicacia."
+              }
+            ],
+            "derecha": [
+              {
+                "id": "lider_politico_d1",
+                "fila": 1,
+                "titulo": "Ardid táctico",
+                "accion": ">",
+                "tipoAccion": "1 acción",
+                "prerrequisito": null,
+                "texto": "Haz una prueba de Engaño contra Cognitiva para que tu objetivo pierda una ↩ y obtenga una desventaja en su próxima prueba cognitiva o espiritual."
+              },
+              {
+                "id": "lider_politico_d2",
+                "fila": 2,
+                "titulo": "Elegante",
+                "accion": "★",
+                "tipoAccion": "Activación especial",
+                "prerrequisito": null,
+                "texto": "Obtienes pericia en Moda. Si llevas puesta una armadura Presentable o ropa a la moda, obtienes una ventaja en tu primera prueba de Engaño, Liderazgo o Persuasión."
+              },
+              {
+                "id": "lider_politico_d3",
+                "fila": 3,
+                "titulo": "Poner en desacuerdo",
+                "accion": ">>",
+                "tipoAccion": "2 acciones",
+                "prerrequisito": "Liderazgo 3 o más",
+                "texto": "Gasta una cantidad de concentración igual al número de objetivos entre los que quieres sembrar división. Haz una prueba de Liderazgo contra su Espiritual más alta para hacer que se enfrenten unos a otros."
+              },
+              {
+                "id": "lider_politico_d4",
+                "fila": 4,
+                "titulo": "Gran engaño",
+                "accion": ">>>",
+                "tipoAccion": "3 acciones",
+                "prerrequisito": "Engaño 3 o más",
+                "texto": "Gasta 3 puntos de concentración para hacer una prueba de Engaño (CD 15) que desvele una treta que cambie un detalle."
+              }
+            ]
+          }
+        }
+      ],
+      "puntosDeUnion": [],
+      "conexiones": [
+        [
+          "lider_principal",
+          "lider_campeon"
+        ],
+        [
+          "lider_campeon",
+          "lider_campeon_i1"
+        ],
+        [
+          "lider_campeon",
+          "lider_campeon_d1"
+        ],
+        [
+          "lider_campeon_i1",
+          "lider_campeon_i2"
+        ],
+        [
+          "lider_campeon_i2",
+          "lider_campeon_i3"
+        ],
+        [
+          "lider_campeon_d1",
+          "lider_campeon_d2"
+        ],
+        [
+          "lider_campeon_d2",
+          "lider_campeon_d3"
+        ],
+        [
+          "lider_campeon_d3",
+          "lider_campeon_i4"
+        ],
+        [
+          "lider_campeon_d3",
+          "lider_campeon_d4"
+        ],
+        [
+          "lider_principal",
+          "lider_oficial"
+        ],
+        [
+          "lider_oficial",
+          "lider_oficial_i1"
+        ],
+        [
+          "lider_oficial",
+          "lider_oficial_d1"
+        ],
+        [
+          "lider_oficial_i1",
+          "lider_oficial_i2"
+        ],
+        [
+          "lider_oficial_d1",
+          "lider_oficial_d2"
+        ],
+        [
+          "lider_oficial_d2",
+          "lider_oficial_d3"
+        ],
+        [
+          "lider_oficial_d3",
+          "lider_oficial_i3"
+        ],
+        [
+          "lider_oficial_d3",
+          "lider_oficial_d4"
+        ],
+        [
+          "lider_oficial_d4",
+          "lider_oficial_i4"
+        ],
+        [
+          "lider_principal",
+          "lider_politico"
+        ],
+        [
+          "lider_politico",
+          "lider_politico_i1"
+        ],
+        [
+          "lider_politico",
+          "lider_politico_d1"
+        ],
+        [
+          "lider_politico_i1",
+          "lider_politico_i2"
+        ],
+        [
+          "lider_politico_i2",
+          "lider_politico_i3"
+        ],
+        [
+          "lider_politico_i2",
+          "lider_politico_i4"
+        ],
+        [
+          "lider_politico_i2",
+          "lider_politico_d2"
+        ],
+        [
+          "lider_politico_i4",
+          "lider_politico_d4"
+        ],
+        [
+          "lider_politico_i3",
+          "lider_politico_d3"
+        ]
+      ]
+    }
+  ]
+}
