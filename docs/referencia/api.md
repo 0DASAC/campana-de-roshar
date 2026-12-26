@@ -60,3 +60,9 @@ Para los datos que consume React, define el esquema Zod en `@roshar/contracts` y
 ## Estados
 
 `GET /api/cartas-estado` devuelve las cartas ordenadas por nombre e identificador, con id, nombre, tipo y texto. Después de aplicar la migración ejecuta `pnpm db:seed` para cargar los 14 estados.
+
+## Caminos heroicos
+
+`GET /api/caminos` devuelve 200 con los seis caminos ordenados por nombre. Cada entrada incluye `id`, `nombre`, `tipo: "camino"`, `imagen`, `icono`, `especialidades` ordenadas por `orden` y `talentos`. Los talentos conservan texto, tipo de acción, prerrequisito, posición (`fila`, `columna`), `especialidadId` y las conexiones no dirigidas (`conexionesA`, `conexionesB`) con extremos `talentoAId` y `talentoBId`.
+
+La API y la web validan el catálogo con el [contrato compartido](../../packages/contracts/src/caminos.ts). La consulta no exige autenticación y devuelve 503 si la base no está disponible o 500 ante un fallo inesperado. Aplica las migraciones y ejecuta `pnpm db:seed` antes de publicar la API y después la web. El listado está en `/enciclopedia/caminos` y admite acceso directo y recarga en Vercel.
